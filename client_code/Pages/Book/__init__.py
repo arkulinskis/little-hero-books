@@ -3,7 +3,7 @@ import anvil.server
 from anvil import *
 
 from ._anvil_designer import BookTemplate
-from ... import books, lh, router, state
+from ... import books, items, lh, router, state
 
 
 class Book(BookTemplate):
@@ -43,6 +43,8 @@ class Book(BookTemplate):
         self.read_badge.role = ["badge"] if b["demo"] else ["badge", "badge-brand"]
         self.pages_badge.text = "%d story pages" % r["story"]["pages"]
         self.pdf_button.visible = mine or bool(me)
+        if mine and not b.get("pdf_ok", True) and items.gate_on():
+            self.pdf_button.text = "Get the PDF ($12)"
         self.signup_link.visible = not mine and not me
         for c in (self.share_button, self.dedication_button, self.remove_button, self.paint_button, self.gift_button):
             c.visible = mine
@@ -89,6 +91,8 @@ class Book(BookTemplate):
         self.paint_badge.visible = n > 0
         self.paint_badge.text = ("Painted: %s" % st["style_label"]) if st and st.get("style_label") else "Painted"
         self.paint_button.text = "Painted edition" if st else "Paint this book"
+        if not st and self._data["mine"] and not self._data.get("paint_ok", True) and items.gate_on():
+            self.paint_button.text = "Paint this book ($19)"
         busy = bool(st) and st["status"] == "painting"
         self.paint_strip.visible = bool(st) and st["status"] != "done"
         unchecked = bool(self._unchecked())
@@ -221,6 +225,9 @@ class Book(BookTemplate):
         self._paint_open()
 
     def _paint_open(self):
+        if not self._data.get("paint_ok", True):  # paid extra per book (False only while the Stripe gate is on)
+            items.offer("painted", self._data["id"], back=router.href("book", self._data["id"]))
+            return
         from ...Dialogs.Paint import Paint
         res = alert(Paint(book=self.book), buttons=[], large=True, role="lh-dialog")
         if not res:
@@ -251,6 +258,12 @@ class Book(BookTemplate):
 
     @handle("pdf_button", "click")
     def pdf_button_click(self, **event_args):
+        if not self._data.get("pdf_ok", True):  # paid extra per book (False only while the Stripe gate is on)
+            if self._data["mine"]:
+                items.offer("book_pdf", self._data["id"], back=router.href("book", self._data["id"]))
+            else:
+                state.toast("Make a book starring your child to get its print-ready PDF.")
+            return
         books.download_pdf(self.book)
 
     @handle("share_button", "click")

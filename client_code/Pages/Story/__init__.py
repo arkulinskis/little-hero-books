@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import StoryTemplate
-from ... import books, lh, router, state
+from ... import books, items, lh, router, state
 
 
 class Story(StoryTemplate):
@@ -71,4 +71,7 @@ class Story(StoryTemplate):
 
     @handle("pdf_button", "click")
     def pdf_button_click(self, **event_args):
+        if items.gate_on():  # the PDF is sold per book: it lives on the book's own page
+            state.toast("Add this story to your shelf, then get its PDF on the book's page.")
+            return
         books.download_pdf(self.book)

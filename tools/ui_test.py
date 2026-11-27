@@ -3,7 +3,7 @@
     python -I tools/ui_test.py                 the user journey (tools/ui/flow.js), the phone-width check (phone.js), admin (admin.js)
     python -I tools/ui_test.py --shots DIR     also screenshots of every page (desktop + phone, light + dark) into DIR
     python -I tools/ui_test.py --stop          stop the local server afterwards
-    python -I tools/ui_test.py --only paint.js one script (flow.js, phone.js, admin.js, paint.js)
+    python -I tools/ui_test.py --only paint.js one script (flow.js, phone.js, admin.js, items.js, paint.js)
 
 App Secrets for the local server come from the environment: LHB_SECRETS="name=value,name=value" (they apply when the
 container is created, so pass --restart). paint.js needs a running Image Enhancer: see tools/testing/paint_e2e.py.
@@ -122,7 +122,7 @@ def main():
     start(restart="--restart" in args)
     out = pathlib.Path(tempfile.mkdtemp(prefix="lhb-ui-"))
     failed = False
-    runs = (("flow.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000"))
+    runs = (("flow.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000"), ("items.js", "1280,1000"))
     if "--only" in args:
         only = args[args.index("--only") + 1]
         runs = [(only, "390,844" if only == "phone.js" else "1280,1000")]

@@ -7,6 +7,8 @@ link plays those recordings and shows the painted pictures. A book can also be w
 the family link then shows the present until its day.
 The PDF is made in the browser (web/pages/_book.html), so nothing here sends files.
 """
+from typing import Any
+
 import anvil.server
 from anvil.tables import app_tables
 import anvil.tables as tables
@@ -14,7 +16,18 @@ import anvil.tables as tables
 from . import common as C
 from . import DemoData, Gifts, Heroes, Painting, Stories, UserStories, Voice
 
+# The payments kit's server module Items.py shares its name with the client package Items/ (RepeatingPanel rows).
+# On the server it resolves to Items.py, but `anvil validate` reads `.Items` as the client package: hence the Any.
+from . import Items as _items_kit  # noqa: E402
+Items: Any = _items_kit
+
 MAX_BOOKS = 200
+
+
+def pdf_ok(r):
+    """The PDF download is a paid extra per book (items kit, product "book_pdf", bought by the book's owner; the family
+    link shares it). The PDF is drawn in the browser, so this flag is what the pages check. True while the gate is off."""
+    return Items.owns(r["owner"], "book_pdf", r.get_id())
 
 
 def book_dict(r, me=None, hero=None):
@@ -81,6 +94,8 @@ def get_book(book_id):
     b["paint_state"] = Painting.state_for(r, rows)
     b["gift"] = Gifts.gift_for(r) if b["mine"] else None
     b["gifts_ready"] = Gifts.available()
+    b["pdf_ok"] = pdf_ok(r)
+    b["paint_ok"] = Painting.paint_allowed(r) if b["mine"] else False
     return C.ok(book=b, story=Stories.full(s))
 
 
@@ -167,6 +182,7 @@ def get_shared_book(key):
     b["voice"] = Voice.voice_for(r)
     b["paint"] = Painting.paint_for(r)
     b["gift"] = Gifts.gift_for(r)
+    b["pdf_ok"] = pdf_ok(r)
     return C.ok(book=b, story=Stories.full(s))
 
 

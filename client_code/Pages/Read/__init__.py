@@ -24,6 +24,7 @@ class Read(ReadTemplate):
             return
         b, hero = r["book"], r["book"]["hero"]
         self._story, self._hero, self._gift, self._mounted = r["story"], hero, b.get("gift"), False
+        self._pdf_ok = b.get("pdf_ok", True)
         self.book = books.as_book(r["story"], hero, dedication=b["dedication"], created=b["created"], voice=b.get("voice") or {},
                                   paint=b.get("paint") or {})
         self.cta.hero = hero
@@ -93,4 +94,7 @@ class Read(ReadTemplate):
 
     @handle("pdf_button", "click")
     def pdf_button_click(self, **event_args):
+        if not self._pdf_ok:  # the owner hasn't bought this book's PDF (only possible while the Stripe gate is on)
+            state.toast("The PDF of this book is a paid extra. The person who shared it can get it from their bookshelf.")
+            return
         books.download_pdf(self.book)

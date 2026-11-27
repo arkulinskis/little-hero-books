@@ -35,6 +35,7 @@ Setup (the Anvil side): App Secrets `image_enhancer_key` (a key made on Image En
 """
 import datetime as dt
 import hashlib
+from typing import Any
 import json
 import re
 import secrets
@@ -48,6 +49,11 @@ import anvil.tables.query as q
 from . import common as C
 from . import Stories, Voice
 from . import enhancer_client as enhancer
+
+# The payments kit's server module Items.py shares its name with the client package Items/ (RepeatingPanel rows).
+# On the server it resolves to Items.py, but `anvil validate` reads `.Items` as the client package: hence the Any.
+from . import Items as _items_kit  # noqa: E402
+Items: Any = _items_kit
 
 STYLES = [
     {"key": "kids_book", "label": "Storybook", "note": "Soft gouache paint, like a classic bedtime picture book."},
@@ -533,6 +539,15 @@ def sync(book_row, rows=None, force=False):
     return rows
 
 
+def paint_allowed(r):
+    """The painted edition is a paid extra per book (items kit, product "painted", bought by the book's owner).
+    Books that already have paintings (or saved ones) keep painting free, so nobody loses what they had.
+    Always True while the Stripe gate is off."""
+    if Items.owns(r["owner"], "painted", r.get_id()):
+        return True
+    return bool(_rows(r) or _saved(r))
+
+
 def _own_book(book_id, me):
     r = C.row_by_id(app_tables.books, book_id)
     if r is None or r["owner"] != me or r["is_demo"]:
@@ -582,6 +597,8 @@ def paint_page(book_id, page, style, picture, fresh=False):
     r = _own_book(book_id, me)
     if r is None:
         return C.fail("You can only paint your own books.")
+    if not paint_allowed(r):
+        return C.fail(Items.LOCKED_MESSAGE)
     if not configured():
         return C.fail("The painting studio isn't switched on yet. Please try again later.")
     p = Voice._page(page, r)
@@ -637,6 +654,8 @@ def paint_saved(book_id, style):
     r = _own_book(book_id, me)
     if r is None:
         return C.fail("You can only paint your own books.")
+    if not paint_allowed(r):
+        return C.fail(Items.LOCKED_MESSAGE)
     if style not in BY_STYLE:
         return C.fail("Pick one of the painting styles.")
     lk = look_key(r)

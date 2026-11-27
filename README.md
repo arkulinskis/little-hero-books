@@ -119,6 +119,19 @@ Keep this list current: it is the first thing read before every change.
   queue length) and how many books and pages were painted.
 - **Demo data:** 3 example parents, 4 example heroes (Juniper, Kofi, Amara, Sasha) and 5 example books; remove or reload.
 
+## Paid extras per book ($12 PDF, $19 painted edition)
+
+Making heroes, reading every book on screen and read-aloud stay free. Two one-time extras, bought per book by its owner:
+- **PDF of this book, $12** (picture book or colour-me-in, home or print-ready). The family link shares it.
+  The book page's button reads "Get the PDF ($12)"; the story preview and other people's example books point to
+  making your own book. The PDF is drawn in the browser, so the pages check `Books.pdf_ok` from the server.
+- **Painted edition, $19** ("Paint this book ($19)"). Server check in `Painting.paint_page` / `paint_saved`
+  (`Painting.paint_allowed`). Books that already have paintings keep painting free.
+
+Shared payments kit (items): `server_code/Items.py`, `server_code/items_config.py` (the products), `client_code/items.py`,
+`Dialogs/ItemOffer`, `Dialogs/ItemSales` (Admin -> "Item sales"). **Off until the App Secret `stripe_secret_key` is set**:
+then everything works exactly as before. Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+
 ## Setting it up in Anvil (once)
 
 1. In the Anvil editor: **Create app → Clone from GitHub**, and paste `https://github.com/arkulinskis/little-hero-books`.

@@ -61,6 +61,13 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
 4. `git pull --ff-only` first (Anvil commits IDE edits). Commit only your files as arkulinskis with the Co-Authored-By
    line, `git push origin master`. Risky change: push a branch and ask the user for a debug link of it.
 
+## Paid extras (payments kit, items, 2026-11-27, branch payments)
+
+Products in `server_code/items_config.py` (`book_pdf` $12, `painted` $19, ref = book id, bought by the book's owner).
+New paid extra: add a product, check `Items.owns(owner, code, book_id)` on the server (import it as
+`from . import Items as _items_kit` + `Items: Any = _items_kit`: the client package `Items/` has the same name), send a flag to the
+page and call `items.offer(code, book_id, back)` there; show prices only when `items.gate_on()`. Off = no change.
+
 ## Patterns (how this branch does things)
 
 - **Page** = `<anvil-form layout="Little_Hero_Books.Layouts.Shell" prop:active="home"><anvil-block slot="content">...`
