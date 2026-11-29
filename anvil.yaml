@@ -657,7 +657,7 @@ native_deps:
     <script src="_/theme/ark-music.js?v=6d0ae6dcf6"></script>
     <script src="_/theme/lh-avatar.js?v=bf2491c90d"></script>
     <script src="_/theme/lh-scenes.js?v=a3ae770aa9"></script>
-    <script src="_/theme/lh-book.js?v=ad316f6a90"></script>
+    <script src="_/theme/lh-book.js?v=29c230d52f"></script>
 package_name: Little_Hero_Books
 runtime_options:
   client_version: '3'
