@@ -234,7 +234,7 @@
   /* Story-time music: gentle tracks streamed by ArkMusic (web/pages/_arkmusic.html). Off until someone presses
      Music in the reader (remembered in this browser); it dips while "Read to me" reads. */
   UI.ICONS.music = UI.ICONS.music || '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>';
-  LH.MUSIC = ['small-and-grand-wonder', 'toulouse', 'bright-road'];
+  LH.MUSIC = ['small-and-grand-wonder', 'toulouse', 'bright-road', 'a-boy-and-his-friends', 'coming-home', 'a-moment'];
   LH.music = {
     on: function () { return !!window.ArkMusic && !!UI.store.get('music', false); },
     set: function (v) { UI.store.set('music', !!v); if (v) LH.music.play(); else LH.music.stop(); },
