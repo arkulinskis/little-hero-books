@@ -228,7 +228,16 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
   `STYLE_EXTRA[style]`. Lessons from the first previews: without the hero in words, Clay darkened a fair child's skin
   and dropped the glasses; "Fairy-tale painting" turned the meadow into a forest with a creature; saying "a page of a
   picture book" made the model paint an open book over the characters; "add no creatures" made it drop the bears.
-  Keep the total under 600 characters (Image Enhancer's limit; a server test checks the worst case).
+  Hero + PROMPT + style fix stay under `CORE_PROMPT` (600; a server test checks the worst case).
+- **The page's own words (2026-12-08, the user's ask):** `prompt_for(book, style, page)` then adds `SCENE_INTRO` +
+  `page_words(book, page)`: the story text printed on that page with the tokens filled in for the hero (`_fill`, the
+  same as LH.fill; verse line breaks become spaces), or for the cover the title + blurb, page 1 "A portrait of
+  <name>", the last page "<name> waves goodbye". The intro tells the model the words are only for recognising who
+  and what is in the drawing ("<name> is the child described above"), never to write them or add what they mention
+  but the drawing doesn't show. They go last, so only they get shortened (whole prompt <= `MAX_PROMPT` 1500).
+  **Needs Image Enhancer's branch `longer-prompts`** (its `Styles.MAX_EXTRA` 1500; before that it cut app words at
+  600, so on the old service the page words arrive cut short, the rest intact). `WORDS_VERSION` "2026-12-08" means
+  saved styles from before are painted again. Privacy (legal kit v2026-12-08) says these words are sent.
 - **Saved styles (2026-11-09):** table `saved_paintings` (book, page, style, look, picture, created) keeps every
   finished picture per style (`_save` in `_apply`; older paintings are backfilled by `remember`). `look` =
   `look_key(book)`, a fingerprint of the story + hero look; rows of another look don't match and are deleted when the

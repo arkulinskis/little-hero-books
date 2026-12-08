@@ -77,10 +77,28 @@ STYLE_EXTRA = {
     "fantasy": "Keep the same place, house, trees and sky; make it magical only with light and colour.",
     "claymation": "Model the child in clay of exactly the drawn skin colour.",
 }
-MAX_PROMPT = 600  # Image Enhancer keeps at most 600 characters of an app's extra words
+# The page's own words ride along (2026-12-08, the user's ask), so the painter knows who and what the drawing shows
+# ("Papa Bear", "the porridge", "the red door") instead of guessing from shapes. The words only explain the drawing:
+# the painter is told to recognise things with them, never to write them or to add what the drawing doesn't show.
+SCENE_INTRO = ("What this picture shows, in the words that go with it (use them only to recognise who and what is "
+               "in the drawing; {who}do not write any of these words, and add nothing they mention that isn't drawn): ")
+MAX_SCENE = 900   # characters of the page's words (a verse page of the Christmas poem is ~450)
+MAX_PROMPT = 1500  # Image Enhancer keeps at most this many characters of an app's extra words (600 before 2026-12-08)
+# The part that must always arrive in full: hero + rules + style fix. Image Enhancer versions before 2026-12-08 cut the
+# extra words at 600, so these stay under that and the page's words come last (only they get cut on an old service).
+CORE_PROMPT = 600
 # Part of every saved painting's fingerprint: change it when the words sent to the painter change for the better, so
-# pictures saved with older words aren't reused ("2026-11-09b": the fix for invented glasses and lighter skin).
-WORDS_VERSION = "2026-11-09b"
+# pictures saved with older words aren't reused ("2026-11-09b": the fix for invented glasses and lighter skin;
+# "2026-12-08": the page's own words are sent too).
+WORDS_VERSION = "2026-12-08"
+PRONOUN_WORDS = {
+    "she": {"he": "she", "He": "She", "him": "her", "his": "her", "His": "Her", "child": "girl", "royal": "princess",
+            "royals": "princesses"},
+    "he": {"he": "he", "He": "He", "him": "him", "his": "his", "His": "His", "child": "boy", "royal": "prince",
+           "royals": "princes"},
+    "they": {"he": "they", "He": "They", "him": "them", "his": "their", "His": "Their", "child": "child",
+             "royal": "royal", "royals": "royals"},
+}  # the same as LH.PRONOUNS in theme/assets/lh-avatar.js
 WAITING = "Waiting to reach the painting studio. It will be sent again in a moment."
 # The skin check (LH.skinCheck): how far the child's skin may move in lightness (CIE L*, relative to the whole picture)
 # before the page is painted again. Measured 2026-11-09: correct paintings stay within about +-16 (style lighting
@@ -175,16 +193,77 @@ def hero_words(look, pronoun=None):
     return text + "."
 
 
-def prompt_for(book_row, style):
-    """The extra words sent with each page: the hero in words, the rules, and the style's own fix. Over Image
-    Enhancer's 600 characters, the style fix goes first (never the hero)."""
+def _fill(text, name, pronoun):
+    """A story's tokens filled in for the hero, as LH.fill does in the browser; verse line breaks become spaces."""
+    p = PRONOUN_WORDS.get(pronoun or "", PRONOUN_WORDS["they"])
+    text = re.sub(r"\{(\w+)\}", lambda m: name if m.group(1) == "name" else p.get(m.group(1), m.group(0)), str(text))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _book_part(book_row, key):
+    try:
+        return book_row[key]
+    except Exception:
+        return None
+
+
+def page_words(book_row, page):
+    """What one page's picture shows, in words: the story text printed on that page (tokens filled in for the hero),
+    or for the pages without story text a short line (cover: the title and blurb; 1: the hero's portrait; last: the
+    hero waving goodbye). "" when the page or story is unknown."""
+    if page is None or book_row is None:
+        return ""
+    s = Stories.get(_book_part(book_row, "story"))
+    hero = _book_part(book_row, "hero")
+    if not s or hero is None:
+        return ""
+    try:
+        name, pronoun = (hero["name"] or "").strip() or "the child", hero["pronoun"]
+    except Exception:
+        return ""
+    pages = list(s.get("pages") or [])
+    p = int(page)
+    if p == 0:
+        text = "The cover picture of the story %s: %s" % (s["title"], s.get("blurb") or "")
+    elif p == 1:
+        text = "A portrait of {name}, the child the story is about."
+    elif 2 <= p < len(pages) + 2:
+        text = pages[p - 2]
+    elif p == len(pages) + 2:
+        text = "The last picture of the story: {name} waves goodbye."
+    else:
+        return ""
+    text = _fill(text, name, pronoun)
+    if len(text) > MAX_SCENE:
+        text = text[:MAX_SCENE].rsplit(" ", 1)[0] + "…"
+    return text
+
+
+def prompt_for(book_row, style, page=None):
+    """The extra words sent with each page: the hero in words, the rules, the style's own fix and (with a page) that
+    page's own words with how to use them. The hero, rules and style fix stay under CORE_PROMPT; if they don't, the
+    style fix goes first (never the hero). The page's words come last and are the only part ever shortened."""
     hero = book_row["hero"] if book_row is not None else None
     who = hero_words(hero["look"], hero["pronoun"]) if hero is not None else ""
     for words in ([who, PROMPT, STYLE_EXTRA.get(style, "")], [who, PROMPT]):
-        text = " ".join(w for w in words if w)
-        if len(text) <= MAX_PROMPT:
-            return text
-    return text[:MAX_PROMPT]
+        core = " ".join(w for w in words if w)
+        if len(core) <= CORE_PROMPT:
+            break
+    core = core[:CORE_PROMPT]
+    scene = page_words(book_row, page)
+    if not scene:
+        return core
+    try:
+        name = (hero["name"] or "").strip() if hero is not None else ""
+    except Exception:
+        name = ""
+    intro = SCENE_INTRO.format(who=("%s is the child described above; " % name) if name else "")
+    room = MAX_PROMPT - len(core) - len(intro) - 3
+    if room < 40:
+        return core
+    if len(scene) > room:
+        scene = scene[:room].rsplit(" ", 1)[0] + "…"
+    return "%s %s“%s”" % (core, intro, scene)
 
 
 def seed_for(book_row, page, style):
@@ -443,7 +522,8 @@ def _submit(row):
     _use()
     book = row["book"]
     try:
-        job = enhancer.submit(row["source"], row["style"], prompt=prompt_for(book, row["style"]), fidelity="strict",
+        job = enhancer.submit(row["source"], row["style"], prompt=prompt_for(book, row["style"], row["page"]),
+                              fidelity="strict",
                               megapixels=1.0, seed=_row_seed(row),
                               size="source", fmt="jpeg", ref="lhb:%s:%d" % (book.get_id(), int(row["page"])),
                               callback_url=_callback_url())

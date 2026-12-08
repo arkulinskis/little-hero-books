@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 import anvil.server
 import anvil.users
 
-VERSION = "2026-11-09"
+VERSION = "2026-12-08"
 
 
 def _get(row, col):

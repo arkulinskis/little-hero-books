@@ -156,7 +156,7 @@ def gift_opened(key):
         return C.ok(opened=None)
     r = app_tables.books.get(share_key=key)
     g = _row(r) if r is not None else None
-    if g is None:
+    if g is None or r is None:
         return C.ok(opened=None)
     if g["opened"] is None and not r["is_demo"]:
         day = _day(g["open_on"])

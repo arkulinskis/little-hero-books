@@ -154,7 +154,7 @@ class Gift(GiftTemplate):
         if not r.get("ok"):
             if r.get("later"):
                 self.later_part.visible = True
-                self.later_text.text = r.get("error") or ""
+                self.later_text.text = str(r.get("error") or "")
             else:
                 state.toast(r.get("error") or "That didn’t work.")
             return

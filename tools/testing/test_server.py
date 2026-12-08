@@ -185,7 +185,7 @@ assert again["existed"] and again["book"]["id"] == b["id"] and again["book"]["de
 ok(call("make_book", mila["id"], "pea"))
 shelf = call("get_shelf")
 assert len(shelf["books"]) == 2 and shelf["stats"]["books"] == 2 and len(shelf["heroes"]) == 1 and shelf["heroes"][0]["books"] == 2
-assert len(shelf["examples"]) == len(DD.DEMO_BOOKS) and all(x["demo"] and not x["mine"] for x in shelf["examples"])
+assert len(shelf["examples"]) == len(DD.DEMO_BOOKS) + 1 and all(x["demo"] and not x["mine"] for x in shelf["examples"])
 assert len(ok(call("get_book", b["id"]))["story"]["text"]) == 9
 ok(call("book_read", b["id"]))
 ok(call("book_read", b["id"]))
@@ -384,6 +384,18 @@ assert JOBS["job_0001"]["prompt"].startswith(P.hero_words(hero_now["look"], "she
     "the hero in words comes first"
 assert all("glass" not in j["prompt"].lower() for j in JOBS.values()), "a child without glasses: glasses are never mentioned"
 assert "glass" not in P.PROMPT.lower() and not any("glass" in t.lower() for t in P.STYLE_EXTRA.values())
+# each page also carries its own words (2026-12-08), filled in for the hero, after the hero and rules
+hero_name = hero_now["name"]
+for j in JOBS.values():
+    core, _, scene = j["prompt"].partition("What this picture shows, in the words that go with it")
+    assert scene and len(core.strip()) <= P.CORE_PROMPT and len(j["prompt"]) <= P.MAX_PROMPT, j["prompt"]
+    assert "{" not in j["prompt"] and "do not write any of these words" in scene and hero_name + " is the child" in scene
+assert "The cover picture of the story %s and the Three Bears" % hero_name in JOBS["job_0001"]["prompt"]
+assert "A portrait of %s" % hero_name in JOBS["job_0002"]["prompt"]
+assert "at the edge of a sunny wood" in JOBS["job_0003"]["prompt"] and JOBS["job_0003"]["prompt"].endswith("”")
+assert ("Just then, %s came skipping" % hero_name) in JOBS["job_0004"]["prompt"] and " her favourite song" in JOBS["job_0004"]["prompt"]
+assert "%s waves goodbye" % hero_name in JOBS["job_0012"]["prompt"]
+assert P.page_words(bk_row, 12) == "" and P.page_words(bk_row, None) == "" and P.prompt_for(bk_row, "comic") ==     P.prompt_for(bk_row, "comic", 99), "no page (or a page past the end) = no page words"
 # every pass starts from the drawing that was sent: the studio got exactly those bytes; one stable seed per page + style
 sent0 = T.paintings.get(book=bk_row, page=0)["source"].get_bytes()
 assert JOBS["job_0001"]["image_sha"] == __import__("hashlib").sha1(sent0).hexdigest()
@@ -408,7 +420,7 @@ for st in P.BY_STYLE:
     hero_row = type("H", (), {"__getitem__": lambda self, k: worst if k == "look" else "they"})()
     book_row = {"hero": hero_row}
     text = P.prompt_for(book_row, st)
-    assert len(text) <= P.MAX_PROMPT and text.startswith("Their skin is light brown"), (st, len(text))
+    assert len(text) <= P.CORE_PROMPT and text.startswith("Their skin is light brown"), (st, len(text))
 st = call("get_book", bk)["book"]["paint_state"]
 assert st["status"] == "painting" and st["open"] == 12 and st["done"] == 0 and st["total"] == 12 and st["style_label"] == "Storybook"
 assert 0 < st["seconds_left"] <= 300 and st["page_status"]["11"] == "queued"
@@ -671,7 +683,7 @@ ok(call("delete_book", pea["id"]), "deleting twice is fine")
 as_user(ana)
 assert denied("admin_library")
 as_user(admin)
-assert len(call("admin_library")["stories"]) == 18
+assert len(call("admin_library")["stories"]) == 19  # 18 + the Christmas story
 ov = call("admin_overview")
 assert ov["heroes"] == 11 and ov["books"] == 0 and ov["shared"] == 0
 ok(call("demo_remove"))
@@ -683,7 +695,7 @@ assert DD.state() == "removed", "removed demo data doesn't come back by itself"
 as_user(admin)
 ok(call("demo_load"))
 ok(call("demo_load"))
-assert len(T.heroes.search(is_demo=True)) == len(DD.DEMO_HEROES) and len(T.books.search(is_demo=True)) == len(DD.DEMO_BOOKS), "reloading replaces the demo"
+assert len(T.heroes.search(is_demo=True)) == len(DD.DEMO_HEROES) and len(T.books.search(is_demo=True)) == len(DD.DEMO_BOOKS) + 1, "reloading replaces the demo"
 
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:
@@ -696,7 +708,7 @@ if "legal_server" in M:
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_story", "get_hero", "get_library", "get_book",
-          "get_shared_book"}
+          "get_shared_book", "gift_opened"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
