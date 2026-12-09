@@ -1,12 +1,12 @@
-"""The painted edition end to end, on this PC: Little Hero Books -> Image Enhancer -> its worker -> back.
+"""The painted edition end to end, on this PC: Little Hero App -> Image Enhancer -> its worker -> back.
 
     <python with anvil-uplink + pillow> tools/testing/paint_e2e.py [--shots DIR]     -> PAINT E2E PASSED
 
 Needs the Image Enhancer repo next to this one (../image-enhancer) and Docker Desktop. It
 1. starts Image Enhancer's local App Server (its tools/ui_test.py; container imageenhancer-dev),
-2. adds an API key for Little Hero Books through Uplink (as its console would),
+2. adds an API key for Little Hero App through Uplink (as its console would),
 3. starts Image Enhancer's real PC worker with the built-in test filters (--backend classic: no GPU, no model),
-4. recreates Little Hero Books' local server with the App Secrets image_enhancer_key and image_enhancer_url
+4. recreates Little Hero App' local server with the App Secrets image_enhancer_key and image_enhancer_url
    (http://host.docker.internal:<port>: the container reaches the other one through the host),
 5. runs tools/ui/paint.js at desktop and phone width (tools/ui_test.py --only paint.js): paint a book, watch the
    pictures arrive, the reader, the PDF dialog, reload, back to the drawings, paint again.
@@ -39,10 +39,10 @@ def main():
     anvil.server.connect(ie.UPLINK_KEY, url=ie.URL.replace("http://", "ws://") + "/_/uplink", quiet=True)
     from anvil.tables import app_tables
     key = "ie_" + secrets.token_hex(20)
-    app_tables.clients.add_row(name="Little Hero Books (local test)", key_prefix=key[:9],
+    app_tables.clients.add_row(name="Little Hero App (local test)", key_prefix=key[:9],
                                key_hash=hashlib.sha256(key.encode()).hexdigest(), webhook_secret="whsec_" + secrets.token_hex(12),
                                active=True, hourly_limit=1000, jobs_total=0, is_demo=False, created=dt.datetime.now(dt.timezone.utc))
-    print("ok   API key for Little Hero Books added through Uplink")
+    print("ok   API key for Little Hero App added through Uplink")
 
     tmp = pathlib.Path(tempfile.mkdtemp())
     cfg = tmp / "config.json"

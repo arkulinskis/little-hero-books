@@ -51,7 +51,7 @@ class Gift(GiftTemplate):
             self.date_box.date = datetime.date(*(int(x) for x in self._day.split("-")))
         ready = book.get("gifts_ready", True) is not False
         self.later_part.visible = not ready
-        self.later_text.text = ("Gift wrapping arrives with the next update of Little Hero Books. "
+        self.later_text.text = ("Gift wrapping arrives with the next update of Little Hero App. "
                                 "Until then, the family link works as usual.")
         for c in (self.form_part, self.save_button):
             c.visible = ready

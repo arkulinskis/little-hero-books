@@ -57,7 +57,7 @@
   };
   LH.madeLine = function (book) {
     var d = book.created ? new Date(book.created) : new Date();
-    return 'Made with Little Hero Books on ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+    return 'Made with Little Hero App on ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
   };
   function portrait(hero, o) { return hero ? LH.bookAvatar(hero.look, o) : (o.outline ? LH.outline : LH.soften)(LH.avatarSvg(null, Object.assign({}, o, { ghost: true }))); }
 
@@ -976,7 +976,7 @@
     obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
     obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>');
     var safeTitle = String(title || 'Little Hero Book').replace(/[^\x20-\x7e]/g, '').replace(/([()\\])/g, '\\$1');
-    obj(3, '<< /Title (' + safeTitle + ') /Creator (Little Hero Books) /Producer (Little Hero Books) >>');
+    obj(3, '<< /Title (' + safeTitle + ') /Creator (Little Hero App) /Producer (Little Hero App) >>');
     images.forEach(function (im, i) {
       var pg = 4 + i * 3, ct = pg + 1, ix = pg + 2, size = num(im.pt || 576), b = im.bleedPt || 0, content = 'q ' + size + ' 0 0 ' + size + ' 0 0 cm /Im0 Do Q';
       var boxes = b ? ' /BleedBox [0 0 ' + size + ' ' + size + '] /TrimBox [' + num(b) + ' ' + num(b) + ' ' + num((im.pt || 576) - b) + ' ' + num((im.pt || 576) - b) + ']' : '';
@@ -1225,7 +1225,7 @@
       ctx.fillStyle = '#1E1A33';
       for (var row = 0; row < n; row++) for (var col = 0; col < n; col++) if (q.isDark(row, col)) ctx.fillRect(x0 + (col + 1) * cell, y0 + (row + 1) * cell, cell, cell);
       fitText(ctx, 'Scan to unwrap the book', W / 2, y0 + size + 100, 1180, 48, 600, 'Fredoka', SOFT);
-      fitText(ctx, 'Little Hero Books', W / 2, y0 + size + 166, 1180, 36, 700, 'Nunito', '#6D6490');
+      fitText(ctx, 'Little Hero App', W / 2, y0 + size + 166, 1180, 36, 700, 'Nunito', '#6D6490');
       LH.lastQrText = String(url);
       return new Promise(function (resolve, reject) {
         c.toBlob(function (b) { if (b) { window.LH_LAST_CARD = b; resolve(b); } else reject(new Error('The card could not be made.')); }, 'image/png');

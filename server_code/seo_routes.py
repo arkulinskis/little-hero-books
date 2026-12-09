@@ -14,8 +14,8 @@ except ImportError:  # seo.py imports this file outside Anvil to render previews
     anvil = None
 
 SEO = {
- "name": "Little Hero Books",
- "title": "Little Hero Books: picture books starring your child",
+ "name": "Little Hero App",
+ "title": "Little Hero App: picture books starring your child",
  "tagline": "Design your child as a cartoon, then read stories starring them",
  "description": "Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.",
  "keywords": [
@@ -38,7 +38,7 @@ SEO = {
  "category": "EducationalApplication",
  "audience": "Parents and grandparents of children aged about 3 to 6",
  "about": [
-  "Little Hero Books makes personalised picture books. A parent designs a cartoon look-alike of their child (ages 1 to 12; face, skin tone, hair, eyes, clothes, hats and head coverings, glasses, name and pronouns), then picks from nineteen short stories for ages 3 to 6 (fifteen public-domain fairy tales and fables, three brand-new ones, and The Night Before Christmas, the 1823 poem as first printed), or writes their own story, starting blank or from any story in the library.",
+  "Little Hero App makes personalised picture books. A parent designs a cartoon look-alike of their child (ages 1 to 12; face, skin tone, hair, eyes, clothes, hats and head coverings, glasses, name and pronouns), then picks from nineteen short stories for ages 3 to 6 (fifteen public-domain fairy tales and fables, three brand-new ones, and The Night Before Christmas, the 1823 poem as first printed), or writes their own story, starting blank or from any story in the library.",
   "Every illustration has a space where the child goes, and the app draws the child into it. The finished 12-page book can be read on screen with page turns and Read to me, coloured in with on-screen crayons, or downloaded as an 8 x 8 inch PDF, a print-ready PDF with bleed for photo-book printers, or a colour-me-in book.",
   "Parents can record their own voice reading each page, share a family link so grandparents can read along, and have the whole book repainted in one of six art styles, from watercolour to clay, while the child keeps the look they designed. A book can be wrapped as a present (Gift it): the family link shows a wrapped present with an \"opens in 5 sleeps\" countdown until the day you pick, with a printable gift card and QR code, so it can never arrive late. Bedtime mode dims the pages, reads more slowly, ends on a Goodnight page and can read the whole book with the screen dark."
  ],
@@ -78,7 +78,7 @@ SEO = {
   ]
  ],
  "site": "https://littleheroapp.com",
- "updated": "2026-11-20",
+ "updated": "2026-12-09",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#fff8ec",

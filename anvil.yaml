@@ -3,10 +3,14 @@ db_schema:
   app_settings:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: key
       type: string
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: value
       type: simpleObject
     indexes: []
@@ -15,33 +19,51 @@ db_schema:
   books:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: owner
       target: users
       type: link_single
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: hero
       target: heroes
       type: link_single
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       name: story
       type: string
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       name: dedication
       type: string
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       name: created
       type: datetime
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: times_read
       type: number
-    - admin_ui: {order: 6, width: 200}
+    - admin_ui:
+        order: 6
+        width: 200
       name: last_read
       type: datetime
-    - admin_ui: {order: 7, width: 200}
+    - admin_ui:
+        order: 7
+        width: 200
       name: share_key
       type: string
-    - admin_ui: {order: 8, width: 200}
+    - admin_ui:
+        order: 8
+        width: 200
       name: is_demo
       type: bool
     indexes: []
@@ -50,28 +72,44 @@ db_schema:
   error_log:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: when
       type: datetime
-    - admin_ui: {order: 1, width: 120}
+    - admin_ui:
+        order: 1
+        width: 120
       name: source
       type: string
-    - admin_ui: {order: 2, width: 160}
+    - admin_ui:
+        order: 2
+        width: 160
       name: kind
       type: string
-    - admin_ui: {order: 3, width: 300}
+    - admin_ui:
+        order: 3
+        width: 300
       name: message
       type: string
-    - admin_ui: {order: 4, width: 300}
+    - admin_ui:
+        order: 4
+        width: 300
       name: traceback
       type: string
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: page
       type: string
-    - admin_ui: {order: 6, width: 120}
+    - admin_ui:
+        order: 6
+        width: 120
       name: session
       type: string
-    - admin_ui: {order: 7, width: 200}
+    - admin_ui:
+        order: 7
+        width: 200
       name: user
       target: users
       type: link_single
@@ -81,32 +119,50 @@ db_schema:
   feedback:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: user
       target: users
       type: link_single
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: name
       type: string
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       name: email
       type: string
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       name: kind
       type: string
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       name: message
       type: string
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: context
       type: simpleObject
-    - admin_ui: {order: 6, width: 200}
+    - admin_ui:
+        order: 6
+        width: 200
       name: status
       type: string
-    - admin_ui: {order: 7, width: 200}
+    - admin_ui:
+        order: 7
+        width: 200
       name: note
       type: string
-    - admin_ui: {order: 8, width: 200}
+    - admin_ui:
+        order: 8
+        width: 200
       name: created
       type: datetime
     indexes: []
@@ -115,26 +171,40 @@ db_schema:
   gifts:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: book
       target: books
       type: link_single
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: wrap
       type: string
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       name: sender
       type: string
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       name: open_on
       type: date
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       name: opened
       type: datetime
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: created
       type: datetime
-    - admin_ui: {order: 6, width: 200}
+    - admin_ui:
+        order: 6
+        width: 200
       name: updated
       type: datetime
     indexes: []
@@ -143,26 +213,40 @@ db_schema:
   heroes:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: owner
       target: users
       type: link_single
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: name
       type: string
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       name: pronoun
       type: string
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       name: look
       type: simpleObject
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       name: created
       type: datetime
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: updated
       type: datetime
-    - admin_ui: {order: 6, width: 200}
+    - admin_ui:
+        order: 6
+        width: 200
       name: is_demo
       type: bool
     indexes: []
@@ -171,65 +255,105 @@ db_schema:
   paintings:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: book
       target: books
       type: link_single
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: page
       type: number
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       name: style
       type: string
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       name: source
       type: media
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       name: picture
       type: media
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: picture_style
       type: string
-    - admin_ui: {order: 6, width: 200}
+    - admin_ui:
+        order: 6
+        width: 200
       name: key
       type: string
-    - admin_ui: {order: 7, width: 200}
+    - admin_ui:
+        order: 7
+        width: 200
       name: job_id
       type: string
-    - admin_ui: {order: 8, width: 200}
+    - admin_ui:
+        order: 8
+        width: 200
       name: status
       type: string
-    - admin_ui: {order: 9, width: 200}
+    - admin_ui:
+        order: 9
+        width: 200
       name: error
       type: string
-    - admin_ui: {order: 10, width: 200}
+    - admin_ui:
+        order: 10
+        width: 200
       name: eta
       type: datetime
-    - admin_ui: {order: 11, width: 200}
+    - admin_ui:
+        order: 11
+        width: 200
       name: attempts
       type: number
-    - admin_ui: {order: 12, width: 200}
+    - admin_ui:
+        order: 12
+        width: 200
       name: created
       type: datetime
-    - admin_ui: {order: 13, width: 200}
+    - admin_ui:
+        order: 13
+        width: 200
       name: updated
       type: datetime
-    - admin_ui: {order: 14, width: 200}
+    - admin_ui:
+        order: 14
+        width: 200
       name: checked
       type: datetime
-    - admin_ui: {order: 15, width: 200}
+    - admin_ui:
+        order: 15
+        width: 200
       name: look
       type: string
-    - admin_ui: {order: 16, width: 200}
+    - admin_ui:
+        order: 16
+        width: 200
       name: fresh
       type: bool
-    - admin_ui: {order: 17, width: 200}
+    - admin_ui:
+        order: 17
+        width: 200
       name: verified
       type: bool
-    - admin_ui: {order: 18, width: 200}
+    - admin_ui:
+        order: 18
+        width: 200
       name: auto_retries
       type: number
-    - admin_ui: {order: 19, width: 200}
+    - admin_ui:
+        order: 19
+        width: 200
       name: skin_check
       type: simpleObject
     indexes: []
@@ -238,23 +362,35 @@ db_schema:
   saved_paintings:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: book
       target: books
       type: link_single
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: page
       type: number
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       name: style
       type: string
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       name: look
       type: string
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       name: picture
       type: media
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: created
       type: datetime
     indexes: []
@@ -263,35 +399,55 @@ db_schema:
   user_stories:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: owner
       target: users
       type: link_single
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: key
       type: string
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       name: title
       type: string
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       name: blurb
       type: string
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       name: color
       type: string
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: cover
       type: string
-    - admin_ui: {order: 6, width: 200}
+    - admin_ui:
+        order: 6
+        width: 200
       name: pages
       type: simpleObject
-    - admin_ui: {order: 7, width: 200}
+    - admin_ui:
+        order: 7
+        width: 200
       name: base
       type: string
-    - admin_ui: {order: 8, width: 200}
+    - admin_ui:
+        order: 8
+        width: 200
       name: created
       type: datetime
-    - admin_ui: {order: 9, width: 200}
+    - admin_ui:
+        order: 9
+        width: 200
       name: updated
       type: datetime
     indexes: []
@@ -300,63 +456,93 @@ db_schema:
   users:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       client_hidden: false
       name: email
       type: string
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       client_hidden: true
       name: enabled
       type: bool
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       client_hidden: true
       name: last_login
       type: datetime
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       client_hidden: true
       name: password_hash
       type: string
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       client_hidden: true
       name: n_password_failures
       type: number
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       client_hidden: true
       name: confirmed_email
       type: bool
-    - admin_ui: {order: 6, width: 200}
+    - admin_ui:
+        order: 6
+        width: 200
       client_hidden: true
       name: signed_up
       type: datetime
-    - admin_ui: {order: 7, width: 200}
+    - admin_ui:
+        order: 7
+        width: 200
       client_hidden: false
       name: display_name
       type: string
-    - admin_ui: {order: 8, width: 200}
+    - admin_ui:
+        order: 8
+        width: 200
       client_hidden: false
       name: is_admin
       type: bool
-    - admin_ui: {order: 9, width: 200}
+    - admin_ui:
+        order: 9
+        width: 200
       client_hidden: false
       name: is_demo
       type: bool
-    - admin_ui: {order: 10, width: 200}
+    - admin_ui:
+        order: 10
+        width: 200
       client_hidden: false
       name: last_seen
       type: datetime
-    - admin_ui: {order: 11, width: 200}
+    - admin_ui:
+        order: 11
+        width: 200
       client_hidden: false
       name: legal_version
       type: string
-    - admin_ui: {order: 12, width: 200}
+    - admin_ui:
+        order: 12
+        width: 200
       client_hidden: false
       name: legal_accepted_at
       type: datetime
-    - admin_ui: {order: 13, width: 200}
+    - admin_ui:
+        order: 13
+        width: 200
       client_hidden: false
       name: legal_source
       type: string
-    - admin_ui: {order: 14, width: 200}
+    - admin_ui:
+        order: 14
+        width: 200
       client_hidden: true
       name: remembered_logins
       type: simpleObject
@@ -366,63 +552,79 @@ db_schema:
   voice_pages:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui:
+        order: 0
+        width: 200
       name: book
       target: books
       type: link_single
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui:
+        order: 1
+        width: 200
       name: page
       type: number
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui:
+        order: 2
+        width: 200
       name: audio
       type: media
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui:
+        order: 3
+        width: 200
       name: seconds
       type: number
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui:
+        order: 4
+        width: 200
       name: key
       type: string
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui:
+        order: 5
+        width: 200
       name: created
       type: datetime
     indexes: []
     server: full
     title: Voice pages
-metadata: {description: 'Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.', logo_img: 'asset:icon-512.png', title: 'Little Hero App: picture books starring your child'}
+metadata:
+  description: Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or
+    write your own. Nineteen stories for ages 3 to 6.
+  logo_img: asset:icon-512.png
+  title: 'Little Hero App: picture books starring your child'
 name: Little Hero App
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=f1da9fe3ce"></script>
+    <script src="_/theme/legal-kit.js?v=4622dd3479"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/littleherobooks.json and run seo.py, not here) -->
     <link rel="canonical" href="https://littleheroapp.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="keywords" content="personalised children&#x27;s book, custom picture book, book with my child&#x27;s name, personalized storybook PDF, fairy tales for kids, bedtime stories ages 3 to 6, child cartoon avatar, printable picture book, personalised colouring book, inclusive kids books, gift for grandchildren, personalised Christmas book, Night Before Christmas with my child&#x27;s name, digital Christmas gift for kids">
     <meta name="author" content="Arkvital">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Little Hero Books">
-    <meta property="og:title" content="Little Hero Books: picture books starring your child">
+    <meta property="og:site_name" content="Little Hero App">
+    <meta property="og:title" content="Little Hero App: picture books starring your child">
     <meta property="og:description" content="Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.">
     <meta property="og:locale" content="en_CA">
     <meta property="og:url" content="https://littleheroapp.com/">
     <meta property="og:image" content="https://littleheroapp.com/_/theme/og-image.png">
     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Little Hero Books: Design your child as a cartoon, then read stories starring them">
+    <meta property="og:image:alt" content="Little Hero App: Design your child as a cartoon, then read stories starring them">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Little Hero Books: picture books starring your child">
+    <meta name="twitter:title" content="Little Hero App: picture books starring your child">
     <meta name="twitter:description" content="Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.">
     <meta name="twitter:image" content="https://littleheroapp.com/_/theme/og-image.png">
-    <link rel="alternate" type="text/plain" title="Little Hero Books for AI assistants" href="https://littleheroapp.com/llms.txt">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://littleheroapp.com/#app", "name": "Little Hero Books", "url": "https://littleheroapp.com/", "description": "Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.", "image": "https://littleheroapp.com/_/theme/og-image.png", "serviceType": "Design your child as a cartoon, then read stories starring them", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://littleheroapp.com/", "name": "Web browser", "availableLanguage": "en"}, "audience": {"@type": "Audience", "audienceType": "Parents and grandparents of children aged about 3 to 6"}}, {"@type": "WebSite", "@id": "https://littleheroapp.com/#site", "url": "https://littleheroapp.com/", "name": "Little Hero Books", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
+    <link rel="alternate" type="text/plain" title="Little Hero App for AI assistants" href="https://littleheroapp.com/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://littleheroapp.com/#app", "name": "Little Hero App", "url": "https://littleheroapp.com/", "description": "Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.", "image": "https://littleheroapp.com/_/theme/og-image.png", "serviceType": "Design your child as a cartoon, then read stories starring them", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://littleheroapp.com/", "name": "Web browser", "availableLanguage": "en"}, "audience": {"@type": "Audience", "audienceType": "Parents and grandparents of children aged about 3 to 6"}}, {"@type": "WebSite", "@id": "https://littleheroapp.com/#site", "url": "https://littleheroapp.com/", "name": "Little Hero App", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
     <noscript><div class="seo-noscript">
-    <h1>Little Hero Books: picture books starring your child</h1>
+    <h1>Little Hero App: picture books starring your child</h1>
     <p>Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.</p>
-    <p>Little Hero Books makes personalised picture books. A parent designs a cartoon look-alike of their child (ages 1 to 12; face, skin tone, hair, eyes, clothes, hats and head coverings, glasses, name and pronouns), then picks from nineteen short stories for ages 3 to 6 (fifteen public-domain fairy tales and fables, three brand-new ones, and The Night Before Christmas, the 1823 poem as first printed), or writes their own story, starting blank or from any story in the library.</p>
+    <p>Little Hero App makes personalised picture books. A parent designs a cartoon look-alike of their child (ages 1 to 12; face, skin tone, hair, eyes, clothes, hats and head coverings, glasses, name and pronouns), then picks from nineteen short stories for ages 3 to 6 (fifteen public-domain fairy tales and fables, three brand-new ones, and The Night Before Christmas, the 1823 poem as first printed), or writes their own story, starting blank or from any story in the library.</p>
     <p>Every illustration has a space where the child goes, and the app draws the child into it. The finished 12-page book can be read on screen with page turns and Read to me, coloured in with on-screen crayons, or downloaded as an 8 x 8 inch PDF, a print-ready PDF with bleed for photo-book printers, or a colour-me-in book.</p>
     <p>Parents can record their own voice reading each page, share a family link so grandparents can read along, and have the whole book repainted in one of six art styles, from watercolour to clay, while the child keeps the look they designed. A book can be wrapped as a present (Gift it): the family link shows a wrapped present with an &quot;opens in 5 sleeps&quot; countdown until the day you pick, with a printable gift card and QR code, so it can never arrive late. Bedtime mode dims the pages, reads more slowly, ends on a Goodnight page and can read the whole book with the screen dark.</p>
     <p>Who it's for: Parents and grandparents of children aged about 3 to 6</p>
     <h2>What it does</h2><ul><li>A hero studio for ages 1 to 12 with 20 skin tones, 30 hairstyles and 20 outfits</li><li>Head coverings including hijab, patka and kippah</li><li>Nineteen stories for ages 3 to 6 (fifteen classic tales, three new ones and The Night Before Christmas), with your child drawn into every picture</li><li>Write your own story: start blank or change any story, and pick a library picture for every page</li><li>Read on screen with Read to me, or record your own voice page by page</li><li>Colour me in: every picture becomes an outline to colour with on-screen crayons</li><li>Paint this book: repaint every picture in one of six art styles</li><li>Download an 8 x 8 inch PDF, a print-ready PDF with bleed, or a colour-me-in book</li><li>Family links so grandparents can read the book too</li><li>Gift it: wrap a book as a present that unwraps on Christmas morning (or any day), with a printable gift card and QR code</li><li>Bedtime mode: dim warm pages, a slower reading voice, a Goodnight page and Just listen with the screen dark</li></ul>
     <h2>Questions</h2><h3>Which stories are included?</h3><p>Nineteen stories: fifteen public-domain fairy tales and fables, such as The Three Bears, Jack and the Beanstalk, The Lion and the Mouse and Stone Soup, three brand-new ones (The Lost Little Star, The Puddle Parade, The Hiccupy Dragon), each 300 to 500 words for children aged 3 to 6, and The Night Before Christmas (the 1823 poem as first printed, with the child as the listener). Parents can also write their own stories.</p><h3>Can I print the book?</h3><p>Yes. Download an 8 x 8 inch PDF for a home printer, a print-ready PDF with bleed for photo-book printers (8 x 8 in, 8.5 x 8.5 in or 20 x 20 cm), or a colour-me-in book.</p><h3>Do I upload a photo of my child?</h3><p>No. You design a cartoon look-alike by choosing features; no photo is needed.</p><h3>Can the pictures look painted?</h3><p>Yes. Paint this book repaints every picture in one of six styles (Storybook, Watercolour, 3D cartoon, Clay, Comic book, Fairy-tale painting), keeping the look you designed.</p><h3>Can I give a book as a Christmas present?</h3><p>Yes. Gift it wraps a book&#x27;s family link as a present from Grandma, Grandpa, Santa or the whole family. Until the day you pick, the link shows a wrapped present and how many sleeps are left; on the day the child taps the bow to unwrap it. You can print a gift card with a QR code to put under the tree. A link can&#x27;t arrive late, and it&#x27;s free.</p>
-    <p><a href="https://littleheroapp.com/about">About Little Hero Books</a> &middot; <a href="https://littleheroapp.com/llms.txt">Little Hero Books for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Little Hero Books needs JavaScript in your browser.</p>
+    <p><a href="https://littleheroapp.com/about">About Little Hero App</a> &middot; <a href="https://littleheroapp.com/llms.txt">Little Hero App for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Little Hero App needs JavaScript in your browser.</p>
     </div></noscript>
     <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -455,27 +657,42 @@ native_deps:
     <script src="_/theme/ark-music.js?v=6d0ae6dcf6"></script>
     <script src="_/theme/lh-avatar.js?v=bf2491c90d"></script>
     <script src="_/theme/lh-scenes.js?v=a3ae770aa9"></script>
-    <script src="_/theme/lh-book.js?v=29c230d52f"></script>
+    <script src="_/theme/lh-book.js?v=35ff0e3347"></script>
 package_name: Little_Hero_App
 runtime_options:
   client_version: '3'
-  server_spec: {base: python314}
+  server_spec:
+    base: python314
   version: 3
 secrets:
   image_enhancer_key:
     type: secret
     value:
-      773OKZPRGET6ZXWD: {? '' : 20avChphA+LDctOIdhj20PnKCizwILosrTD/6l/GvAkLfjor+6gzBJte+SXNzmuo/oR0gX3lb39K2TkgUNkGVj/Wrgse9G7GwJSG2r/lOfN2j6TlkC/W0SEthq4teHCcds++MW4AXz7P9Y2IeJxYcct80i8HsosPPvJwU7q0eIXQ6IoIczAb284k5Qr+axCpdpn9u1EU7dy3k/+pyBOSe368raB16XZIOkNl+gOR3peWqJ+aDlZnWEbYIP8h5g==}
+      773OKZPRGET6ZXWD:
+        ? ''
+        : 20avChphA+LDctOIdhj20PnKCizwILosrTD/6l/GvAkLfjor+6gzBJte+SXNzmuo/oR0gX3lb39K2TkgUNkGVj/Wrgse9G7GwJSG2r/lOfN2j6TlkC/W0SEthq4teHCcds++MW4AXz7P9Y2IeJxYcct80i8HsosPPvJwU7q0eIXQ6IoIczAb284k5Qr+axCpdpn9u1EU7dy3k/+pyBOSe368raB16XZIOkNl+gOR3peWqJ+aDlZnWEbYIP8h5g==
   image_enhancer_webhook_secret:
     type: secret
     value:
-      773OKZPRGET6ZXWD: {? '' : th+7H2wCTDmV/R1jjLApsBO/DviXfyeb4brzTpolMD8+sZ1pu7HkqRQOofszG/lfIMdrdyKs785SbpLgMM+yQw8ZVZQg3SzecIJ45taH4MZtuh0v3Em8BMGcE9c2IYM5sFCymdLaZ2wsa2RNQp65VFQEvNvbftm+EwegYQgq6FXO/ZDOjmDoJoFJePth1H45ocJ32rihg1Bl2uhvxrHfT17v1h5KFm6erZMiZ0K8xH4kWrNrm3dI1G+PGw/3BBnQ/UdWAg==}
+      773OKZPRGET6ZXWD:
+        ? ''
+        : th+7H2wCTDmV/R1jjLApsBO/DviXfyeb4brzTpolMD8+sZ1pu7HkqRQOofszG/lfIMdrdyKs785SbpLgMM+yQw8ZVZQg3SzecIJ45taH4MZtuh0v3Em8BMGcE9c2IYM5sFCymdLaZ2wsa2RNQp65VFQEvNvbftm+EwegYQgq6FXO/ZDOjmDoJoFJePth1H45ocJ32rihg1Bl2uhvxrHfT17v1h5KFm6erZMiZ0K8xH4kWrNrm3dI1G+PGw/3BBnQ/UdWAg==
 services:
-- client_config: {enable_v2: true}
+- client_config:
+    enable_v2: true
   server_config: {}
   source: /runtime/services/tables.yml
-- client_config: {allow_remember_me: true, allow_signup: true, confirm_email: false, enable_automatically: true, remember_me_days: 30, require_secure_passwords: true, use_email: true, use_google: true}
-  server_config: {user_table: users}
+- client_config:
+    allow_remember_me: true
+    allow_signup: true
+    confirm_email: false
+    enable_automatically: true
+    remember_me_days: 30
+    require_secure_passwords: true
+    use_email: true
+    use_google: true
+  server_config:
+    user_table: users
   source: /runtime/services/anvil/users.yml
 - client_config: {}
   server_config: {}
@@ -483,5 +700,7 @@ services:
 - client_config: {}
   server_config: {}
   source: /runtime/services/anvil/secrets.yml
-startup: {module: startup, type: module}
+startup:
+  module: startup
+  type: module
 uplink_visible: true

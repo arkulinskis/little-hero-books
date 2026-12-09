@@ -3,7 +3,7 @@
     <div class="au-wrap">
       <div class="ui-card au-card">
         <anvil-component type="Label" name="heading" prop:role='["au-title"]' prop:text="Welcome back"></anvil-component>
-        <anvil-component type="Label" name="sub" prop:role='["au-sub"]' prop:text="Sign in to continue to Little Hero Books."></anvil-component>
+        <anvil-component type="Label" name="sub" prop:role='["au-sub"]' prop:text="Sign in to continue to Little Hero App."></anvil-component>
       
         <div role="tablist" class="ui-seg" anvil:name="mode_tabs">
           <button type="button" data-mode="login" anvil:on-dom:click="self.mode_click" anvil:name="tab_login">Sign in</button>
@@ -36,7 +36,7 @@
         <div class="au-links">
           <a href="#auth/reset" data-mode="reset" anvil:on-dom:click="self.mode_click" anvil:name="forgot_link">Forgot your password?</a>
           <a href="#auth" data-mode="login" anvil:on-dom:click="self.mode_click" anvil:name="back_link"><i class="ic ic-back"></i> Back to sign in</a>
-          <a href="#landing">About Little Hero Books</a>
+          <a href="#landing">About Little Hero App</a>
         </div>
       </div>
     </div>

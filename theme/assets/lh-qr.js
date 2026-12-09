@@ -1,4 +1,4 @@
-/* qrcode-generator 1.4.4, Kazuhiko Arase, MIT licence (npm qrcode-generator), copied from ArviStay (theme/assets/ns-qr.js). AMD/CommonJS tail removed: sets window.qrcode. Little Hero Books loads it only when a gift card is made (LH.qrReady in lh-book.js). */
+/* qrcode-generator 1.4.4, Kazuhiko Arase, MIT licence (npm qrcode-generator), copied from ArviStay (theme/assets/ns-qr.js). AMD/CommonJS tail removed: sets window.qrcode. Little Hero App loads it only when a gift card is made (LH.qrReady in lh-book.js). */
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript

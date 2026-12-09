@@ -1,9 +1,9 @@
 ---
 name: littleherobooks
-description: Context, workflow and recipes for Little Hero Books (folder little-hero-books-components, master), the user's personalised picture-book app, built as native Anvil Forms (Python + HTML templates, layouts, custom components, RepeatingPanels) since 2026-11-02. Load before any change to it.
+description: Context, workflow and recipes for Little Hero App (folder little-hero-books-components, master), the user's personalised picture-book app, built as native Anvil Forms (Python + HTML templates, layouts, custom components, RepeatingPanels) since 2026-11-02. Load before any change to it.
 ---
 
-# Little Hero Books (native Anvil Forms)
+# Little Hero App (native Anvil Forms)
 
 **What it is:** personalised picture books (hero studio, 19 stories, write your own, reader, PDF, family links, Gift it, Bedtime; README.md lists every
 feature). Since 2026-11-02 the interface is native Anvil Forms: one Python Form per page with an HTML template, a layout
@@ -63,7 +63,7 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
 
 ## Patterns (how this branch does things)
 
-- **Page** = `<anvil-form layout="Little_Hero_Books.Layouts.Shell" prop:active="home"><anvil-block slot="content">...`
+- **Page** = `<anvil-form layout="Little_Hero_App.Layouts.Shell" prop:active="home"><anvil-block slot="content">...`
   + a class taking `args=()` (the URL parts). Add it to `router.PAGES` and `router._form`.
 - **Anvil keeps the layout instance between pages** (open_form only swaps the slot when the layout matches). So
   anything in the Shell that depends on who is signed in is redrawn in `Shell.refresh()` (router calls it after
@@ -90,7 +90,7 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
 ## More stories + Write your own (2026-11-17, the user's ask)
 
 - **Six new library stories**: lion, stonesoup, mice (Aesop / folk, public domain) and star, puddles, dragon (made up:
-  `"original": True` in Stories.py, source "A brand-new story, written for Little Hero Books.", shown with a "New
+  `"original": True` in Stories.py, source "A brand-new story, written for Little Hero App.", shown with a "New
   story" badge). Pictures in lh-scenes.js, block "kits for the tales added 2026-11-17" (lion, net, acacia/savanna,
   well, vegetables, oak, cake/cheese/jelly/teapot, mouseHole, starFriend, owl, kite, torch, frog, umbrella, puddle,
   splash, rainbow, bench, boots, dragon, popcorn, flame, marshmallow, cave, peak, dragonTown; extra LH.PEOPLE traveller,

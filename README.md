@@ -1,4 +1,4 @@
-# Little Hero Books
+# Little Hero App
 
 Personalised picture books for little ones. A parent designs a cartoon look-alike of their child (face, skin tone,
 hair, eyes, clothes, hats, glasses, plus name and pronouns), then picks from nineteen short stories (fifteen public-domain
@@ -126,7 +126,7 @@ Keep this list current: it is the first thing read before every change.
 3. Open the app in the editor. If it shows a **Schema Mismatch** alert, choose **"The schema of the source code is correct"** so Anvil creates the tables.
 4. **Run** it and sign up with **your admin email** (App Secret `admin_emails`) straight away (that account becomes the admin).
 5. **Publish** (Publish → public URL, or your own domain).
-6. **Painting (optional):** in Image Enhancer's console make a key for Little Hero Books (Apps & keys). In this app's
+6. **Painting (optional):** in Image Enhancer's console make a key for Little Hero App (Apps & keys). In this app's
    **App Secrets** add `image_enhancer_key` (the key) and `image_enhancer_webhook_secret` (the secret shown with it).
    If Image Enhancer doesn't live at image-enhancer.anvil.app, paste its address in Admin → Painting. "Check the
    connection" there confirms it. Without the key, "Paint this book" says the studio isn't open yet.

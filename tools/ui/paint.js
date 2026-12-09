@@ -1,4 +1,4 @@
-/* The painted edition, end to end: Little Hero Books -> Image Enhancer -> its worker -> back into the reader.
+/* The painted edition, end to end: Little Hero App -> Image Enhancer -> its worker -> back into the reader.
    Needs a local Image Enhancer with a worker running and the App Secrets set: tools/testing/paint_e2e.py starts it all
    and runs `ui_test.py --only paint.js`. Runs after seed.js (a fresh account with a hero and one book, window.SEED).
    Resolves to {ok, log}. Keep log lines ASCII (the Windows console). */

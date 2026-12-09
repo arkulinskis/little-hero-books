@@ -18,7 +18,7 @@ from . import Painting, Voice
 
 WRAPS = {"christmas": "Christmas", "birthday": "Birthday", "stars": "Starry night", "crayons": "Crayons"}
 SENDERS = ["Grandma", "Grandpa", "Grandma & Grandpa", "Mum", "Dad", "Mum & Dad", "Auntie", "Uncle", "Your family", "Santa"]
-LATER = "Gift wrapping arrives with the next update of Little Hero Books. Your family link works as usual."
+LATER = "Gift wrapping arrives with the next update of Little Hero App. Your family link works as usual."
 
 
 def _table():

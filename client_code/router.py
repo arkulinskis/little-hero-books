@@ -24,7 +24,7 @@ PAGES = {
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
-APP_NAME = "Little Hero Books"
+APP_NAME = "Little Hero App"
 _r: dict = {"after": "", "listening": False}
 
 

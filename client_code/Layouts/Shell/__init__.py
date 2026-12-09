@@ -13,13 +13,13 @@ THEMES = ["auto", "light", "dark"]
 
 class Shell(ShellTemplate):
     """The frame around every page: header (menu for members, Sign in / Get started for visitors), the account menu,
-    the footer and the phone tab bar. Pages use it with <anvil-form layout="Little_Hero_Books.Layouts.Shell">."""
+    the footer and the phone tab bar. Pages use it with <anvil-form layout="Little_Hero_App.Layouts.Shell">."""
 
     def __init__(self, **properties):
         self._active, self._ready = "", False
         super().__init__(**properties)
         self._ready = True
-        self.copyright_label.text = "© %d Little Hero Books" % datetime.date.today().year
+        self.copyright_label.text = "© %d Little Hero App" % datetime.date.today().year
         self._show_theme()
         self._paint_active()
         self._outside = anvil.js.report_exceptions(self._close_menu_outside)

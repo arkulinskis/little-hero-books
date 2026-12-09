@@ -2,7 +2,7 @@
 
 Image Enhancer is Arkvital's own image service (github.com/arkulinskis/image-enhancer): an Anvil app with a queue,
 and a PC that repaints one picture at a time with an open image model (FLUX.2 [klein] 4B in ComfyUI). Nothing goes
-to an outside AI company. This module is the only part of Little Hero Books that talks to it (enhancer_client.py).
+to an outside AI company. This module is the only part of Little Hero App that talks to it (enhancer_client.py).
 
 How a book gets painted:
   1. On the book page the owner presses "Paint this book" and picks a style (Dialogs/Paint). The browser draws each
