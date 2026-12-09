@@ -1,4 +1,4 @@
-<anvil-form layout="Little_Hero_Books.Layouts.Shell" prop:active="landing">
+<anvil-form layout="Little_Hero_App.Layouts.Shell" prop:active="landing">
   <anvil-block slot="content">
     <div class="page-landing">
       <section class="lp-hero">
@@ -7,12 +7,12 @@
             <h1>Classic bedtime stories, <em>starring your child</em></h1>
             <p class="lp-lead">Build a cartoon look-alike of your little one, from curls to freckles. Then watch them step into <span anvil:dom-node="count_lead">nineteen</span> stories (or one you write yourself), and download each book as a PDF to read, print, colour in or share.</p>
             <div class="lp-cta" anvil:name="guest_cta">
-              <a class="ui-btn primary lg" href="#studio"><i class="ic ic-wand"></i>Design your hero</a>
-              <a class="ui-btn lg sun" href="#library">Browse the stories</a>
+              <a href="#studio" class="ui-btn primary lg"><i class="ic ic-wand"></i>Design your hero</a>
+              <a href="#library" class="ui-btn lg sun">Browse the stories</a>
             </div>
             <div class="lp-cta" anvil:name="member_cta">
-              <a class="ui-btn primary lg" href="#home">Open my bookshelf <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg sun" href="#library">The stories</a>
+              <a href="#home" class="ui-btn primary lg">Open my bookshelf <i class="ic ic-arrow"></i></a>
+              <a href="#library" class="ui-btn lg sun">The stories</a>
             </div>
             <p class="small muted lp-signup" anvil:name="signup_note">No sign-up needed to try. <a href="#auth/signup"><b>Create a free account</b></a> to keep a bookshelf.</p>
             <div class="lp-proof">
@@ -21,15 +21,15 @@
               <span><i class="ic ic-check"></i>Print-ready PDF</span>
             </div>
           </div>
-          <div class="lp-art" aria-hidden="true">
+          <div aria-hidden="true" class="lp-art">
             <div class="lpx-book" anvil:name="art_book">
               <div class="l"><div class="pic">
-                <anvil-component type="Little_Hero_Books.Components.Scene" name="art_scene" prop:story_key="bears" prop:page="3" prop:align="right"></anvil-component>
-              </div></div>
+                  <anvil-component type="Little_Hero_App.Components.Scene" name="art_scene" prop:story_key="bears" prop:page="3" prop:align="right"></anvil-component>
+                </div></div>
               <div class="r"><p anvil:dom-node="art_text"></p><div class="num">4</div></div>
             </div>
             <div class="lpx-sticker s1">
-              <span class="face"><anvil-component type="Little_Hero_Books.Components.Avatar" name="art_face" prop:crop="head"></anvil-component></span>
+              <span class="face"><anvil-component type="Little_Hero_App.Components.Avatar" name="art_face" prop:crop="head"></anvil-component></span>
               <span><anvil-component type="Label" name="art_name" prop:role='["sticker-name"]'></anvil-component><small>the hero of every page</small></span>
             </div>
             <div class="lpx-sticker s2"><i style="background:#6A4024"></i><i style="background:#D9692A"></i><i style="background:#EECB6E"></i><i style="background:#231C24"></i><i style="background:#FF8FB8"></i></div>
@@ -37,37 +37,37 @@
           </div>
         </div>
       </section>
-
-      <section class="lp-gift" anvil:name="gift_strip" aria-labelledby="lp-gift-h">
+    
+      <section aria-labelledby="lp-gift-h" class="lp-gift" anvil:name="gift_strip">
         <div class="ui-wrap">
           <div class="lp-gift-in">
-            <div class="lp-gift-art" anvil:dom-node="gift_art" aria-hidden="true"></div>
+            <div anvil:dom-node="gift_art" aria-hidden="true" class="lp-gift-art"></div>
             <div class="lp-gift-copy">
               <h2 id="lp-gift-h">A Christmas gift that can’t arrive late</h2>
               <p>Made in five minutes, wrapped in a link, unwrapped on Christmas morning. Your little one taps the bow, the paper falls away, and there they are, the hero of The Night Before Christmas. Print the gift card for under the tree.</p>
               <div class="lp-cta">
-                <a class="ui-btn primary" href="#story/christmas"><i class="ic ic-gift"></i>Make the Christmas book</a>
-                <a class="ui-btn" href="#read/demo-gift-juniper"><i class="ic ic-sparkle"></i>Unwrap an example</a>
+                <a href="#story/christmas" class="ui-btn primary"><i class="ic ic-gift"></i>Make the Christmas book</a>
+                <a href="#read/demo-gift-juniper" class="ui-btn"><i class="ic ic-sparkle"></i>Unwrap an example</a>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      <section class="lp-section ytf" id="watch">
+    
+      <section id="watch" class="lp-section ytf">
         <div class="ui-wrap">
           <div class="ytf-in">
             <div class="ytf-copy">
-              <div class="eyebrow"><svg viewBox="0 0 28 20" width="20" height="14" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0033"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/></svg>Watch</div><!-- design-ok: kicker-eyebrow (the shared Watch section, youtube/watch_section.py) -->
+              <div class="eyebrow"><svg viewBox="0 0 28 20" width="20" height="14" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0033"></rect><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"></path></svg>Watch</div><!-- design-ok: kicker-eyebrow (the shared Watch section, youtube/watch_section.py) -->
               <h2>See Little Hero Books in about a minute</h2>
               <p>A short video tour of what Little Hero Books does and how it works.</p>
-              <a class="ytf-link" href="https://www.youtube.com/watch?v=GGIkFuY4_pc" target="_blank" rel="noopener">Watch on YouTube &#8599;</a>
+              <a href="https://www.youtube.com/watch?v=GGIkFuY4_pc" target="_blank" rel="noopener" class="ytf-link">Watch on YouTube ↗</a>
             </div>
             <div>
-              <div class="ytf-frame" anvil:dom-node="yt_frame">
-                <button type="button" class="ytf-cover" anvil:dom-node="yt_cover" aria-label="Play the Little Hero Books video (1:14)">
-                  <img src="_/theme/yt-cover.jpg" alt="" loading="lazy" decoding="async" width="960" height="540">
-                  <span class="ytf-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.2 1.4 26.5 1.4 26.5 1.4s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0033"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+              <div anvil:dom-node="yt_frame" class="ytf-frame">
+                <button type="button" anvil:dom-node="yt_cover" aria-label="Play the Little Hero Books video (1:14)" class="ytf-cover">
+                  <img src="_/theme/yt-cover.jpg" alt loading="lazy" decoding="async" width="960" height="540" />
+                  <span aria-hidden="true" class="ytf-play"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.2 1.4 26.5 1.4 26.5 1.4s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0033"></path><path d="M45 24 27 14v20z" fill="#fff"></path></svg></span>
                   <span class="ytf-len">1:14</span>
                 </button>
               </div>
@@ -76,8 +76,8 @@
           </div>
         </div>
       </section>
-
-      <section class="lp-section" id="how">
+    
+      <section id="how" class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head"><h2>From giggles to bedtime in three steps</h2><p>About five minutes, start to finish.</p></div>
           <div class="lp-steps">
@@ -87,17 +87,17 @@
           </div>
         </div>
       </section>
-
+    
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head"><h2><span anvil:dom-node="count_head">Nineteen</span> stories, one little hero</h2><p>Tap a face to change who stars in the whole library.</p></div>
-          <anvil-component type="RepeatingPanel" name="shelf_panel" prop:item_template="Little_Hero_Books.Items.ShelfCover" prop:role='["lp-shelf"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="shelf_panel" prop:item_template="Little_Hero_App.Items.ShelfCover" prop:role='["lp-shelf"]'></anvil-component>
           <div class="lp-plank"></div>
           <anvil-component type="Timer" name="pal_timer" prop:interval="4.2"></anvil-component>
-          <anvil-component type="RepeatingPanel" name="pals_panel" prop:item_template="Little_Hero_Books.Items.PalButton" prop:role='["lp-pals"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="pals_panel" prop:item_template="Little_Hero_App.Items.PalButton" prop:role='["lp-pals"]'></anvil-component>
         </div>
       </section>
-
+    
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head"><h2>Little touches, big smiles</h2></div>
@@ -114,7 +114,7 @@
           </div>
         </div>
       </section>
-
+    
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head"><h2>Made for families, kind by design</h2></div>
@@ -125,7 +125,7 @@
           </div>
         </div>
       </section>
-
+    
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head"><h2>Questions parents ask</h2></div>
@@ -141,12 +141,12 @@
           </div>
         </div>
       </section>
-
+    
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-band">
             <div><h2>Tonight’s story could star them</h2><p>Make a hero in a minute. No sign-up needed to try.</p></div>
-            <a class="ui-btn lg" href="#studio" anvil:name="band_link"><i class="ic ic-wand"></i>Design your hero</a>
+            <a href="#studio" class="ui-btn lg" anvil:name="band_link"><i class="ic ic-wand"></i>Design your hero</a>
           </div>
         </div>
       </section>

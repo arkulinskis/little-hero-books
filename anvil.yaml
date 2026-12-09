@@ -388,8 +388,8 @@ db_schema:
     indexes: []
     server: full
     title: Voice pages
-metadata: {description: 'Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.', logo_img: 'asset:icon-512.png', title: 'Little Hero Books: picture books starring your child'}
-name: Little Hero Books
+metadata: {description: 'Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.', logo_img: 'asset:icon-512.png', title: 'Little Hero App: picture books starring your child'}
+name: Little Hero App
 native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=f1da9fe3ce"></script>
@@ -456,7 +456,7 @@ native_deps:
     <script src="_/theme/lh-avatar.js?v=bf2491c90d"></script>
     <script src="_/theme/lh-scenes.js?v=a3ae770aa9"></script>
     <script src="_/theme/lh-book.js?v=29c230d52f"></script>
-package_name: Little_Hero_Books
+package_name: Little_Hero_App
 runtime_options:
   client_version: '3'
   server_spec: {base: python314}

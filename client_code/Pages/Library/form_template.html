@@ -1,4 +1,4 @@
-<anvil-form layout="Little_Hero_Books.Layouts.Shell" prop:active="library">
+<anvil-form layout="Little_Hero_App.Layouts.Shell" prop:active="library">
   <anvil-block slot="content">
     <div class="ui-wrap">
       <div class="ui-page-head">
@@ -7,29 +7,29 @@
           <p class="muted">Classic fairy tales and fables retold short (about 300 words) for ages 3 to 6, plus three brand-new stories of our own. Every picture is drawn so your child can step right in.</p>
         </div>
       </div>
-
+    
       <div class="ui-card lb-star">
         <b>Starring</b>
-        <anvil-component type="RepeatingPanel" name="picks_panel" prop:item_template="Little_Hero_Books.Items.PickChip" prop:role='["contents"]'></anvil-component>
-        <a class="lb-pick" href="#studio" anvil:name="new_hero_link"><span class="face ghost">+</span><span anvil:name="guest_text">Make yours</span><span anvil:name="member_text">New hero</span></a>
+        <anvil-component type="RepeatingPanel" name="picks_panel" prop:item_template="Little_Hero_App.Items.PickChip" prop:role='["contents"]'></anvil-component>
+        <a href="#studio" class="lb-pick" anvil:name="new_hero_link"><span class="face ghost">+</span><span anvil:name="guest_text">Make yours</span><span anvil:name="member_text">New hero</span></a>
       </div>
-
+    
       <div class="ui-card wr-cta">
         <i class="ic ic-edit"></i>
         <div><b>Write your own story</b>
           <p class="muted small">Start from a blank page, or take any story here and change the words, pictures and pages.</p>
         </div>
-        <a class="ui-btn primary" href="#write" anvil:name="write_link"><i class="ic ic-wand"></i>Write a story</a>
+        <a href="#write" class="ui-btn primary" anvil:name="write_link"><i class="ic ic-wand"></i>Write a story</a>
       </div>
-
+    
       <div anvil:name="mine_part">
         <h2 class="wr-h">Your stories</h2>
-        <anvil-component type="RepeatingPanel" name="mine_panel" prop:item_template="Little_Hero_Books.Items.StoryCard" prop:role='["lb-grid"]'></anvil-component>
+        <anvil-component type="RepeatingPanel" name="mine_panel" prop:item_template="Little_Hero_App.Items.StoryCard" prop:role='["lb-grid"]'></anvil-component>
         <h2 class="wr-h">The library</h2>
       </div>
-
-      <anvil-component type="RepeatingPanel" name="stories_panel" prop:item_template="Little_Hero_Books.Items.StoryCard" prop:role='["lb-grid"]'></anvil-component>
-
+    
+      <anvil-component type="RepeatingPanel" name="stories_panel" prop:item_template="Little_Hero_App.Items.StoryCard" prop:role='["lb-grid"]'></anvil-component>
+    
       <div class="ui-card flat lb-note">
         <i class="ic ic-heart"></i>
         <div><b>Where do the stories come from?</b>

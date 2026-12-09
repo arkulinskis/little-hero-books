@@ -18,9 +18,9 @@ toolbox_item:
   group: Little Hero Books
   title: Hero chip
 ---
-<button type="button" class="lb-pick" anvil:on-dom:click="self.chip_click">
+<button type="button" anvil:on-dom:click="self.chip_click" class="lb-pick">
   <span class="face" anvil:name="face_box">
-    <anvil-component type="Little_Hero_Books.Components.Avatar" name="face" prop:crop="head"></anvil-component>
+    <anvil-component type="Little_Hero_App.Components.Avatar" name="face" prop:crop="head"></anvil-component>
   </span>
   <span class="face ghost" anvil:name="ghost">?</span>
   <anvil-component type="Label" name="label" prop:role='["chip-label"]'></anvil-component>
