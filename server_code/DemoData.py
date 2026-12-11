@@ -108,9 +108,10 @@ def load():
 
 
 def remove(remember=True):
-    from . import Gifts
+    from . import Cartoons, Gifts
     for b in app_tables.books.search(is_demo=True):
         Gifts.delete_for(b)
+        Cartoons.delete_for(b)
     for name in DEMO_TABLES:
         for r in getattr(app_tables, name).search(is_demo=True):
             r.delete()

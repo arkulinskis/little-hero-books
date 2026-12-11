@@ -1,0 +1,31 @@
+---
+custom_component: true
+events:
+- description: A scene started showing (playing, a jump, or a tap on the scene strip)
+  name: shot
+  parameters:
+  - name: index
+- description: The owner recorded a path by holding and dragging the hero (points = [[seconds, x, y], ...])
+  name: path
+  parameters:
+  - name: index
+  - name: points
+- description: The cartoon played to the end
+  name: ended
+help_text: |-
+  The cartoon player (theme/assets/lh-toon.js): every page of the book becomes an animated scene with the hero lifted
+  out of the picture, a camera move, effects, captions, the narrator and music. Set `book` (books.as_book with
+  voiceBase) and `direction` (Cartoons.py's saved direction, or None for automatic).
+properties:
+- default_binding_prop: true
+  description: '{story (with text), hero, voice, voiceBase}'
+  name: book
+  type: object
+- description: 'The saved direction: {shape, music, narrator, captions, sfx, shots: {"<page>": {act, cam, fx, tr, say, path}}}'
+  name: direction
+  type: object
+toolbox_item:
+  group: Little Hero App
+  title: Cartoon player
+---
+<div class="lh-toon" anvil:dom-node="mount"></div>

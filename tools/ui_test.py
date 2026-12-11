@@ -1,6 +1,6 @@
 """Run the app for real in the open-source Anvil App Server (Docker) and drive it with headless Chrome.
 
-    python -I tools/ui_test.py                 the user journey (tools/ui/flow.js), the phone-width check (phone.js), admin (admin.js)
+    python -I tools/ui_test.py                 the user journey (tools/ui/flow.js), cartoons (cartoon.js), the phone-width check (phone.js), admin (admin.js)
     python -I tools/ui_test.py --shots DIR     also screenshots of every page (desktop + phone, light + dark) into DIR
     python -I tools/ui_test.py --stop          stop the local server afterwards
     python -I tools/ui_test.py --only paint.js one script (flow.js, phone.js, admin.js, paint.js)
@@ -122,7 +122,7 @@ def main():
     start(restart="--restart" in args)
     out = pathlib.Path(tempfile.mkdtemp(prefix="lhb-ui-"))
     failed = False
-    runs = (("flow.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000"))
+    runs = (("flow.js", "1280,1000"), ("cartoon.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000"))
     if "--only" in args:
         only = args[args.index("--only") + 1]
         runs = [(only, "390,844" if only == "phone.js" else "1280,1000")]
@@ -135,7 +135,7 @@ def main():
             shots = [("painted_book" + tag, "window.SEED.book", "0"), ("painted_dialog" + tag, "window.SEED.book",
                      "var b = document.querySelector('.rd-tools .anvil-role-ic-palette button'); if (b) b.click()")]
         text = drive(script, window, out / (script.replace(".js", "") + "-" + window.replace(",", "x")), shots,
-                     seed=(script == "paint.js"))
+                     seed=(script in ("paint.js", "cartoon.js")))
         res = result(text)
         errors = [l for l in text.splitlines() if "[EXCEPTION]" in l or "Python exception" in l or "Error report" in l]
         print("==== %s (%s)" % (script, window))

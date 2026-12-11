@@ -164,3 +164,21 @@ def share_or_save(blob, name, title):
 def share_link(url, title, text):
     """The phone's share sheet for a link. Returns 'shared', 'cancelled' or 'none' (no share sheet here)."""
     return str(LH.shareLink(url, title, text))
+
+
+# ---- Cartoons (2026-12-11): every book plays as an animated cartoon (lh-toon.js)
+def toon_player(node, book, opts):
+    """Mount the cartoon player into a DOM node. Returns its controller (play, pause, go, setDirection, setShape,
+    recordPath, startExport, shots, state, destroy). book = as_book(...) with voiceBase; opts: direction (JSON),
+    onShot(k), onPath(k, points JSON), onEnd()."""
+    return LH.toon.player(node, book, opts)
+
+
+def can_make_video():
+    """This browser can record the cartoon as a video (MediaRecorder + canvas.captureStream)."""
+    return bool(LH.toon.canExport())
+
+
+def video_kind():
+    """'mp4' or 'webm': what a downloaded cartoon will be."""
+    return "mp4" if "mp4" in str(LH.toon.videoType() or "") else "webm"

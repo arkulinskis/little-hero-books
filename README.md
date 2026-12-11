@@ -46,6 +46,13 @@ Keep this list current: it is the first thing read before every change.
   in), add, move or remove pages (1-16), preview it in the reader, save it (`#write/<u-key>`), and "Make it a book".
   Written stories are private; books made from them work like any other book (reader, PDF, recordings, painting,
   family links). Unsaved changes are kept in the browser and offered back. Deleting a story deletes its books.
+- **Cartoons** (`#cartoons`, `#cartoon/<book id>`, 2026-12-11): every book also plays as an animated cartoon, made in
+  the browser from the book's own pictures (no AI). The hero is lifted out of each picture and walks, hops, waves,
+  talks or sleeps; the camera pans and zooms; snow, sparkles, hearts and other effects follow the words; captions,
+  music, your recorded voice (or the device's reading voice) and sound effects play along. Owners direct each scene
+  (action, camera, effect, transition, a speech bubble, and a path recorded by holding and dragging the hero), pick
+  Wide / Reel / Square, and download a video (MP4 where the browser can, else WebM). Example books play for everyone;
+  family links get a "Watch as a cartoon" button too. Saved direction: table `cartoons`.
 - **Colour me in** (a reader button): every picture turns into an outline drawing; pick one of 14 crayons (or the
   rubber) and tap shapes to colour them. Colours stay while you turn pages (not saved).
 - **Family links** (`#read/<key>`): a shared book anyone with the link can read and download. If the parent recorded

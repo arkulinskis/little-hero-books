@@ -1623,7 +1623,7 @@
       path('M-170 -70 L0 -270 L170 -70 Q85 -50 0 -66 Q-85 -50 -170 -70Z', XG2, INK, 4.5) +
       path('M-136 -180 L0 -360 L136 -180 Q68 -160 0 -176 Q-68 -160 -136 -180Z', XG, INK, 4.5) +
       path('M-96 -286 L0 -436 L96 -286 Q48 -268 0 -282 Q-48 -268 -96 -286Z', '#4DB06B', INK, 4.5) +
-      path('M-140 -112 Q0 -64 132 -126 M-104 -222 Q0 -186 100 -232 M-66 -318 Q0 -296 62 -326', 'none', GOLD, 6, ' stroke-dasharray="2 12" stroke-linecap="round"');
+      path('M-140 -112 Q0 -64 132 -126 M-104 -222 Q0 -186 100 -232 M-66 -318 Q0 -296 62 -326', 'none', GOLD, 6, ' stroke-dasharray="2 12"');
     [[-110, -96, XR], [70, -104, C.sky3], [-30, -150, C.sun], [104, -200, C.pink], [-84, -212, C.sky3], [20, -246, XR], [-40, -320, C.sun], [46, -306, C.pink], [120, -84, C.sun]].forEach(function (d) {
       b += circ(d[0], d[1], 13, d[2], INK, 3.5) + circ(d[0] - 4, d[1] - 4, 3.5, '#FFFFFF', null, 0, ' opacity=".8"');
     });
@@ -1800,15 +1800,18 @@
   LH.SCENES = S;
 
   /* The main character, or the "your hero here" outline in the generic book. */
-  function heroDrawer(hero) {
+  function heroLook(hero, o) {
+    var look = o.look ? Object.assign({}, hero.look, o.look) : hero.look;
+    // a crown in the story goes on top of a hijab or patka instead of replacing it
+    if (o.look && o.look.hat && LH.COVERS[hero.look.hat]) { look.hat = hero.look.hat; look.topHat = o.look.hat; }
+    return look;
+  }
+  function heroDrawer(hero, hook) {
     return function (o) {
       o = Object.assign({}, o);
-      if (hero && hero.look) {
-        var look = o.look ? Object.assign({}, hero.look, o.look) : hero.look;
-        // a crown in the story goes on top of a hijab or patka instead of replacing it
-        if (o.look && o.look.hat && LH.COVERS[hero.look.hat]) { look.hat = hero.look.hat; look.topHat = o.look.hat; }
-        return LH.figure(look, o);
-      }
+      // the cartoon engine (lh-toon.js) lifts the hero out of the picture: it gets the slot and leaves a marker
+      if (hook && hero && hero.look) return hook(o, heroLook(hero, o));
+      if (hero && hero.look) return LH.figure(heroLook(hero, o), o);
       o.ghost = true; o.mood = 'happy';
       var s = o.s || 1, r = o.rot ? 0 : 1;
       return LH.figure(null, o) + (r ? star(o.x - 110 * s, o.y - 290 * s, 16 * s, C.sun, INK, 3) + star(o.x + 120 * s, o.y - 220 * s, 12 * s, '#FFFFFF', INK, 3) + star(o.x + 90 * s, o.y - 330 * s, 9 * s, C.sun, INK, 2.5) : '');
@@ -1860,7 +1863,7 @@
     var fn = page === 'cover' ? st.cover : st.pages[page];
     if (!fn) return '';
     var inner, id = o.clip || 'lhc', defs = '', over = '';
-    try { inner = fn(heroDrawer(hero)); } catch (e) { console.error('scene', key, page, e); inner = rect(0, 0, 1000, 700, '#FFE7C2'); }
+    try { inner = fn(heroDrawer(hero, o.heroHook)); } catch (e) { console.error('scene', key, page, e); inner = rect(0, 0, 1000, 700, '#FFE7C2'); }
     if (o.outline) inner = LH.outline(inner);
     else {
       // a warm pastel wash, a soft glow in the middle and gently darker corners, like a painted page

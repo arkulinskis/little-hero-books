@@ -1,0 +1,11 @@
+<div class="ui tn-video">
+  <anvil-component type="Label" name="heading" prop:role='["dlg-title"]' prop:text="Make a video"></anvil-component>
+  <anvil-component type="Label" name="message" prop:role='["fine-print"]'></anvil-component>
+  <div class="lh-prog" anvil:name="bar_box" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Video made"><i anvil:name="bar"></i></div>
+  <p class="small muted" anvil:name="privacy_note">The video is made right here in your browser while the cartoon plays once. Nothing is uploaded.</p>
+  <div class="ui-row end">
+    <anvil-component type="Button" name="start_button" prop:text="Start" prop:role='["btn","btn-primary","ic-film"]'></anvil-component>
+    <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn"]'></anvil-component>
+    <anvil-component type="Button" name="done_button" prop:text="Done" prop:role='["btn","btn-primary"]' prop:visible="false"></anvil-component>
+  </div>
+</div>

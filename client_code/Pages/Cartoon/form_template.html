@@ -1,0 +1,108 @@
+<anvil-form layout="Little_Hero_App.Layouts.Shell" prop:active="cartoons">
+  <anvil-block slot="content">
+    <div class="ui-wrap tn-wrap" anvil:name="found">
+      <div class="bk-head">
+        <div>
+          <a href="#cartoons" class="bk-back" anvil:name="back_link"><i class="ic ic-back"></i><span anvil:name="back_cartoons">Cartoons</span><span anvil:name="back_book">Back to the book</span></a>
+          <anvil-component type="Label" name="title" prop:role='["bk-title"]'></anvil-component>
+          <div class="ui-row">
+            <anvil-component type="Label" name="length_badge" prop:role='["badge"]'></anvil-component>
+            <anvil-component type="Label" name="direct_badge" prop:role='["badge","badge-brand"]'></anvil-component>
+            <anvil-component type="Label" name="voice_badge" prop:role='["badge","badge-voice"]' prop:visible="false"></anvil-component>
+          </div>
+        </div>
+      </div>
+
+      <div class="tn-layout" anvil:name="stage_area">
+        <div class="tn-main">
+          <anvil-component type="Little_Hero_App.Components.Toon" name="toon"></anvil-component>
+          <div class="tn-tools">
+            <div class="ui-seg tn-shapes" role="group" aria-label="Shape of the cartoon">
+              <anvil-component type="Button" name="shape_wide" prop:text="Wide" prop:tooltip="16:9, for TVs and YouTube" prop:role='["seg-btn"]'></anvil-component>
+              <anvil-component type="Button" name="shape_reel" prop:text="Reel" prop:tooltip="9:16, for phones, Reels and Shorts" prop:role='["seg-btn"]'></anvil-component>
+              <anvil-component type="Button" name="shape_square" prop:text="Square" prop:tooltip="1:1, for chats and posts" prop:role='["seg-btn"]'></anvil-component>
+            </div>
+            <div class="ui-row">
+              <anvil-component type="Button" name="video_button" prop:text="Make a video" prop:role='["btn","btn-sm","btn-primary","ic-download"]'></anvil-component>
+              <anvil-component type="Link" name="book_link" prop:text="Read the book" prop:url="#cartoons" prop:role='["btn","btn-sm","ic-book"]'></anvil-component>
+              <anvil-component type="Link" name="copy_link" prop:text="Make one like this" prop:url="#studio" prop:role='["btn","btn-sm","ic-wand"]'></anvil-component>
+            </div>
+          </div>
+          <anvil-component type="Label" name="sound_note" prop:role='["fine-print","tn-note"]'></anvil-component>
+        </div>
+
+        <aside class="ui-card tn-side" anvil:name="director" aria-label="Direct the cartoon">
+          <div class="tn-side-head">
+            <div>
+              <anvil-component type="Label" name="scene_title" prop:role='["tn-scene-title"]'></anvil-component>
+              <anvil-component type="Label" name="scene_state" prop:role='["fine-print"]'></anvil-component>
+            </div>
+            <div class="tn-step">
+              <anvil-component type="Button" name="prev_button" prop:text="Previous scene" prop:role='["btn","btn-sm","btn-icon","ic-back"]' prop:tooltip="Previous scene"></anvil-component>
+              <anvil-component type="Button" name="next_button" prop:text="Next scene" prop:role='["btn","btn-sm","btn-icon","ic-arrow"]' prop:tooltip="Next scene"></anvil-component>
+            </div>
+          </div>
+          <anvil-component type="Label" name="scene_text" prop:role='["tn-scene-text"]'></anvil-component>
+
+          <div anvil:name="scene_controls">
+            <anvil-component type="Label" name="acts_title" prop:role='["tn-h"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="acts_panel" prop:item_template="Little_Hero_App.Items.ToonChip" prop:role='["tn-chips"]'></anvil-component>
+            <h4 class="tn-h">Camera</h4>
+            <anvil-component type="RepeatingPanel" name="cams_panel" prop:item_template="Little_Hero_App.Items.ToonChip" prop:role='["tn-chips"]'></anvil-component>
+            <h4 class="tn-h">Effect</h4>
+            <anvil-component type="RepeatingPanel" name="fx_panel" prop:item_template="Little_Hero_App.Items.ToonChip" prop:role='["tn-chips"]'></anvil-component>
+            <h4 class="tn-h">Into this scene</h4>
+            <anvil-component type="RepeatingPanel" name="tr_panel" prop:item_template="Little_Hero_App.Items.ToonChip" prop:role='["tn-chips"]'></anvil-component>
+
+            <div anvil:name="hero_controls">
+              <h4 class="tn-h">Speech bubble</h4>
+              <anvil-component type="TextBox" name="say_box" prop:placeholder="Something to say (optional)" prop:role='["tn-say"]'></anvil-component>
+              <h4 class="tn-h">Path</h4>
+              <anvil-component type="Label" name="path_note" prop:role='["fine-print"]'></anvil-component>
+              <div class="ui-row">
+                <anvil-component type="Button" name="record_button" prop:text="Record a path" prop:role='["btn","btn-sm","ic-route"]'></anvil-component>
+                <anvil-component type="Button" name="cancel_record_button" prop:text="Cancel" prop:role='["btn","btn-sm","btn-ghost"]' prop:visible="false"></anvil-component>
+                <anvil-component type="Button" name="clear_path_button" prop:text="Remove the path" prop:role='["btn","btn-sm","btn-ghost","ic-trash"]'></anvil-component>
+              </div>
+            </div>
+            <div class="ui-row tn-scene-go">
+              <anvil-component type="Button" name="play_scene_button" prop:text="Play this scene" prop:role='["btn","btn-sm","btn-sun","ic-play"]'></anvil-component>
+              <anvil-component type="Button" name="auto_button" prop:text="Back to automatic" prop:role='["btn","btn-sm","btn-ghost","ic-redo"]'></anvil-component>
+            </div>
+          </div>
+          <anvil-component type="Label" name="other_note" prop:role='["fine-print","tn-other"]'></anvil-component>
+
+          <div class="tn-whole">
+            <h4 class="tn-h">The whole cartoon</h4>
+            <div class="tn-field"><span>Music</span><anvil-component type="DropDown" name="music_dd"></anvil-component></div>
+            <div class="tn-field"><span>Narrator</span><anvil-component type="DropDown" name="narrator_dd"></anvil-component></div>
+            <div class="tn-checks">
+              <anvil-component type="CheckBox" name="captions_cb" prop:text="Captions"></anvil-component>
+              <anvil-component type="CheckBox" name="sfx_cb" prop:text="Sound effects"></anvil-component>
+            </div>
+            <div class="tn-save">
+              <anvil-component type="Label" name="save_state" prop:role='["fine-print"]' prop:text="Changes save by themselves."></anvil-component>
+              <anvil-component type="Button" name="reset_button" prop:text="Start over" prop:role='["btn","btn-sm","btn-ghost"]'></anvil-component>
+            </div>
+          </div>
+          <anvil-component type="Timer" name="save_timer" prop:interval="0"></anvil-component>
+        </aside>
+      </div>
+      <anvil-component type="Little_Hero_App.Components.MakeYours" name="cta"></anvil-component>
+    </div>
+
+    <div class="ui-wrap ui-narrow" anvil:name="locked">
+      <div class="ui-empty">
+        <i class="ic ic-lock"></i>
+        <anvil-component type="Label" name="private_title" prop:role='["tn-empty-title"]' prop:text="This cartoon is private"></anvil-component>
+        <anvil-component type="Label" name="private_text"></anvil-component>
+        <div class="ui-row bk-private-go">
+          <a href="#cartoons" class="ui-btn primary" anvil:name="private_go"><i class="ic ic-film"></i>See the cartoons</a>
+          <a href="#read" class="ui-btn primary" anvil:name="private_present"><i class="ic ic-gift"></i>Open the present</a>
+          <a href="#landing" class="ui-btn primary" anvil:name="private_site">See Little Hero App</a>
+          <a href="#auth" class="ui-btn" anvil:name="private_signin">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

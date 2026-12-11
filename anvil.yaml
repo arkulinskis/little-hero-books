@@ -69,6 +69,39 @@ db_schema:
     indexes: []
     server: full
     title: Books
+  cartoons:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: book
+      target: books
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: owner
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: direction
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 4
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Cartoons
   error_log:
     client: none
     columns:
@@ -594,7 +627,7 @@ metadata:
 name: Little Hero App
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=4622dd3479"></script>
+    <script src="_/theme/legal-kit.js?v=937f383cf1"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/littleherobooks.json and run seo.py, not here) -->
     <link rel="canonical" href="https://littleheroapp.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -651,13 +684,14 @@ native_deps:
 
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="qgsqghg" data-button="false" data-label="Submit feedback" async></script>
-    <link rel="stylesheet" href="_/theme/icons.css?v=cb9271d8e4">
-    <link rel="stylesheet" href="_/theme/app.css?v=d37e551196">
-    <script src="_/theme/lh-kit.js?v=0b9c4a7bb6"></script>
+    <link rel="stylesheet" href="_/theme/icons.css?v=fbad1459bf">
+    <link rel="stylesheet" href="_/theme/app.css?v=d70266eea7">
+    <script src="_/theme/lh-kit.js?v=cc635acbd9"></script>
     <script src="_/theme/ark-music.js?v=6d0ae6dcf6"></script>
     <script src="_/theme/lh-avatar.js?v=bf2491c90d"></script>
-    <script src="_/theme/lh-scenes.js?v=a3ae770aa9"></script>
+    <script src="_/theme/lh-scenes.js?v=4da2b4fb88"></script>
     <script src="_/theme/lh-book.js?v=35ff0e3347"></script>
+    <script src="_/theme/lh-toon.js?v=82fb402e3e"></script>
 package_name: Little_Hero_App
 runtime_options:
   client_version: '3'

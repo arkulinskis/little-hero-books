@@ -25,7 +25,7 @@
     log.push((w > vw + 1 ? 'WIDE ' : 'ok   ') + hash + ' (' + w + ')');
   }
   try {
-    for (const h of ['#landing', '#library', '#studio/new', '#story/bears/blank', '#auth', '#auth/signup']) await check(h);
+    for (const h of ['#landing', '#library', '#studio/new', '#story/bears/blank', '#auth', '#auth/signup', '#cartoons']) await check(h);
     // sign up so the member pages can be checked too
     location.hash = '#auth/signup';
     await until(() => window.UI_READY && $$('.au-card input').length >= 3, 'sign-up form');
@@ -35,6 +35,12 @@
     $$('.anvil-role-btn-block button').find((b) => /Create account/.test(b.textContent)).click();
     await until(() => location.hash === '#home' && window.UI_READY, 'signed in', 30000);
     for (const h of ['#home', '#library', '#studio/new', '#profile', '#story/bears/blank', '#write', '#write/new/bears']) await check(h);
+    await check('#cartoons', () => $$('.tn-card').length);
+    const ex = $('.tn-card').getAttribute('href');
+    await check(ex, () => $('.lh-toon') && $('.lh-toon').lhToon && $('.lh-toon').lhToon.state().ready);
+    $('.lh-toon').lhToon.setShape('reel');
+    await sleep(400);
+    await check(ex);
     log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
     return { ok: !bad.length, log: log };
   } catch (e) {

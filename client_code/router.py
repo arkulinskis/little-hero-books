@@ -21,6 +21,8 @@ PAGES = {
     "story": (None, "Story"),
     "write": ("user", "Write a story"),
     "read": (None, "A book for you"),
+    "cartoons": (None, "Cartoons"),
+    "cartoon": (None, "Cartoon"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
@@ -57,6 +59,12 @@ def _form(name):
     if name == "read":
         from .Pages.Read import Read
         return Read
+    if name == "cartoons":
+        from .Pages.Cartoons import Cartoons
+        return Cartoons
+    if name == "cartoon":
+        from .Pages.Cartoon import Cartoon
+        return Cartoon
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile

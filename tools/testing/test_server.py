@@ -697,6 +697,69 @@ ok(call("demo_load"))
 ok(call("demo_load"))
 assert len(T.heroes.search(is_demo=True)) == len(DD.DEMO_HEROES) and len(T.books.search(is_demo=True)) == len(DD.DEMO_BOOKS) + 1, "reloading replaces the demo"
 
+# ---------------------------------------------------------------------------------- cartoons (Cartoons.py, 2026-12-11)
+CT = M["Cartoons"]
+as_user(None)
+cg = ok(call("get_cartoons"))
+assert cg["mine"] == [] and cg["heroes"] == [] and len(cg["examples"]) == len(DD.DEMO_BOOKS) + 1 and all(c["demo"] for c in cg["examples"])
+demo_c = cg["examples"][0]
+dc = ok(call("get_cartoon", demo_c["id"]))
+assert dc["cartoon"]["direction"] is None and dc["cartoon"]["voice"] == {} and len(dc["story"]["text"]) >= 1, "examples play automatically"
+bad(call("get_cartoon", "nope"))
+assert denied("save_cartoon", demo_c["id"], {})
+as_user(ana)
+bad(call("save_cartoon", demo_c["id"], {}), "example cartoons can't be directed")
+kid = T.heroes.search(owner=ana)[0].get_id()
+cb = ok(call("make_book", kid, "bears"))["book"]
+mine = ok(call("get_cartoons"))["mine"]
+assert [c["id"] for c in mine] == [cb["id"]] and not mine[0]["directed"] and mine[0]["mine"]
+d = {"shape": "reel", "music": "toulouse", "narrator": "off", "captions": False, "sfx": True, "evil": 1,
+     "shots": {"0": {"act": "hop", "cam": "nope", "fx": "snow", "tr": "iris", "say": "  Hello <b>bears</b>!  " + "x" * 200,
+                     "path": [[1.5, 400, 600], [0.5, 300, 650.123], [2, 5000, -5000]]},
+               "3": {"act": "auto", "cam": "auto", "fx": "auto", "tr": "auto"}, "99": {"act": "walk"}}}
+sd = ok(call("save_cartoon", cb["id"], d))["direction"]
+assert sd["shape"] == "reel" and sd["music"] == "toulouse" and sd["narrator"] == "off" and sd["captions"] is False and "evil" not in sd
+s0 = sd["shots"]["0"]
+assert s0["act"] == "hop" and s0["cam"] == "auto" and s0["fx"] == "snow" and len(s0["say"]) <= CT.MAX_SAY
+assert [p[0] for p in s0["path"]] == [0.5, 1.5, 2] and s0["path"][-1][1:] == [1200, -100], "paths are sorted and kept on the stage"
+assert set(sd["shots"]) == {"0"}, "automatic scenes and pages the book doesn't have are dropped"
+gc = ok(call("get_cartoon", cb["id"]))["cartoon"]
+assert gc["direction"]["shape"] == "reel" and gc["mine"] and ok(call("get_cartoons"))["mine"][0]["directed"]
+bad(call("save_cartoon", cb["id"], "not a dict"))
+bad(call("save_cartoon", cb["id"], {"shots": {"0": {"path": [[0, "a", 1]]}}}))
+bad(call("save_cartoon", cb["id"], {"shots": {"x": {}}}))
+ok(call("save_cartoon", cb["id"], dict(d, shape="square")))
+assert len(T.cartoons.search()) == 1 and T.cartoons.search()[0]["direction"]["shape"] == "square", "one row per book"
+# the family link carries the direction; nobody else can see or change it
+key = ok(call("share_book", cb["id"], True))["book"]["share_key"]
+as_user(None)
+assert ok(call("get_shared_book", key))["book"]["cartoon"]["shape"] == "square"
+bad(call("get_cartoon", cb["id"]))
+as_user(bob)
+bad(call("get_cartoon", cb["id"]))
+bad(call("save_cartoon", cb["id"], d))
+bad(call("reset_cartoon", cb["id"]))
+assert call("get_cartoons")["mine"] == []
+as_user(ana)
+ok(call("reset_cartoon", cb["id"]))
+assert ok(call("get_cartoon", cb["id"]))["cartoon"]["direction"] is None and not T.cartoons.search()
+ok(call("save_cartoon", cb["id"], d))
+ok(call("delete_book", cb["id"]))
+assert not T.cartoons.search(), "removing a book removes its cartoon direction"
+cb2 = ok(call("make_book", kid, "pea"))["book"]
+ok(call("save_cartoon", cb2["id"], d))
+ok(call("delete_hero", kid))
+assert not T.cartoons.search(), "removing a hero removes the directions of their cartoons"
+# before the table exists (Schema Mismatch not accepted yet) everything still works
+real = CT._table
+CT._table = lambda: None
+assert CT.direction_for(None) is None and not CT.available()
+cb3 = ok(call("make_book", T.heroes.search(owner=ana)[0].get_id(), "pea"))["book"]
+assert bad(call("save_cartoon", cb3["id"], d))["error"] == CT.LATER
+assert ok(call("get_cartoon", cb3["id"]))["cartoon"]["saving"] is False
+ok(call("delete_book", cb3["id"]))
+CT._table = real
+
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:
     as_user(ana)
@@ -708,7 +771,7 @@ if "legal_server" in M:
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_story", "get_hero", "get_library", "get_book",
-          "get_shared_book", "gift_opened"}
+          "get_shared_book", "gift_opened", "get_cartoons", "get_cartoon"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

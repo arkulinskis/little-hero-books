@@ -1,0 +1,44 @@
+<anvil-form layout="Little_Hero_App.Layouts.Shell" prop:active="cartoons">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="ui-page-head tn-hub-head">
+        <div>
+          <h1>Cartoons</h1>
+          <anvil-component type="Label" name="lead" prop:role='["tn-lead"]' prop:text="Every book becomes a cartoon. Your little hero walks, hops, waves and talks right inside the story’s pictures, with music, captions and a narrator."></anvil-component>
+        </div>
+      </div>
+
+      <ol class="tn-steps">
+        <li><span class="n">1</span><b>Pick a book</b><span>Each book on your shelf is a cartoon already, made from its own pages.</span></li>
+        <li><span class="n">2</span><b>Direct it</b><span>Choose what happens in each scene, add a speech bubble, or drag your hero to walk a new path.</span></li>
+        <li><span class="n">3</span><b>Watch or share</b><span>Play it full screen, or download a video for the family chat (wide, reel or square).</span></li>
+      </ol>
+
+      <div anvil:name="mine_part">
+        <div class="sh-sec"><h2>Your cartoons</h2><anvil-component type="Label" name="mine_note" prop:role='["fine-print"]'></anvil-component></div>
+        <anvil-component type="RepeatingPanel" name="mine_panel" prop:item_template="Little_Hero_App.Items.ToonCard" prop:role='["tn-grid"]'></anvil-component>
+        <div class="ui-empty" anvil:name="no_mine">
+          <i class="ic ic-film"></i>
+          <h3>No cartoons yet</h3>
+          <anvil-component type="Label" name="no_mine_text"></anvil-component>
+          <a href="#studio/new" class="ui-btn primary" anvil:name="no_hero_link"><i class="ic ic-wand"></i>Make your hero first</a>
+        </div>
+      </div>
+
+      <div anvil:name="new_part">
+        <div class="sh-sec">
+          <anvil-component type="Label" name="new_title" prop:role='["sec-title"]'></anvil-component>
+          <a href="#library" class="small sh-all">All stories</a>
+        </div>
+        <anvil-component type="RepeatingPanel" name="new_panel" prop:item_template="Little_Hero_App.Items.ToonNew" prop:role='["sh-next"]'></anvil-component>
+      </div>
+
+      <div anvil:name="examples_part">
+        <div class="sh-sec"><h2>Example cartoons</h2><span class="muted small">Made from our example families’ books. Press play!</span></div>
+        <anvil-component type="RepeatingPanel" name="examples_panel" prop:item_template="Little_Hero_App.Items.ToonCard" prop:role='["tn-grid"]'></anvil-component>
+      </div>
+
+      <anvil-component type="Little_Hero_App.Components.MakeYours" name="cta"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

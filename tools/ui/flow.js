@@ -250,7 +250,7 @@
 
     // ---- the family link as a visitor would see it (same browser, but the page is public)
     await page('#' + link.split('#')[1], () => $('.rd-book'), 'shared book');
-    ok(/A book made for Mila/.test(document.body.textContent), 'family link page: opens the book');
+    ok(/Someone who loves Mila/.test(document.body.textContent), 'family link page: opens the book');
     ok(/recorded themselves reading it/.test(document.body.textContent) && $$('.rd-dots button.vo').length === 2 && !$('[data-rd=rec]'),
       'family link page: the recorded pages are there, no Record button');
     $$('.rd-dots button')[3].click();

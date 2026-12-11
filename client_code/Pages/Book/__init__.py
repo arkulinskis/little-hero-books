@@ -46,6 +46,7 @@ class Book(BookTemplate):
         self.signup_link.visible = not mine and not me
         for c in (self.share_button, self.dedication_button, self.remove_button, self.paint_button, self.gift_button):
             c.visible = mine
+        self.toon_link.url = router.href("cartoon", b["id"])
         self.copy_link.visible = not mine
         self.copy_link.url = router.href("studio", "copy", b["hero"]["id"])
         self._share_label()

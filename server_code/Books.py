@@ -12,7 +12,7 @@ from anvil.tables import app_tables
 import anvil.tables as tables
 
 from . import common as C
-from . import DemoData, Gifts, Heroes, Painting, Stories, UserStories, Voice
+from . import Cartoons, DemoData, Gifts, Heroes, Painting, Stories, UserStories, Voice
 
 MAX_BOOKS = 200
 
@@ -133,6 +133,7 @@ def delete_book(book_id):
     Voice.delete_for(r)
     Painting.delete_for(r)
     Gifts.delete_for(r)
+    Cartoons.delete_for(r)
     r.delete()
     return C.ok()
 
@@ -167,6 +168,7 @@ def get_shared_book(key):
     b["voice"] = Voice.voice_for(r)
     b["paint"] = Painting.paint_for(r)
     b["gift"] = Gifts.gift_for(r)
+    b["cartoon"] = Cartoons.direction_for(r)  # how the owner directed its cartoon (None = automatic)
     return C.ok(book=b, story=Stories.full(s))
 
 

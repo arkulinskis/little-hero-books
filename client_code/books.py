@@ -71,10 +71,11 @@ def hero_choices(lib):
     return out
 
 
-def make_book(story, heroes, hero_id=None):
-    """"Make this book": needs an account and one of your own heroes. Opens the MakeBook dialog; on success opens the book."""
+def make_book(story, heroes, hero_id=None, then="book"):
+    """"Make this book": needs an account and one of your own heroes. Opens the MakeBook dialog; on success opens the
+    book (then="cartoon": its cartoon, from the Cartoons page)."""
     if not state.me():
-        router.remember_after("#library")
+        router.remember_after("#cartoons" if then == "cartoon" else "#library")
         state.toast("Make a free account to keep books on your shelf.")
         router.go("auth", "signup")
         return
@@ -86,8 +87,12 @@ def make_book(story, heroes, hero_id=None):
     from .Dialogs.MakeBook import MakeBook
     made = alert(MakeBook(story=story, heroes=heroes, hero_id=hero_id), buttons=[], large=False, role="lh-dialog")
     if made:
-        state.toast("That book was already on your shelf. Here it is!" if made["existed"] else "Your book is ready!", "ok")
-        router.go("book", made["id"])
+        if then == "cartoon":
+            state.toast("That book was already on your shelf: here is its cartoon!" if made["existed"]
+                        else "Your cartoon is ready! It’s on your shelf as a book too.", "ok")
+        else:
+            state.toast("That book was already on your shelf. Here it is!" if made["existed"] else "Your book is ready!", "ok")
+        router.go(then, made["id"])
 
 
 def download_pdf(book):

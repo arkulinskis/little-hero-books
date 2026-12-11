@@ -7,7 +7,7 @@ from anvil.js import window
 from ._anvil_designer import ShellTemplate
 from ... import auth, router, state
 
-NAV = ["home", "studio", "library", "write"]
+NAV = ["home", "studio", "library", "write", "cartoons"]
 THEMES = ["auto", "light", "dark"]
 
 
@@ -67,10 +67,12 @@ class Shell(ShellTemplate):
         self.guest_actions.visible = not state.me() and self._active != "auth"
 
     def get_nav(self, name):
-        return {"home": self.nav_home, "studio": self.nav_studio, "library": self.nav_library, "write": self.nav_write}[name]
+        return {"home": self.nav_home, "studio": self.nav_studio, "library": self.nav_library, "write": self.nav_write,
+                "cartoons": self.nav_cartoons}[name]
 
     def get_tab(self, name):
-        return {"home": self.tab_home, "studio": self.tab_studio, "library": self.tab_library}.get(name)
+        return {"home": self.tab_home, "studio": self.tab_studio, "library": self.tab_library,
+                "cartoons": self.tab_cartoons}.get(name)
 
     # ---- account menu
     @handle("avatar_button", "click")

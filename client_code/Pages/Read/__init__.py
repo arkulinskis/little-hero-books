@@ -2,7 +2,7 @@ import anvil.server
 from anvil import *
 
 from ._anvil_designer import ReadTemplate
-from ... import books, lh, state
+from ... import books, lh, router, state
 
 
 class Read(ReadTemplate):
@@ -27,6 +27,7 @@ class Read(ReadTemplate):
         self.book = books.as_book(r["story"], hero, dedication=b["dedication"], created=b["created"], voice=b.get("voice") or {},
                                   paint=b.get("paint") or {})
         self.cta.hero = hero
+        self.toon_link.url = router.href("cartoon", "link", self._key)
         self.gift_box.add_event_handler("unwrapped", self._unwrapped)
         if self._gift and not state.store_get("opened:" + self._key, False):
             self._show_gift()

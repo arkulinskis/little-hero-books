@@ -285,6 +285,26 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
 - Item templates: put `classes`/attributes on `self` (the root element), not on an `anvil:name` at the root (the
   validator doesn't know it, and the class didn't apply).
 
+## Cartoons (2026-12-11, the user's ask: "a section for cartoons with the character", no AI yet)
+
+- **What:** every book is a cartoon. Hub `Pages/Cartoons` (#cartoons), player + director `Pages/Cartoon`
+  (#cartoon/<id>, #cartoon/link/<key> for family links), component `Components/Toon`, items `ToonCard/ToonChip/ToonNew`,
+  dialog `Dialogs/ToonVideo`. Book and Read pages have "Watch as a cartoon".
+- **Engine:** `theme/assets/lh-toon.js` (`LH.toon`). `LH.sceneSvg(..., {heroHook})` swaps the hero for a marker;
+  `T.split` cuts the SVG there into back/front layers (tag stack, defs copied, the hero slot's matrix kept), each layer
+  is rasterised once, the hero (pose + mood variants from `LH.heroDrawer`) is drawn every frame on top.
+  `T.plan` = title + one shot per page + The End; auto-direction from the hero's pose (act), words (fx: snow, rain,
+  hearts ...), a camera cycle and iris/fade/wipe transitions. Durations: recorded page = its seconds + 1.4, else
+  1.8 + words/2.7 clamped 4.5-18 s; the device voice holds a scene until it finishes reading.
+- **Saved:** `server_code/Cartoons.py`, table `cartoons` (book, owner, direction simpleObject). Direction = shape, music,
+  narrator, captions, sfx, and per scene act/cam/fx/tr/say/path (path = [[t, x, y]] in 1000x700 picture units, at
+  most 400 points). Everything survives the table missing (before the Schema Mismatch is accepted). Delete hooks in
+  Books/Heroes/UserStories/DemoData call `Cartoons.delete_for` (local imports: circular otherwise).
+- **Video:** canvas.captureStream + MediaRecorder + a Web Audio destination (music, recorded voices, sfx). Real time;
+  the device's reading voice can't be recorded, so videos carry captions instead.
+- **Tests:** server tests (cartoons section) + `tools/ui/cartoon.js` (after seed.js: director, path by pointer events,
+  save/reload, Reel, MP4 export, Start over) + phone.js (#cartoons, an example cartoon wide and reel).
+
 ## Gotchas found building it (Nov 2026)
 
 - **A remounted reader must drop its click listener.** The Reader component remounts into the same DOM node (e.g. after
@@ -301,3 +321,9 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
 - `PasswordNotAcceptable` isn't always an `AuthenticationFailed` subclass: auth.py catches every expected class.
 - `require_secure_passwords` rejects leaked passwords; tests use random ones.
 - Heredocs with JS/HTML in the Bash tool break on quotes: write files with the Write tool.
+- **Never name a template element `layout`**: it replaces the Form's `layout` and later names fail with a KeyError
+  (Pages/Cartoon uses `stage_area`).
+- An SVG drawn into a canvas through `<img>` must be strict XML: one duplicate attribute (the Christmas garland had
+  `stroke-linecap` twice) makes it fail silently, and the PDF timed out on it. lh-toon.js runs `xmlSafe` first.
+- A TextBox's role class sits on the `<input>` itself (`input.anvil-role-x`), not on a wrapper.
+
