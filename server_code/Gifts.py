@@ -24,7 +24,7 @@ LATER = "Gift wrapping arrives with the next update of Little Hero App. Your fam
 def _table():
     try:
         return app_tables.gifts
-    except Exception:
+    except AttributeError:  # table not created yet (Schema Mismatch not accepted)
         return None
 
 
@@ -36,10 +36,7 @@ def _row(book):
     t = _table()
     if t is None or book is None:
         return None
-    try:
-        return t.get(book=book)
-    except Exception:
-        return None
+    return t.get(book=book)  # a database error raises: callers must not read it as "none yet" and add a duplicate
 
 
 def _day(v):
@@ -61,18 +58,16 @@ def gift_for(book):
     """The book's gift as a plain dict, or None (no gift, or no gifts table yet)."""
     try:
         return gift_dict(_row(book))
-    except Exception:
+    except Exception as e:
+        print("gift_for failed: %r" % (e,))
         return None
 
 
 def delete_for(book):
     """Called before a book is deleted (book, hero, written story, demo data)."""
-    try:
-        g = _row(book)
-        if g is not None:
-            g.delete()
-    except Exception:
-        pass
+    g = _row(book)  # raises on a database error, so the book is not removed while this row stays behind
+    if g is not None:
+        g.delete()
 
 
 def _parse_day(open_on):

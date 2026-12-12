@@ -35,7 +35,7 @@ LATER = "Saving your direction arrives with the next update of Little Hero App. 
 def _table():
     try:
         return app_tables.cartoons
-    except Exception:
+    except AttributeError:  # table not created yet (Schema Mismatch not accepted)
         return None
 
 
@@ -47,10 +47,7 @@ def _row(book):
     t = _table()
     if t is None or book is None:
         return None
-    try:
-        return t.get(book=book)
-    except Exception:
-        return None
+    return t.get(book=book)  # a database error raises: callers must not read it as "none yet" and add a duplicate
 
 
 def _num(v, lo, hi):
@@ -117,18 +114,16 @@ def direction_for(book):
     try:
         r = _row(book)
         return dict(r["direction"]) if r is not None and r["direction"] else None
-    except Exception:
+    except Exception as e:
+        print("direction_for failed: %r" % (e,))
         return None
 
 
 def delete_for(book):
     """Called before a book is deleted (book, hero, written story, demo data)."""
-    try:
-        r = _row(book)
-        if r is not None:
-            r.delete()
-    except Exception:
-        pass
+    r = _row(book)  # raises on a database error, so the book is not removed while this row stays behind
+    if r is not None:
+        r.delete()
 
 
 def _story_pages(r):

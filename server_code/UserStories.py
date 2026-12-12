@@ -29,9 +29,10 @@ def row_of(key):
     if not Stories.is_user_key(key):
         return None
     try:
-        return app_tables.user_stories.get(key=key)
-    except Exception:  # until the owner accepts the Schema Mismatch, the live database has no user_stories table
+        t = app_tables.user_stories
+    except AttributeError:  # until the owner accepts the Schema Mismatch, the live database has no user_stories table
         return None
+    return t.get(key=key)  # a database error raises (not "no such story": delete/save must not act on that)
 
 
 def _plain(title):
@@ -61,10 +62,11 @@ def mine(me):
     if me is None:
         return []
     try:
-        rows = app_tables.user_stories.search(tables.order_by("updated", ascending=False), owner=me)
-        return [Stories.meta(story_dict(r)) for r in rows]
-    except Exception:
+        t = app_tables.user_stories
+    except AttributeError:  # table not created yet
         return []
+    rows = t.search(tables.order_by("updated", ascending=False), owner=me)
+    return [Stories.meta(story_dict(r)) for r in rows]
 
 
 def _pic(ref, fallback):

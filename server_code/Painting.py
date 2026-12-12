@@ -325,9 +325,10 @@ def _rows(book_row):
     """This book's painted pages. Until the owner accepts the Schema Mismatch after a deploy, the live database has
     no paintings table yet: books keep working, just without paintings."""
     try:
-        return list(app_tables.paintings.search(book=book_row))
-    except Exception:
+        t = app_tables.paintings
+    except AttributeError:  # table not created yet
         return []
+    return list(t.search(book=book_row))  # a database error raises: delete_for/new_keys must not skip pictures
 
 
 def _key():
@@ -357,8 +358,8 @@ def _set(row, **values):
     for k, v in values.items():
         try:
             row[k] = v
-        except Exception:
-            pass
+        except Exception as e:  # column not created yet; traceable, since auto_retries relies on it
+            print("Painting._set %s failed: %r" % (k, e))
 
 
 def paint_for(book_row, rows=None):
@@ -438,9 +439,10 @@ def _row_look(row):
 
 def _saved(book_row):
     try:
-        return list(app_tables.saved_paintings.search(book=book_row))
-    except Exception:  # before the owner accepts the Schema Mismatch: nothing saved yet
+        t = app_tables.saved_paintings
+    except AttributeError:  # before the owner accepts the Schema Mismatch: nothing saved yet
         return []
+    return list(t.search(book=book_row))
 
 
 def _save(row, style, look):
@@ -452,8 +454,8 @@ def _save(row, style, look):
             old.delete()
         app_tables.saved_paintings.add_row(book=row["book"], page=row["page"], style=style, look=look,
                                            picture=row["picture"], created=C.now())
-    except Exception:
-        pass
+    except Exception as e:  # no saved_paintings table yet; a real failure must still be traceable
+        print("Painting._save failed: %r" % (e,))
 
 
 def remember(book_row, rows):

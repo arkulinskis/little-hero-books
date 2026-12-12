@@ -29,9 +29,10 @@ def _rows(book_row):
     """This book's recordings. Until the owner accepts the Schema Mismatch after a deploy, the live database has no
     voice_pages table yet: books and family links then keep working, just without recordings."""
     try:
-        return list(app_tables.voice_pages.search(book=book_row))
-    except Exception:
+        t = app_tables.voice_pages
+    except AttributeError:  # table not created yet
         return []
+    return list(t.search(book=book_row))  # a database error raises: delete_for/new_keys must not skip recordings
 
 
 def page_count(book_row):
