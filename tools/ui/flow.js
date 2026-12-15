@@ -131,6 +131,24 @@
     await until(() => !$('.anvil-modal-content'), 'dialog closes');
     ok(/Family link: on/.test($('.anvil-role-ic-link').textContent), 'family link: made, and the button says it is on');
 
+    // ---- Email it (the local App Server may have no mail server: then the friendly error shows instead of "Sent")
+    await click('.rd-tools .anvil-role-ic-mail button', 'Email it');
+    await until(() => $('.em-dlg'), 'email dialog');
+    ok($('.em-dlg input').value.length > 0, 'email it: the From box starts with your name');
+    await click('.em-dlg .anvil-role-btn-primary button', 'Send');
+    await until(() => /at least one email address/.test(document.body.textContent), 'empty To is refused');
+    type($('.em-dlg textarea'), 'grandma@example');
+    await click('.em-dlg .anvil-role-btn-primary button', 'Send');
+    await until(() => /look like an email address: grandma@example/.test(document.body.textContent), 'bad address named');
+    type($('.em-dlg textarea'), 'grandma@example.com');
+    await click('.em-dlg .anvil-role-btn-primary button', 'Send');
+    await until(() => !$('.em-dlg') || /couldn.t be sent just now/.test(document.body.textContent), 'email sent (or the mail server is missing)');
+    ok(true, 'email it: ' + ($('.em-dlg') ? 'no mail server here, friendly error shown' : 'sent, dialog closed'));
+    if ($('.em-dlg')) await click('.em-dlg .anvil-role-btn-ghost button', 'Cancel');
+    await until(() => !$('.anvil-modal-content'), 'email dialog closes');
+    const cover = await window.LH.coverPicture(rdr().book());
+    ok(cover && cover.type === 'image/jpeg' && cover.size > 20000 && cover.size < 2000000, 'email it: cover picture drawn as a JPEG (' + Math.round(cover.size / 1024) + ' kB)');
+
     // ---- dedication
     await click('.anvil-role-ic-edit button');
     const ta = await until(() => $('.anvil-modal-content textarea'), 'dedication box');

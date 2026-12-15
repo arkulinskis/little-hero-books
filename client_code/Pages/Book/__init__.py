@@ -10,7 +10,7 @@ class Book(BookTemplate):
     """#book/<id>: a book on your shelf (or an example book) in the reader. Yours: PDF, family link, dedication,
     Record my voice (in the reader), Paint this book (Dialogs/Paint; a strip shows how the painting is going and
     paint_status is asked every 15 s until every page is back), Repaint this page (the page open in the reader, a new
-    seed), Gift it (Dialogs/Gift: wrap the family link as a present; a badge says who it's from and when it opens, then
+    seed), Email it (Dialogs/EmailBook: the cover + family link to up to 5 people), Gift it (Dialogs/Gift: wrap the family link as a present; a badge says who it's from and when it opens, then
     "Unwrapped on 25 Dec"), remove. Each painted picture that arrives gets the skin check here (lh.skin_check -> paint_verdict): the
     server repaints it by itself if the child's skin came out wrong, and flags it after two tries. Someone else's example: PDF (signed in) and "Make one like this". Otherwise a friendly "private" page."""
 
@@ -44,7 +44,8 @@ class Book(BookTemplate):
         self.pages_badge.text = "%d story pages" % r["story"]["pages"]
         self.pdf_button.visible = mine or bool(me)
         self.signup_link.visible = not mine and not me
-        for c in (self.share_button, self.dedication_button, self.remove_button, self.paint_button, self.gift_button):
+        for c in (self.share_button, self.email_button, self.dedication_button, self.remove_button, self.paint_button,
+                  self.gift_button):
             c.visible = mine
         self.toon_link.url = router.href("cartoon", b["id"])
         self.copy_link.visible = not mine
@@ -74,9 +75,11 @@ class Book(BookTemplate):
     @handle("gift_button", "click")
     def gift_button_click(self, **event_args):
         from ...Dialogs.Gift import Gift
-        alert(Gift(book=self.book), buttons=[], large=True, role="lh-dialog")
+        nxt = alert(Gift(book=self.book), buttons=[], large=True, role="lh-dialog")
         self._share_label()
         self._gift_draw()
+        if nxt == "email":
+            self.email_button_click()
 
     def _voice_badge(self):
         n = len(self.book.get("voice") or {})
@@ -258,6 +261,12 @@ class Book(BookTemplate):
     def share_button_click(self, **event_args):
         from ...Dialogs.FamilyLink import FamilyLink
         alert(FamilyLink(book=self.book), buttons=[], role="lh-dialog")
+        self._share_label()
+
+    @handle("email_button", "click")
+    def email_button_click(self, **event_args):
+        from ...Dialogs.EmailBook import EmailBook
+        alert(EmailBook(book=self.book), buttons=[], role="lh-dialog")
         self._share_label()
 
     @handle("dedication_button", "click")

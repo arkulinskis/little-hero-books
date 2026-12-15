@@ -156,6 +156,11 @@ def gift_card(book, gift, url):
     return LH.giftCard(book, gift, url)
 
 
+def cover_picture(book):
+    """The cover's drawing as a JPEG (a JavaScript Blob) for "Email it". Waits until it is drawn."""
+    return LH.coverPicture(book)
+
+
 def share_or_save(blob, name, title):
     """Phones: the share sheet with the file; elsewhere a download. Returns 'shared', 'cancelled' or 'saved'."""
     return str(LH.shareOrSave(blob, name, title))

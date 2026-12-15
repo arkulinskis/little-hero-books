@@ -181,6 +181,11 @@ class Gift(GiftTemplate):
         if res == "none":
             self.copy_button_click()
 
+    @handle("email_button", "click")
+    def email_button_click(self, **event_args):
+        """Closes with "email": the Book page opens Email it next (one dialog at a time)."""
+        self.raise_event("x-close-alert", value="email")
+
     @handle("card_button", "click")
     def card_button_click(self, **event_args):
         hero = self.book.get("hero") or {}

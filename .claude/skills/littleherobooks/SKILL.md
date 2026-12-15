@@ -159,6 +159,23 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
   dark(), pageKind(); `count` is live now (pages change with Bedtime).
 - CSS: the block "Christmas story, Gift it, Bedtime reading (2026-11-20)" at the end of app.css.
 
+## Email it (2026-12-15, the user's ask: "people can email each other books")
+
+- Book page button **Email it** (owner only) and an **Email it** button in the Gift dialog's done part (the Gift dialog
+  closes with "email" and the Book page opens Email it: one dialog at a time). `Dialogs/EmailBook`: To (up to 5
+  addresses, commas / new lines), From (the account's name), an optional note, "Show my email address so they can write
+  back". The browser draws the cover (`LH.coverPicture(book)` -> JPEG ~100 kB, `lh.cover_picture`) and sends it.
+- Server `server_code/EmailBook.py` `email_book(book_id, to, sender, note, show_email, cover)`: owner only, no demo
+  books; makes the family link if missing (like set_gift); one email per address (nobody sees the others), cover as
+  `inline_attachments={"cover": ...}` (`cid:cover`), from `books@` + from_name "<name> via Little Hero App". A wrapped,
+  unopened gift says "sent you a present ... still wrapped" and the link shows the present. Limits: 5 per email,
+  25 people a day per account via table `book_emails` (sender, sent, recipients: no addresses kept); before the
+  Schema Mismatch is accepted it falls back to a session limit. A send that fails returns an error (never "sent").
+- Needs the Email service (added to anvil.yaml 2026-12-15) and the Business plan's quota. `anvil.email.send` has no
+  `reply_to`: the sender's address goes in the text only when they tick the box. Legal kit 2026-12-15 says so.
+- Tests: test_server.py "Email it"; flow.js after the family link (the local App Server has no mail server, so the
+  test accepts the friendly "couldn't be sent" error; the cover JPEG is checked separately).
+
 ## Record my voice (Prepsto idea, 2026-11-05)
 
 - **Table `voice_pages`**: book (link), page (0 cover, 1 dedication, 2-10 story, 11 The End), audio (media), seconds,

@@ -58,6 +58,9 @@ Keep this list current: it is the first thing read before every change.
 - **Family links** (`#read/<key>`): a shared book anyone with the link can read and download. If the parent recorded
   their voice, "Read to me" plays it page by page (the speech voice reads the pages they didn't record). New links
   have 128-bit keys (2026-11-20).
+- **Email it** (2026-12-15): send a book to up to 5 people by email: each gets the cover picture, your note and a
+  button to the family link (made if needed); a gift-wrapped book arrives as a wrapped present. 25 people a day per
+  account; addresses are used once and never stored.
 - **Gift it** (2026-11-20): a wrapped family link opens on a present (Christmas, Birthday, Starry night or Crayons
   paper, a "To <name>" tag with the hero's face). Before its day (the viewer's own date): "Opens in 5 sleeps!", the
   present wiggles when tapped, no reader; "Grown-up? Peek inside" opens the book without unwrapping it. From its day:

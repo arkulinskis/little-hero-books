@@ -1,0 +1,21 @@
+<div class="ui em-dlg">
+  <h2 class="dlg-h">Email it</h2>
+  <anvil-component type="Label" name="intro" prop:role='["fine-print"]'></anvil-component>
+  <div class="ui-stack">
+    <label class="ui-field"><span>Send to <em>(up to 5 email addresses)</em></span>
+      <anvil-component type="TextArea" name="to_box" prop:height="64" prop:placeholder="grandma@example.com, uncle.tom@example.com"></anvil-component>
+    </label>
+    <label class="ui-field"><span>From</span>
+      <anvil-component type="TextBox" name="name_box" prop:placeholder="Your name, as they know you"></anvil-component>
+    </label>
+    <label class="ui-field"><span>A note <em>(optional)</em></span>
+      <anvil-component type="TextArea" name="note_box" prop:height="80" prop:placeholder="We made this for Mila. Read it together at bedtime!"></anvil-component>
+    </label>
+    <anvil-component type="CheckBox" name="reply_box" prop:text="Show my email address so they can write back"></anvil-component>
+    <anvil-component type="Label" name="fine" prop:role='["fine-print"]' prop:text="Each person gets their own email with the cover and a link to read the book (the family link). We use the addresses once, to send, and don’t keep them."></anvil-component>
+    <div class="ui-row end em-actions">
+      <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="send_button" prop:text="Send" prop:role='["btn", "btn-primary", "ic-mail"]'></anvil-component>
+    </div>
+  </div>
+</div>

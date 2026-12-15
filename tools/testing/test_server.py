@@ -215,6 +215,52 @@ ok(call("share_book", b["id"], False))
 as_user(None)
 bad(call("get_shared_book", key), "a link that was turned off stops working")
 
+# ---------------------------------------------------------------------------------- Email it (EmailBook.py)
+import anvil  # noqa: E402
+import anvil.email  # noqa: E402
+EB = M["EmailBook"]
+OUT = anvil.email.OUTBOX
+assert EB.parse_addresses(" a@x.com; B@y.org\nA@X.com, nope ") == (["a@x.com", "B@y.org"], ["nope"])
+jpg = anvil.BlobMedia("image/jpeg", b"\xff\xd8\xff" + b"x" * 5000, name="cover.jpg")
+assert denied("email_book", b["id"], "g@example.com", "Ana")
+as_user(bob)
+bad(call("email_book", b["id"], "g@example.com", "Bob"), "only the owner emails a book")
+as_user(ana)
+bad(call("email_book", b["id"], "", "Ana"))
+bad(call("email_book", b["id"], "grandma@example", "Ana"), "a bad address is named")
+bad(call("email_book", b["id"], "g@example.com", "   "), "a name is needed")
+bad(call("email_book", b["id"], ", ".join("p%d@example.com" % i for i in range(6)), "Ana"), "5 at a time")
+bad(call("email_book", b["id"], "g@example.com", "Ana", "", False, anvil.BlobMedia("text/html", b"<x>")), "only pictures")
+assert not T.books.get_by_id(b["id"])["share_key"] and not OUT
+r = ok(call("email_book", b["id"], "grandma@example.com, Grandpa@Example.com", "Ana", "Read it\n<b>tonight</b>!", False, jpg))
+assert r["sent"] == 2 and r["left"] == 23 and r["share_key"] == T.books.get_by_id(b["id"])["share_key"]
+assert [m["to"] for m in OUT] == ["grandma@example.com", "Grandpa@Example.com"], "one email each, nobody sees the others"
+m = OUT[0]
+assert m["subject"] == "Ana sent you a book: Mila Rose and the Three Bears" and m["from_name"] == "Ana via Little Hero App"
+assert "#read/" + r["share_key"] in m["text"] and "#read/" + r["share_key"] in m["html"]
+assert "&lt;b&gt;tonight&lt;/b&gt;" in m["html"] and "<b>tonight" not in m["html"], "the note is escaped"
+assert m["inline_attachments"]["cover"] is jpg and 'src="cid:cover"' in m["html"]
+assert "ana@example.com" not in m["text"] + m["html"], "the sender's email stays private unless they tick the box"
+ok(call("get_shared_book", r["share_key"]))
+del OUT[:]
+ok(call("email_book", b["id"], "aunt@example.com", "Ana", "", True))
+assert "ana@example.com" in OUT[0]["text"] and "cid:cover" not in OUT[0]["html"], "reply address shown; no cover is fine"
+assert sorted(x["recipients"] for x in T.book_emails.search(sender=ana)) == [1, 2]
+assert "aunt@example.com" not in json.dumps([dict(x) for x in T.book_emails.search()], default=str), "addresses aren't kept"
+assert ok(call("email_book", b["id"], ", ".join("q%d@example.com" % i for i in range(5)), "Ana"))["left"] == 17
+T.book_emails.add_row(sender=ana, sent=now, recipients=16)
+e = bad(call("email_book", b["id"], "x1@example.com, x2@example.com", "Ana"), "25 people a day")
+assert "1 left" in e["error"], e
+old = EB.anvil.email.send
+EB.anvil.email.send = lambda **kw: (_ for _ in ()).throw(RuntimeError("quota"))
+for x in T.book_emails.search(sender=ana):
+    x.delete()
+bad(call("email_book", b["id"], "x@example.com", "Ana"), "a send that fails is an error, not a success")
+EB.anvil.email.send = old
+del OUT[:]
+ok(call("share_book", b["id"], False))
+as_user(None)
+
 # ---------------------------------------------------------------------------------- recorded voice (Voice.py)
 import anvil  # noqa: E402
 V = M["Voice"]

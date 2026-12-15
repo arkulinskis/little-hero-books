@@ -1438,3 +1438,8 @@ input.anvil-role-tn-say, .anvil-role-tn-say input { width: 100%; box-sizing: bor
   .tn-tools { align-items: stretch; }
   .tn-shapes { align-self: flex-start; }
 }
+
+/* ---- Email it (Dialogs/EmailBook, 2026-12-15) */
+.em-dlg .ui-field input, .em-dlg .ui-field textarea { width: 100%; }
+.em-dlg .ui-stack { gap: 14px; }
+.em-actions { margin-top: 6px; }

@@ -738,6 +738,7 @@
     drawAsk();
     if (LH.music.on()) LH.music.play();
     var api = {
+      book: function () { return book; },  // for the UI tests (Email it draws its cover)
       go: go, at: function () { return at; }, get count() { return pages.length; }, colouring: function () { return colouring; },
       recording: function () { return recMode; }, voice: function () { return voice; }, audio: function () { return audio; },
       playing: function () { return playing; }, painted: function () { return paintOn; },
@@ -1047,6 +1048,15 @@
     return pageCanvas(book, idx, skinMarker).then(function (c) {
       return new Promise(function (resolve, reject) {
         c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('The picture could not be made.')); }, 'image/png');
+      });
+    });
+  };
+
+  /* The cover's drawing as a JPEG Blob (1216 x 851, about 100 kB) for "Email it": mail apps can't show SVG. */
+  LH.coverPicture = function (book) {
+    return pageCanvas(book, 0).then(function (c) {
+      return new Promise(function (resolve, reject) {
+        c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('The cover could not be made.')); }, 'image/jpeg', .86);
       });
     });
   };
