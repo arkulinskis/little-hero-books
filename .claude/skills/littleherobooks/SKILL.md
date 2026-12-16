@@ -348,6 +348,16 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
   `stage.heroes[j]` with `stage.put`. The End = `S.theend`.
 - **Painting:** `paint_page/paint_info/paint_saved(..., lab)` (ignored unless admin) give 3D-sourced paintings their own
   fingerprint, so saved styles of the two kinds never mix.
+- **Rules from the first test round (2026-12-16, the user's):** the picture is always fully zoomed out (the canvas is
+  measured from the layout, never from a page that is still turning; only a slow sideways sway, no push-in), and the hero
+  stands in front of everything. `place()` in lh-3d-scene.js does it: step 1 what stands/lies on what, 1b things held go
+  down to the hands (never over the face), words and small friends move beside the head, the rider of the dragon/lion sits
+  in front; step 2 swaps any pair so the hero is nearer. Allowed to cover the hero: what they hold, the quilt, a window.
+- **Check after any change there:** `node tools/3d/hero-seen.mjs` (share of the hero that is visible, all pictures; must end
+  with HERO IN FRONT EVERYWHERE) and `node tools/3d/pics.mjs out.png goats:3 star --dump` (pictures next to their drawings +
+  where everything stands). lab.js tests that a page turn shows the final size from the first frame.
+- **Skin:** `skinTone()` in lh-3d.js takes a little red and strength out beforehand, because the warm light adds it; the
+  result is within about 2 units of the chosen colour (fairest tones 6 darker). Measure before changing the lights.
 - **Looking at it:** `node tools/3d/shot.mjs out.png @script.js 1260` (real GPU, no server); in the app
   `GL=1 python -I tools/ui_test.py --only lab.js`. Admin -> 3D lab shows every picture next to its drawing.
 - `L.still = true` while a still is built: no random blink phase, so the same picture always comes out the same.

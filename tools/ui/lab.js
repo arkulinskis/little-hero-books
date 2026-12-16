@@ -59,9 +59,14 @@
     await drawn('studio tiles');
     ok($$('.st-opt svg[data-l3] image').length > 3, 'studio: turntable and option pictures in 3D');
     const t0 = performance.now();
+    const marks = [], mo = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) marks.push([Math.round(performance.now() - t0), n.matches('image') ? 'image' : 'html']); })));
+    mo.observe(document.body, { childList: true, subtree: true });
     $$('.st-opt')[4].click();
     await sleep(60);
     await drawn('tiles after a pick');
+    mo.disconnect();
+    const im = marks.filter((m) => m[1] === 'image'), ht = marks.filter((m) => m[1] === 'html');
+    log.push('     page rebuilt ' + (ht[0] || [])[0] + '-' + (ht[ht.length - 1] || [])[0] + ' ms, ' + im.length + ' pictures ' + (im[0] || [])[0] + '-' + (im[im.length - 1] || [])[0] + ' ms');
     ok($$('.st-hero canvas.l3-live').length === 1, 'studio: a pick redraws in place (' + Math.round(performance.now() - t0) + ' ms)');
     await page('#home', () => $('.sh-hero'));
     const link = $('a[href^="#book/"]');
@@ -88,6 +93,20 @@
     next.click();
     await until(() => $('.rd-pic canvas.l3-live'), 'page 2');
     ok(true, 'reader: the next page is ready in ' + Math.round(performance.now() - t1) + ' ms');
+    // turning pages: the picture has its final size from its very first frame (it once came in too big and shrank after 0.7 s)
+    const sizes = [];
+    for (const way of ['next', 'next', 'prev', 'next']) {
+      const b = $('[data-rd=' + way + ']'); if (!b) continue;
+      const was = $('.rd-pic canvas.l3-live'); b.click();
+      const end = performance.now() + 1600, seen = [];
+      while (performance.now() < end) {
+        const c = $('.rd-pic canvas.l3-live');
+        if (c && c !== was) seen.push([c.offsetLeft, c.offsetTop, c.offsetWidth, c.offsetHeight, c.parentNode.clientWidth, c.parentNode.clientHeight].map(Math.round).join(' '));
+        await new Promise(requestAnimationFrame);
+      }
+      sizes.push(Array.from(new Set(seen)));
+    }
+    ok(sizes.length > 2 && sizes.every((q) => { const n = (q[0] || '').split(' ').map(Number); return q.length === 1 && n[2] <= n[4] + 1 && n[3] <= n[5] + 1; }), 'turning pages: the whole picture from the first frame, no zoom ' + JSON.stringify(sizes));
     $('[data-rd=colour]').click();
     await sleep(400);
     ok(!$('.rd-pic canvas') && $('.rd-pic svg') && !$('.rd-pic svg[data-l3]'), 'colour me in: the flat colouring page');

@@ -216,13 +216,13 @@
   /* Hats that cover the crown: the height of their rim. Hair above it is pressed into the hat. */
   var RIM = { cap: 26, beanie: 22, sunhat: 46, beret: 48, helmet: 20, cowboy: 48, wizard: 48, pirate: 48, elfhat: 30, nickhat: 32, feather: 50, kerchief: -60, kippah: 62 };
   var CROWNED = { swoop: 1, quiff: 1, crop: 1, sidepart: 1, pixie: 1, spiky: 1 };
-  var EARLESS = { bob: 1, long: 1, longbangs: 1, wavy: 1, mop: 1, bowl: 1, afro: 1, curlylong: 1, locs: 1 }, BULKY = { afro: 1.2, curly: 1.07, curlylong: 1.07, mop: 1.03 }, PINNED = { bow: 1, flower: 1, clips: 1, headband: 1, bunny: 1, cat: 1 };
-  function tucked(fit, rim, hatf) {
-    var h = new T.Vector3();
+  var EARLESS = { bob: 1, long: 1, longbangs: 1, wavy: 1, mop: 1, bowl: 1, afro: 1, curlylong: 1, locs: 1 }, BULKY = { afro: 1.2, curly: 1.07, curlylong: 1.07, mop: 1.03 }, EARS = { cat: 1, bunny: 1 }, PINNED = { bow: 1, flower: 1, clips: 1, headband: 1, bunny: 1, cat: 1 };
+  function tucked(fit, rim, hatf, wide) {
+    var h = new T.Vector3(), W = wide || 16;   // how far below the rim the hair starts to go in
     return function (x, y, z, out) {
-      var b = clamp((y - rim + 16) / 16, 0, 1);
-      if (y > rim - 16) {
-        var d = Math.sqrt(x * x / 6889 + (y - 2) * (y - 2) / 7921 + (z + 4) * (z + 4) / 6724), max = y > rim ? .985 : .985 + (rim - y) / 16 * .5;
+      var b = clamp((y - rim + W) / W, 0, 1); b = b * b * (3 - 2 * b);
+      if (y > rim - W) {
+        var d = Math.sqrt(x * x / 6889 + (y - 2) * (y - 2) / 7921 + (z + 4) * (z + 4) / 6724), max = y > rim ? .985 : .985 + (1 - b) * .5;
         if (d > max) { var k = max / d; x *= k; y = 2 + (y - 2) * k; z = -4 + (z + 4) * k; }
       }
       fit(x, y, z, out);
@@ -230,6 +230,7 @@
     };
   }
   /* [half width of a lens, colour or slot, thickness of bridge and arms, bridge height] */
+  var lensMat = null, CLEAR = { round: 1, square: .86, oval: .78, big: 1, tiny: 1, bright: 1, cateye: .74, browline: .84 };
   var FRAME = { round: [20, '#3A3160', 2.3], square: [21.5, '#3A3160', 2.3], oval: [21.5, '#3A3160', 2.3], big: [25.5, '#3A3160', 3], tiny: [13, '#3A3160', 1.9], bright: [20.5, 'cloth', 3],
                 cateye: [19, '#3A3160', 2.5], browline: [21, '#3A3160', 2.4, 9], aviator: [21, '#D9A93A metal', 1.8, 6], star: [17, '#EF5A36', 2.5], heart: [17, '#E8457A', 2.4],
                 sun: [22, '#3A3160', 2.6], swim: [21, 'cloth', 3], threed: [20, '#F7F3EA', 2.8] };
@@ -251,6 +252,11 @@
     var zc = Math.max(S.z(ex, y) + 8, S.z(ex - f[0] * .7, y) + 5), turn = Math.atan2(S.z(ex - 14, y) - S.z(ex + 14, y), 28) * .62;
     [-1, 1].forEach(function (s) {
       var lens = L.part('hero', 'glasses__' + (k === 'threed' && s < 0 ? 'threedred' : k), tints);
+      if (CLEAR[k]) {
+        var cg = cached('lens ' + k, function () { var q = new T.SphereGeometry(1, 28, 10, 0, 6.2832, 0, 1.2); q.rotateX(Math.PI / 2); q.translate(0, 0, -Math.cos(1.2)); q.scale((f[0] - 1.2) / Math.sin(1.2), (f[0] - 1.2) * CLEAR[k] / Math.sin(1.2), 5); return q; });
+        lensMat = lensMat || new T.MeshPhysicalMaterial({ color: '#EAF6FF', roughness: .04, transparent: true, opacity: .16, clearcoat: 1, envMapIntensity: 2.2, depthWrite: false });
+        var gm = new T.Mesh(cg, lensMat); gm.castShadow = false; gm.renderOrder = 3; lens.add(gm);
+      }
       lens.position.set(s * ex, y, zc); lens.rotation.y = s * turn; if (s < 0) lens.scale.x = -1;
       g.add(lens);
       var ox = s * (ex + (f[0] - 1) * Math.cos(turn)), oz = zc - (f[0] - 1) * Math.sin(turn);
@@ -289,13 +295,13 @@
     var hf = hairFit(S);
     if (l.facial === 'moustache') g.add(fitted('facial__moustache', l.face, tints, onFace(S, 0, 0, 0)));
     if (l.facial === 'beard') g.add(fitted('facial__beard', l.face, tints, function (x, y, z, out) { hf(x, y, z, out); out.y = y * (S.lo / -76); }));
-    var top = l.hat;
+    var top = l.hat, big = l.hair === 'afro' && RIM[top] > 0 && top !== 'kippah';   // a hat sits on top of an afro, the hair stays big under it
     if (l.hair !== 'none' && l.hair !== 'bald' && !LH.COVERS[l.hat]) {
       var rim = top === 'crown' && CROWNED[l.hair] ? 72 : RIM[top];
-      g.add(fitted('hair__' + l.hair, l.face + (rim == null ? '' : ' in ' + top), tints, rim == null ? hf : tucked(hf, rim, hatFit(S))));
+      g.add(fitted('hair__' + l.hair, l.face + (rim == null ? '' : ' in ' + top + (big ? ' up' : '')), tints, rim == null ? hf : tucked(hf, rim, big ? hatFit(S, 12, 1.17) : hatFit(S), big ? 12 : 16)));
     } else if (l.hat === 'turban' && l.hair !== 'none' && l.hair !== 'bald') g.add(fitted('hair__buzz', l.face + ' in turban', tints, tucked(hf, 12, hatFit(S))));
     g.add(glasses(l, S, F, tints));
-    if (l.hat !== 'none') { var bare = l.hair === 'none' || l.hair === 'bald' || l.hair === 'fuzz' || l.hair === 'tufts', grow = (PINNED[l.hat] && BULKY[l.hair]) || (bare && !LH.COVERS[l.hat] ? (l.hat === 'kippah' ? .9 : .95) : 0); g.add(fitted('hat__' + l.hat, l.face + (grow || ''), tints, hatFit(S, 0, grow))); }
+    if (l.hat !== 'none') { var bare = l.hair === 'none' || l.hair === 'bald' || l.hair === 'fuzz' || l.hair === 'tufts', grow = (big && 1.17) || (l.hair === 'afro' && (l.hat === 'headband' || EARS[l.hat]) && 1.29) || (PINNED[l.hat] && BULKY[l.hair]) || (bare && !LH.COVERS[l.hat] ? (l.hat === 'kippah' ? .9 : l.hat === 'headband' ? .925 : .95) : 0); g.add(fitted('hat__' + l.hat, l.face + (grow || '') + (big ? ' up' : ''), tints, hatFit(S, big ? 12 : l.hair === 'afro' && (EARS[l.hat] || l.hat === 'headband') ? -10 : 0, grow))); }
     if (l.topHat && l.topHat !== l.hat) { var dy = l.hat === 'turban' ? 34 : l.hat === 'none' ? 0 : 22; g.add(fitted('hat__' + l.topHat, l.face + ' on ' + dy, tints, hatFit(S, dy))); }
     if (l.outfit === 'dino') g.add(fitted('dino__spikes', l.face, tints, hf));
     return g;
@@ -468,6 +474,7 @@
       var g = new T.Group(), m = L.part('hero', d.boot ? 'boot' : 'shoe', t), k = B.lw / 24; m.scale.setScalar(k); m.rotation.y = s * 8 * RAD; m.position.set(0, -12, 0); g.add(m); g.visible = l.outfit !== 'robe'; c.obj.add(g); return g;
     });
 
+    var dots = l.outfit === 'pyjamas' && !ghost ? legs.map(function () { return [[.2, .5], [.38, -.6], [.56, .55], [.74, -.5], [.9, .4]].map(function (p) { var m = mesh(cached('pj dot', function () { return new T.SphereGeometry(2.7, 10, 8); }), L.material('#FFFFFF', 'soft')); m.castShadow = false; m.scale.z = .5; c.obj.add(m); return [m, p[0], p[1]]; }); }) : null;
     var cur = null, from = null, goal = null, poseName = null, wk = { p: 0, a: 0 }, idleT = null, P0 = vec(0, 0, 0), P1 = vec(0, 0, 0), P2 = vec(0, 0, 0), X = vec(0, 0, 0), Y = vec(0, 0, 0), Z = vec(0, 0, 0), M4 = new T.Matrix4();
     function copy(p) { function q(a) { return { p0: a.p0.clone(), p1: a.p1.clone(), p2: a.p2.clone() }; } return { arms: p.arms.map(q), legs: p.legs.map(q), sit: p.sit }; }
     c.setPose = function (p, k) {
@@ -499,6 +506,7 @@
         var lift = wk.a * Math.max(0, Math.cos(wk.p) * sd) * 13 * leg;
         if (wk.a) { P2.x += (sd * (B.legx + 1) - P2.x) * wk.a; P1.x += (sd * (B.legx + 1) - P1.x) * wk.a; P2.z = g.p2.z * (1 - wk.a) + sw * hip * .42; P2.y += lift; P1.z += sw * hip * .16 + lift * 1.2; }
         legs[i].forEach(function (y) { writeLimb(y.g, P0, P1, P2, y.q); });
+        if (dots) dots[i].forEach(function (q) { var t = q[1], u = 1 - t, dy = P2.y - P0.y, dz = P2.z - P0.z, ln = Math.sqrt(dy * dy + dz * dz) || 1, r = lr + .5, sn = Math.sin(q[2]), cs = Math.cos(q[2]); q[0].position.set(u * u * P0.x + 2 * u * t * P1.x + t * t * P2.x + r * sn, u * u * P0.y + 2 * u * t * P1.y + t * t * P2.y + r * cs * dz / ln, u * u * P0.z + 2 * u * t * P1.z + t * t * P2.z - r * cs * dy / ln); q[0].rotation.y = q[2]; });
         feet[i].position.copy(P2); feet[i].rotation.x = cur.sit ? -.25 : wk.a ? -sw * .3 + lift * .02 : 0;
       }
       c.head.rotation.set(-c.look_[1] * RAD + (br ? br * .012 : 0), c.look_[0] * RAD + (idleT == null ? 0 : Math.sin(idleT * .6) * .035), idleT == null ? 0 : Math.sin(idleT * .8 + 1) * .022);

@@ -47,8 +47,7 @@
   }
   function flick(t, k) { return 1 + .07 * Math.sin(t * 9.1 + k) + .05 * Math.sin(t * 14.7 + k * 2.3); }
   function steam(x, y, z, s) {
-    var g = at(L.part(K, 'steam__wisp'), x, y, z, s || 1);
-    g.tick = function (t) { g.position.y = y + 3 * Math.sin(t * 1.6); g.rotation.z = .07 * Math.sin(t * 1.1 + x); g.scale.y = (s || 1) * (1 + .08 * Math.sin(t * 2.1)); };
+    var st = L.set.steam([0, 0]), g = at(st.obj, x, y - 6, z, (s || 1) * 1.15); g.tick = st.tick;
     return g;
   }
   /* Put steam on g when asked; gives the tick. */
@@ -56,26 +55,56 @@
     if (!on) return undefined;
     var st = steam(x, y, z, s); g.add(st); return st.tick;
   }
-  function leaf(c) { return { leaf: c, leaflt: sh(c, .2) }; }
+  function leaf(c) { return { leaf: c, leaflt: sh(c, .05) }; }
+  /* Real leaves on a crown: a few hundred small ones, lighter where the sun is, lying along the modelled shape. */
+  var leafGeo = null, leafSpots = {};
+  function leafy(g, key, c, n, size) {
+    if (!leafGeo) { leafGeo = new T.BufferGeometry(); leafGeo.setAttribute('position', new T.Float32BufferAttribute([0, -1, 0, -.55, 0, .16, 0, 0, -.06, .55, 0, .16, 0, 1.1, .1], 3)); leafGeo.setIndex([0, 2, 1, 0, 3, 2, 1, 2, 4, 2, 3, 4]); leafGeo.computeVertexNormals(); leafGeo.userData.keep = true; }
+    var spots = leafSpots[key];
+    if (!spots) {
+      var tris = [], total = 0, r = L.rng(29), v = [0, 1, 2].map(function () { return new T.Vector3(); });
+      g.updateMatrixWorld(true);
+      g.traverse(function (m) {
+        if (!m.isMesh || !/_soft/.test('_' + m.material.name.replace('|', '_')) || m.material.name.indexOf('|soft') < 0) return;
+        var p = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : p.count;
+        for (var i = 0; i < k; i += 3) { v.forEach(function (q, j) { q.fromBufferAttribute(p, ix ? ix.getX(i + j) : i + j).applyMatrix4(m.matrixWorld); }); var a = v[1].clone().sub(v[0]), b = v[2].clone().sub(v[0]), nn = a.cross(b), ar = nn.length(); if (ar < .01) continue; total += ar; tris.push([total, v[0].clone(), v[1].clone(), v[2].clone(), nn.divideScalar(ar)]); }
+      });
+      if (!tris.length) return;
+      spots = leafSpots[key] = [];
+      for (var i = 0; i < n; i++) {
+        var w = r() * total, lo = 0, hi = tris.length - 1; while (lo < hi) { var mid = (lo + hi) >> 1; if (tris[mid][0] < w) lo = mid + 1; else hi = mid; }
+        var t = tris[lo], a1 = r(), b1 = r(); if (a1 + b1 > 1) { a1 = 1 - a1; b1 = 1 - b1; }
+        var at2 = t[1].clone().multiplyScalar(1 - a1 - b1).addScaledVector(t[2], a1).addScaledVector(t[3], b1), up = new T.Vector3(r() - .5, -.35 - r() * .8, r() - .5), z = t[4].clone().multiplyScalar(.75).add(new T.Vector3((r() - .5) * .9, .25 + r() * .3, (r() - .5) * .9)).normalize();
+        var x = up.cross(z).normalize(), y = new T.Vector3().crossVectors(z, x), q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z)), k2 = size * (.7 + r() * .6);
+        spots.push([new T.Matrix4().compose(at2.addScaledVector(t[4], size * .12), q, new T.Vector3(k2, k2, k2)), (r() - .5) * .22 + t[4].y * .1]);
+      }
+    }
+    var mt = new T.MeshStandardMaterial({ roughness: .8, side: T.DoubleSide }); mt.userData.own = true;
+    var im = new T.InstancedMesh(leafGeo, mt, spots.length), cc = new T.Color();
+    spots.forEach(function (s, i) { im.setMatrixAt(i, s[0]); im.setColorAt(i, cc.set(sh(c, s[1]))); });
+    im.castShadow = false; im.receiveShadow = true; im.userData.fx = 1; g.add(im);
+  }
   function pick(x, n) { return Math.abs(Math.round(+x || 0) * 7 % 31) % n + 1; }
 
   /* ------------------------------------------------------------------ nature */
   W.tree = function (x, y, s, o) {
     o = o || {};
     var n = pick(x, 3), g = P(['tree__' + n, o.apples && 'tree__apples' + n], leaf(o.c || '#4FB65A'));
+    leafy(g, 'tree' + n, o.c || '#4FB65A', 620, 9);
     g.rotation.y = ((Math.round(+x || 0) * 13) % 40 - 20) * RAD * (o.apples ? .4 : 1);
     return out(g, x, y, s, 60, 285);
   };
   W.oak = function (x, y, s, o) {
     o = o || {};
-    return out(P(['oak__body', o.lit ? 'oak__lit' : 'oak__dark'], leaf(o.c || '#5DAE52')), x, y, s, 70, 454, o.lit ? { light: [{ x: 0, y: 26, z: 70, color: '#FFB84A', power: 1.2, reach: 220 }] } : null);
+    var g = P(['oak__body', o.lit ? 'oak__lit' : 'oak__dark'], leaf(o.c || '#5DAE52')); leafy(g, 'oak', o.c || '#5DAE52', 900, 12);
+    return out(g, x, y, s, 70, 454, o.lit ? { light: [{ x: 0, y: 26, z: 70, color: '#FFB84A', power: 1.2, reach: 220 }] } : null);
   };
   plain('acacia', 'acacia__body', 60, 270);
   W.xtree = function (x, y, s, o) {
     var lit = !!(o && o.lit);
     return out(P(['xtree__body', lit && 'xtree__lit']), x, y, s, 170, 480, lit ? { light: [{ x: 0, y: 200, z: 200, color: '#FFD98A', power: 1.6, reach: 520 }, { x: 0, y: 446, z: 50, color: '#FFE9A0', power: .8, reach: 260 }] } : null);
   };
-  W.bush = function (x, y, s, c) { return out(P(['bush__' + pick(x, 2)], leaf(c || '#59B45E')), x, y, s, 34, 74); };
+  W.bush = function (x, y, s, c) { var g = P(['bush__' + pick(x, 2)], leaf(c || '#59B45E')); leafy(g, 'bush' + pick(x, 2), c || '#59B45E', 240, 7); return out(g, x, y, s, 34, 74); };
   W.flower = function (x, y, c, s) { return out(P(['flower__body'], { petal: c || '#FF8FB8' }), x, y, s, 8, 50); };
   W.daisy = function (x, y, r) { return out(P(['daisy__body']), x, y, (r || 40) / 60, 12, 60, { centre: true }); };
   plain('reeds', 'reeds__body', 20, 190); plain('wheat', 'wheat__body', 8, 172); plain('mushroom', 'mushroom__body', 60, 113);
@@ -177,7 +206,7 @@
   W.fireplace = function (x, y, s) {
     var g = P(['fireplace__body']), f = L.part(K, 'fireplace__fire');
     g.add(f);
-    return out(g, x, y, s, 62, 251, fire([[f, 1, .05]], [{ x: 0, y: 70, z: 90, color: '#FF9A45', power: 3, reach: 700 }]));
+    return out(g, x, y, s, 62, 251, fire([[f, 1, .05]], [{ x: 0, y: 120, z: 150, color: '#FFAA5E', power: 2, reach: 640 }]));
   };
   W.flame = function (x, y, s) {
     var f = L.part(K, 'flame__body'), g = new T.Group(); g.add(f);
@@ -220,7 +249,7 @@
       vertexShader: 'varying float a; varying vec3 n, v; void main(){ a = uv.y; n = normalMatrix * normal; vec4 p = modelViewMatrix * vec4(position, 1.); v = -p.xyz; gl_Position = projectionMatrix * p; }',
       fragmentShader: 'varying float a; varying vec3 n, v; void main(){ float e = abs(dot(normalize(n), normalize(v))); gl_FragColor = vec4(1., .88, .52, pow(a, 1.3) * smoothstep(.0, .85, e) * .42); }' });
     var geo = new T.CylinderGeometry(12, 90, 320, 40, 1, true), cone = new T.Mesh(geo, W.torch.mat);
-    cone.rotation.z = Math.PI / 2; cone.position.x = 176; cone.name = 'beam'; cone.renderOrder = 5; g.add(cone);
+    cone.rotation.z = Math.PI / 2; cone.position.x = 176; cone.name = 'beam'; cone.renderOrder = 5; cone.userData.fx = 1; g.add(cone);
     return turned(g, x, y, 1, rot, 15, 15, { beam: cone, light: [{ x: 120, y: 0, z: 40, color: '#FFE9A8', power: 1.2, reach: 340 }] });
   };
   W.crownIcon = function (x, y) { return out(P(['crownIcon__body']), x, y, 1, 10, 68, { place: 'wall' }); };

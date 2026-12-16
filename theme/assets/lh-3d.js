@@ -13,6 +13,8 @@
   /* ------------------------------------------------------------------ materials, by name (see tools/blender/CONTRACT.md) */
   var mats = {};
   function hex(c) { return String(c || '#FFFFFF'); }
+  /* Warm light makes skin redder and stronger than it was chosen: give it a little less of both beforehand. */
+  function skinTone(c) { var g = c.r * .2126 + c.g * .7152 + c.b * .0722, k = .84; return new T.Color((g + (c.r - g) * k) * .985, g + (c.g - g) * k, g + (c.b - g) * k); }
   L.material = function (color, flags) {
     flags = flags || '';
     var key = hex(color).toUpperCase() + '|' + flags, m = mats[key];
@@ -22,7 +24,7 @@
     else if (has('metal')) m = new T.MeshStandardMaterial({ color: c, roughness: .28, metalness: .75 });
     else if (has('glass')) m = new T.MeshPhysicalMaterial({ color: c, roughness: .08, transparent: true, opacity: .32, clearcoat: 1, depthWrite: false });
     else if (has('soft')) m = new T.MeshPhysicalMaterial({ color: c, roughness: .92, sheen: .7, sheenRoughness: .5, sheenColor: c.clone().lerp(new T.Color('#FFFFFF'), .45) });
-    else if (has('skin')) m = new T.MeshPhysicalMaterial({ color: c, roughness: .52, sheen: .35, sheenRoughness: .45, sheenColor: new T.Color('#FFB59A'), emissive: c.clone().multiply(new T.Color('#FF9A7A')), emissiveIntensity: .07 });
+    else if (has('skin')) m = new T.MeshPhysicalMaterial({ color: skinTone(c), roughness: .52, sheen: .2, sheenRoughness: .5, sheenColor: new T.Color('#FFE3D6'), emissive: c.clone().multiply(new T.Color('#FFE9D8')), emissiveIntensity: .06 + .16 * Math.max(0, Math.min(1, (c.getHSL({}).l - .6) * 3)) });   // the child's own colour, fair skin a little brighter
     else m = new T.MeshStandardMaterial({ color: c, roughness: .64 });
     if (has('glow')) { m.emissive = c.clone(); m.emissiveIntensity = 1.6; }
     if (has('two')) m.side = T.DoubleSide;

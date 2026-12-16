@@ -239,7 +239,7 @@
     var dw = Math.min(64, w * .26), dh = Math.min(h * .62, 110), dc = o.doorC || C.red;
     if (o.door !== false) {
       put(g, L.puff(arch(dw + 14, dh + 8), 10), '#FFFFFF', '', 0, 0, 1);
-      if (o.open) { put(g, L.puff(arch(dw, dh), 8), '#FFC978', 'glow', 0, 0, 4); var leaf = put(g, L.puff(arch(dw, dh), 9), dc, '', 0, 0, 0); leaf.position.set(dw / 2 + dw * .32, 0, dw * .4); leaf.rotation.y = -1.05; }
+      if (o.open) { put(g, L.puff(arch(dw, dh), 8), '#6B4630', '', 0, 0, 4); var leaf = put(g, L.puff(arch(dw, dh), 9), dc, '', 0, 0, 0); leaf.position.set(dw / 2 + dw * .32, 0, dw * .4); leaf.rotation.y = -1.05; }
       else { put(g, L.puff(arch(dw, dh), 12), dc, '', 0, 0, 5); ball(g, 4.5, dw / 4, dh * .45, 13, C.sun, 'metal'); }
       bx(g, dw + 34, 9, 34, 0, 0, 14, '#CFC6DC', '', 4);
     }
@@ -270,7 +270,7 @@
       for (i = 0; i <= 6; i++) { t = .03 + i / 6 * .94; cyl(g, 7, 6, 62 - low, (t - .5) * w, dy(t) - 4, s * D * .46, C.wood2, ''); }
       [-.39, 0, .36].forEach(function (u) { cyl(g, 16, 13, 260, u * w, dy(u + .5) - 280, s * D * .36, C.wood2, ''); });
     });
-    return { obj: g, x: (x0 + x1) / 2, y: y, r: D / 2, h: 0, half: w / 2, top: function (px) { var q = Math.max(0, Math.min(1, (px - x0) / w)); return y - dy(q); } };
+    return { obj: g, x: (x0 + x1) / 2, y: y, foot: 178, r: D / 2, h: 0, half: w / 2, top: function (px) { var q = Math.max(0, Math.min(1, (px - x0) / w)); return y - dy(q); } };
   };
 
   /* ------------------------------------------------------------------ furniture */
@@ -287,11 +287,21 @@
     return { obj: g, x: a[0], y: a[1], r: D / 2, h: 132, half: w / 2, stand: 1 };
   };
   var BEDD = 190;
-  function quilt(g, w, h, c) {  // a puffy patchwork slab over whoever is in the bed, hanging down in front
-    var x0 = -w / 2 + 68, x1 = w / 2 + 2, n = 4, cw = (x1 - x0) / n, i, j;
-    for (i = 0; i < n; i++) for (j = 0; j < 3; j++) bx(g, cw + 5, 30, BEDD / 3 + 6, x0 + cw * (i + .5), h + 14, (j - 1) * BEDD / 3 + 4, (i + j) % 2 ? c : shade(c, .16), 'soft', 14);
-    for (i = 0; i < n; i++) bx(g, cw + 5, h * .62 + 10, 22, x0 + cw * (i + .5), h * .42, BEDD / 2 + 10, i % 2 ? shade(c, .16) : c, 'soft', 11);
-    bx(g, x1 - x0 + 8, 18, 20, (x0 + x1) / 2, h * .34, BEDD / 2 + 11, shade(c, .42), 'soft', 9);
+  /* A patchwork quilt: a padded cloth over the bed (up = how high the sleeper's hump is), hanging down in front. */
+  function quilt(g, w, h, c, up) {
+    var x0 = -w / 2 + (up ? 122 : 68), x1 = w / 2 + 6, n = Math.max(3, Math.round((x1 - x0) / 48)), cw = (x1 - x0) / n, rows = 6, Z = BEDD / 2, hump = up || 10, lt = shade(c, .16), bits = [[], []], i, j;
+    var line = new T.CatmullRomCurve3([[h * .34, Z + 17], [h * .7, Z + 19], [h + 6, Z + 15], [h + 24 + hump * .35, Z - 14], [h + 26 + hump, Z * .42], [h + 26 + hump * 1.05, 0], [h + 24 + hump * .8, -Z * .5], [h + 14, -Z + 4]].map(function (p) { return new V3(0, p[0], p[1]); }), false, 'centripetal');
+    for (i = 0; i < n; i++) for (j = 0; j < rows; j++) {
+      var q = new T.PlaneGeometry(1, 1, 9, 9), p = q.attributes.position;
+      for (var k = 0; k < p.count; k++) {
+        var u = p.getX(k) + .5, v = p.getY(k) + .5, tt = (j + v) / rows, at = line.getPointAt(tt), tg = line.getTangentAt(tt), pad = 7.5 * Math.pow(Math.sin(Math.PI * u) * Math.sin(Math.PI * v), .45), X = (i + u) / n, soft = up ? 1 - .5 * Math.pow(X, 3) : 1;
+        p.setXYZ(k, x0 + X * (x1 - x0), (at.y > h + 10 ? h + 10 + (at.y - h - 10) * soft : at.y) + tg.z * -pad, at.z + tg.y * pad);
+      }
+      q.deleteAttribute('uv'); q.deleteAttribute('normal'); bits[(i + j) % 2].push(q);
+    }
+    bits.forEach(function (b, m) { var geo = T.mergeGeometries(b); geo.computeVertexNormals(); g.add(L.mesh(geo, m ? lt : c, 'soft_two')); });
+    [x0, x1].forEach(function (x) { var v = []; for (i = 0; i <= 14; i++) { var a = line.getPointAt(i / 14); v.push([x, (a.y > h + 10 && x === x1 && up ? h + 10 + (a.y - h - 10) * .5 : a.y), a.z]); } tube(g, v, 5, shade(c, .42), 'soft'); });
+    tube(g, [[x0, h * .34, Z + 17], [x1, h * .34, Z + 17]], 5.5, shade(c, .42), 'soft');
   }
   set.bed = function (a) {
     var w = a[2], h = a[3], c = a[4], o = a[6] || {}, g = G();
@@ -302,7 +312,7 @@
     if (!o.noQuilt) quilt(g, w, h, a[5]);
     return { obj: g, x: a[0], y: a[1], r: BEDD / 2, h: h, half: w / 2, stand: 1, bed: 1 };
   };
-  set.quiltOf = function (a) { var g = G(); quilt(g, a[2], a[3] + 22, a[4]); return { obj: g, x: a[0], y: a[1], r: BEDD / 2, h: a[3] + 60, half: a[2] / 2, onbed: 1 }; };
+  set.quiltOf = function (a) { var g = G(); quilt(g, a[2], a[3], a[4], 46); return { obj: g, x: a[0], y: a[1], r: BEDD / 2, h: a[3] + 60, half: a[2] / 2, onbed: 1 }; };
   set.mattresses = function (a) {
     var w = a[2], n = a[3], h = a[4], cs = [C.red, C.sun, '#3DBE8B', C.sky3, C.plum, C.pink, '#FF9A3C', '#2FA39B'], g = G(), D = Math.min(210, w * .7);
     for (var i = 0; i < n; i++) {
@@ -321,6 +331,15 @@
     [-25, 25].forEach(function (q) { tube(g, [[q, 0, 20], [q + lean / 2, h / 2, 0], [q + lean, h, -20]], 8, C.wood2, ''); });
     for (var i = 1; i < h / 44; i++) { var t = i * 44 / h; tube(g, [[-25 + lean * t, h * t, 20 - 40 * t], [25 + lean * t, h * t, 20 - 40 * t]], 5.5, C.wood, ''); }
     return { obj: g, x: a[0] + 25, y: a[1], r: 26, h: 0, half: 40 + Math.abs(lean) / 2 };
+  };
+  set.net = function (a) {
+    var w = a[2] || 200, h = a[3] || 150, g = G(), n = 11, R = w / 2, D = R * .62, rope = '#D8B57A', i, j;
+    function at(u, t) { var q = t * Math.PI / 2, c = Math.pow(Math.cos(q), .72); return [Math.cos(u) * R * c, Math.sin(q) * h, Math.sin(u) * D * c]; }
+    var bits = [];
+    for (j = 0; j < 2; j++) for (i = 0; i < n * 2; i++) { var v = []; for (var k = 0; k <= 12; k++) { var t = k / 12 * .97, p = at(i / (n * 2) * 6.2832 + (j ? 1 : -1) * t * 1.25, t); v.push(new V3(p[0], p[1], p[2])); } bits.push(L.tube3(v, 2.3)); }
+    var rim = []; for (i = 0; i < 28; i++) { var e = at(i / 28 * 6.2832, .015); rim.push(new V3(e[0], e[1], e[2])); } bits.push(L.tube3(rim, 4.5, true));
+    g.add(L.mesh(T.mergeGeometries(bits.map(function (b) { return b.index ? b.toNonIndexed() : b; })), rope, 'soft')); ball(g, 7, 0, h * .99, 0, rope, 'soft');
+    return { obj: g, x: a[0], y: a[1], r: D, h: h, half: R, over: true };
   };
   function cloth(w, h, c, folds, amp, flare) {
     var geo = new T.PlaneGeometry(w, h, 48, 12), p = geo.attributes.position;
@@ -374,7 +393,7 @@
     put(g, L.puff(gable(half + 20, rh), D, 10), '#7A5A8C', '', 0, B - 424, -D / 2 + 16);
     [-1, 1].forEach(function (s) { var v = []; for (var i = 0; i <= 8; i++) v.push([s * (half + 30) * (1 - i / 8), B - 426 + (rh + 6) * i / 8 + Math.sin(i * 2.1) * 4, 8]); tube(g, v, 17, '#FFFFFF', 'soft'); tube(g, v.map(function (p) { return [p[0], p[1] + 2, -D * .5]; }), 20, '#FFFFFF', 'soft'); });
     bx(g, 62, 150, 62, x1 - 90 - mid, B - 372, -120, '#B5654A', '', 6); ball(g, 40, x1 - 90 - mid, B - 226, -120, '#FFFFFF', 'soft', .42);
-    return { obj: g, x: mid, y: B, r: 24, h: B - 250, half: half, inside: [wx, wy, ww, wh], light: [{ x: wx + ww / 2 - mid, y: B - wy - wh * .5, z: -190, color: '#FFB658', power: .5, reach: 420 }], smoke: [x1 - 90 - mid, B - 205, -120] };
+    return { obj: g, x: mid, y: B, r: 24, h: B - 250, half: half, inside: [wx, wy, ww, wh], light: [{ x: wx + ww / 2 - mid, y: B - wy - wh * .2, z: -40, color: '#FFD9A0', power: 1.1, reach: 520 }], smoke: [x1 - 90 - mid, B - 205, -120] };
   };
   set.windowFront = function (a) {
     var wx = a[0], wy = a[1], ww = a[2], wh = a[3], g = G();
@@ -411,8 +430,8 @@
     ball(face, R, 0, 0, 0, '#FFC52E', 'glow', 1, .6);
     [-1, 1].forEach(function (s) { tube(face, [[s * R * .3 - 7, 2, R * .6], [s * R * .3, 8, R * .6], [s * R * .3 + 7, 2, R * .6]], 2.4, '#7A4420', ''); ball(face, 7, s * 26, -10, R * .5, '#FF8F6B', '', 1, .4); });
     tube(face, [[-13, -11, R * .6], [-5, -18, R * .62], [5, -18, R * .62], [13, -11, R * .6]], 2.4, '#7A4420', '');
-    g.add(rays, face); noFog(g); g.add(L.glow('#FFC66B', R * 9, .75));
-    return { obj: g, x: a[0], y: a[1], r: R, h: 0, half: R, place: 'sky', depth: 7600, tick: function (t) { rays.rotation.z = t * .08; } };
+    g.add(rays, face); noFog(g); g.add(L.glow('#FFC66B', R * 8, .38));
+    return { obj: g, x: a[0], y: a[1], r: R, h: 0, half: R, place: 'sky', depth: 4400, tick: function (t) { rays.rotation.z = t * .08; } };
   };
   set.moon = function (a) {
     var R = a[2], g = G(), d = 'M' + R * .3 + ' ' + (-R) + ' A' + R + ' ' + R + ' 0 1 0 ' + R * .3 + ' ' + R + ' A' + R * .78 + ' ' + R * .78 + ' 0 1 1 ' + R * .3 + ' ' + (-R) + 'Z';
@@ -456,7 +475,7 @@
     var r = a[2], g = G();
     ['#EF5A36', '#FF9A3C', '#FFC93C', '#6CC46A', '#4EA8F5', '#8A6BD8'].forEach(function (c, i) { var m = new T.Mesh(new T.TorusGeometry(r - i * 22, 11.5, 14, 80, Math.PI), L.material(c, 'soft')); g.add(m); });
     g.add(L.glow('#FFFFFF', r * 2.6, .12));
-    return { obj: g, x: a[0], y: a[1], r: 12, h: 0, half: r, place: r > 200 ? 'sky' : 'ground', depth: 4600 };
+    return { obj: g, x: a[0], y: a[1], r: 12, h: 0, half: r, place: r > 200 ? 'sky' : 'ground', depth: 2350 };
   };
   set.bolt = function (a) {
     var g = G();
@@ -487,6 +506,16 @@
     tick(0);
     return { obj: g, x: a[0], y: a[1], r: 10, h: 0, half: 20, tick: tick };
   };
+  /* A drawn wisp (steam, a good smell): soft puffs travelling along its line. */
+  set.wisp = function (a) {
+    var g = G(), ps = [], lines = a[0].map(function (l) { return new T.CatmullRomCurve3(l.filter(function (p, i) { return i % 3 === 0 || i === l.length - 1; }).map(function (p) { return new V3(p[0], -p[1], 0); })); }), b = new T.Box3(), n = 0;
+    a[0].forEach(function (l) { l.forEach(function (p) { b.expandByPoint(new V3(p[0], -p[1], 0)); }); });
+    var m = b.getCenter(new V3()), v = new V3();
+    lines.forEach(function (c) { var k = Math.max(7, Math.min(16, Math.round(c.getLength() / 9))); for (var i = 0; i < k; i++) { var s = new T.Sprite(new T.SpriteMaterial({ map: L.glowTex(), color: '#FFFFFF', transparent: true, depthWrite: false, opacity: .4 })); s.material.userData.own = true; s.userData.fx = 1; s.userData.c = c; s.userData.u = i / k; g.add(s); ps.push(s); } });
+    function tick(t) { ps.forEach(function (s, i) { var u = (t * .12 + s.userData.u) % 1; s.userData.c.getPoint(u, v); s.position.set(v.x - m.x, v.y - m.y, 0); var k = 30 + u * 30; s.scale.set(k, k, 1); s.material.opacity = .5 * Math.sin(Math.PI * Math.min(1, u * 1.06)); }); }
+    tick(0);
+    return { obj: g, x: m.x, y: -m.y, r: 10, h: 0, half: (b.max.x - b.min.x) / 2, place: 'front', tick: tick };
+  };
   set.thought = function (a) {
     var g = G(); g.add(L.mesh(cloudGeo([[-70, 0, 50], [0, -24, 62], [70, 0, 50], [0, 26, 50]], .35), '#FFFFFF', 'soft')); ball(g, 14, -100, -80, 0, '#FFFFFF', 'soft', 1, .6); ball(g, 9, -122, -116, 0, '#FFFFFF', 'soft', 1, .6);
     return { obj: g, x: a[0], y: a[1], r: 24, h: 0, half: 120, place: 'front', inner: 46, innerRaw: 1 };
@@ -498,7 +527,7 @@
   };
   set.txt = function (a) {
     if (!L.text) return null;
-    var g = G(), t = L.text(a[3], a[2], a[4] || '#FFC93C'), ph = a[0]; t.rotation.z = -(a[5] || 0) * Math.PI / 180; g.add(t);
+    var g = G(), t = L.text(a[3], a[2] * 1.2, a[4] || '#FFC93C'), ph = a[0]; t.rotation.z = -(a[5] || 0) * Math.PI / 180; g.add(t);
     return { obj: g, x: a[0], y: a[1], r: 14, h: 0, half: a[2] * String(a[3]).length * .34, place: 'front', text: 1, tick: function (q) { t.position.y = Math.sin(q * 1.4 + ph) * 2.5; t.rotation.y = Math.sin(q * .8 + ph) * .07; } };
   };
 })();

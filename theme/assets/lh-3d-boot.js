@@ -212,8 +212,8 @@
       queue.forEach(function (el, i) { var s = near(el) * 2 + (recOf(el).t === 's' ? 1 : 0); if (s < low) { low = s; at = i; } });
       var el = queue.splice(at, 1)[0], rec = recOf(el), w = bucket(rec, cssWidth(el)), have = kept[rec.id + '@' + w];
       el._l3q = false;
-      var p = have ? Promise.resolve(have.url) : render(rec, w).then(function (c) { return blobOf(c, rec.t === 's' ? 'image/webp' : 'image/png', .92); })
-        .then(function (b) { var u = URL.createObjectURL(b); keep(rec.id, w, u); return u; });
+      var p = have ? Promise.resolve(have.url) : render(rec, w).then(function (c) { if (rec.t === 'a' && w <= 420) return { data: c.toDataURL('image/png') }; return blobOf(c, rec.t === 's' ? 'image/webp' : 'image/png', .92); })
+        .then(function (b) { var u = b.data || URL.createObjectURL(b); keep(rec.id, w, u); return u; });
       if (have) count.reused++;
       p.then(function (u) { put(el, u, w); }, function (e) {
         count.errors++; el.setAttribute('data-l3-error', e.message); console.error('3D picture', rec.key || 'avatar', rec.page, e);
@@ -290,8 +290,11 @@
   /* Put the canvas exactly over the svg (measured without any page-turn transform). */
   function over(el, cv) {
     var host = el.parentNode; if (!host) return null;
-    var a = el.getBoundingClientRect(), b = host.getBoundingClientRect(), k = b.width ? host.offsetWidth / b.width : 1;
-    var r = { x: (a.left - b.left) * k - host.clientLeft, y: (a.top - b.top) * k - host.clientTop, w: a.width * k, h: a.height * k };
+    // the size comes from the layout, so a page that is still turning (rotated, squeezed) is measured as it will lie
+    var a = el.getBoundingClientRect(), b = host.getBoundingClientRect(), kx = b.width ? host.offsetWidth / b.width : 1, ky = b.height ? host.offsetHeight / b.height : 1;
+    var r = { x: (a.left - b.left) * kx - host.clientLeft, y: (a.top - b.top) * ky - host.clientTop, w: el.clientWidth || a.width * kx, h: el.clientHeight || a.height * ky };
+    if (Math.abs(r.w - host.clientWidth) < 2) r.x = 0;
+    if (Math.abs(r.h - host.clientHeight) < 2) r.y = 0;
     cv.style.left = r.x + 'px'; cv.style.top = r.y + 'px'; cv.style.width = r.w + 'px'; cv.style.height = r.h + 'px';
     return r;
   }
@@ -349,7 +352,7 @@
       if (v.h > 700) { v = { x: 0, y: 0, w: 700 * r.w / r.h, h: 700 }; v.x = (1000 - v.w) / 2; } else v.y = (700 - v.h) / 2;
       lean[0] += (aim[0] - lean[0]) * .05; lean[1] += (aim[1] - lean[1]) * .05;
       a.st.tick(STILL_T + t);
-      a.st.draw(cv, w, h, v, { x: (Math.sin(t * .25) * 34 + lean[0] * 60) * k, y: (Math.sin(t * .33) * 9 + lean[1] * 20) * k, z: -Math.sin(t * .12) * 40 * k, focus: 1900 });
+      a.st.draw(cv, w, h, v, { x: (Math.sin(t * .25) * 34 + lean[0] * 60) * k, y: (Math.sin(t * .33) * 9 + lean[1] * 20) * k, focus: 1900 });   // sideways only: the whole picture stays in view
     };
     a.end = function () { host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', leave); };
     function move(e) { var b = host.getBoundingClientRect(); aim = [(e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2]; }
@@ -379,6 +382,7 @@
   function Turntable(el, rec, drag) {
     var a = this, cv = null, r = null, m = null, host = el.parentNode, hint = null;
     common(a, el, rec);
+    a.px = function () { return Math.max(1.7, Math.min(2, window.devicePixelRatio || 1)) * a.q; };   // drawn bigger, shown smaller: smooth edges on an ordinary screen too
     a.place = function () { if (cv) r = over(el, cv); };
     function open() {
       if (!el.isConnected) return;

@@ -668,9 +668,9 @@
       slots.forEach(function (g, j) {
         var q = a.stage.heroes[j], mv = moves[j], m = a.memo[j] || (a.memo[j] = { pose: null, at: 0, yaw: 0 });
         if (!q) return;
-        var walks = mv.moving > 15 && s.act !== 'hop' && s.act !== 'spin' && s.act !== 'dance', pose = walks ? 'stand' : mv.pose, fast = s.act === 'run' || mv.moving > 160;
+        var walks = mv.moving > 15 && s.act !== 'hop' && s.act !== 'spin' && s.act !== 'dance', pose = walks ? (q.o.pose === 'hold' ? 'hold' : 'stand') : mv.pose, fast = s.act === 'run' || mv.moving > 160;
         if (m.pose !== pose) { m.pose = pose; m.at = ua; }
-        var d = Math.abs(ua - m.at), yaw = s.act === 'spin' ? ua * 240 : walks ? mv.face * 62 : s.act === 'dance' ? mv.face * 22 : 0;
+        var d = Math.abs(ua - m.at), yaw = s.act === 'spin' ? ua * 240 : walks ? mv.face * 46 : s.act === 'dance' ? mv.face * 22 : 0;
         m.yaw = s.act === 'spin' ? yaw : m.yaw + (yaw - m.yaw) * .18;
         q.char.setPose(pose, d < .22 ? d / .22 : 1); q.char.setMood(mv.mood);
         q.char.walk(ua * (fast ? 15 : 9), walks ? 1 : 0);

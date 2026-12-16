@@ -86,6 +86,8 @@
         if (s.op < .97) { if (lum < .35) P.dim = Math.max(P.dim, s.op); return; }
         if (!P.sky && !P.things.length) { P.sky = s.fill; return; }
       }
+      var wet = P.water[P.water.length - 1], wb = wet && wet.s.box;
+      if (wet && !s.fill && !it.parent && s.sw < 8 && h < 60 && /^#(FFFFFF|DFF1FF|E3F4FF)$/i.test(s.stroke) && b[0] > wb[0] - 4 && b[2] < wb[2] + 4 && b[1] > wb[1] && b[3] < wb[3] + 4) { (wet.pads = wet.pads || []).push(s); return; }
       var prev = P.things[P.things.length - 1];                            // the table top some pages draw twice
       if (s.tag === 'rect' && P.things.some(function (q) { return q.kind === 'table' && Math.abs(q.a[0] - (b[0] + b[2]) / 2) < 4 && Math.abs(q.a[1] - 118 - b[1]) < 4 && Math.abs(q.a[2] - w) < 8; })) return;
       if (P.room) {
@@ -94,10 +96,11 @@
       } else {
         if (s.fill && b[3] >= 698 && w >= 300 && b[1] > 150 && s.op > .9 && !/^#7FC8F8$/i.test(s.fill)) { layer(s, s.fill); return; }
         var top = P.topAt((b[0] + b[2]) / 2), on = top != null && b[3] > top + 20;
-        if (s.fill && /^#(7FC8F8|86CCF2|A9DAF2)$/i.test(s.fill) && on && (b[3] >= 700 && b[1] < 560 || w > h * 2.5)) { P.water.push({ s: s, c: s.fill, over: P.layers.length }); return; }
+        if (s.fill && /^#(7FC8F8|86CCF2|A9DAF2)$/i.test(s.fill) && on && (b[3] >= 700 && b[1] < 560 || w > h * 2.5)) { var wade = P.things.filter(function (t) { return t.kind === 'troll' && Math.abs(t.a[0] - (b[0] + b[2]) / 2) < 30; })[0]; if (wade) { wade.wade = b[1] + 16; return; } P.water.push({ s: s, c: s.fill, over: P.layers.length }); return; }
         if (s.fill && on && b[1] > top && w > 170 && w > h * 2.2) { P.paint.push({ s: s }); return; }
         if (!s.fill && on && b[1] > top - 30 && ((w > 180 && w > h * 1.5 && b[3] > 520) || s.sw >= 28)) { P.paint.push({ s: s }); return; }
       }
+      if (!s.fill && !it.parent && /^#FFFFFF$/i.test(s.stroke) && s.sw >= 6 && s.sw <= 8 && s.op > .7 && s.op < .95 && s.subs.length) { P.things.push({ kind: 'wisp', a: [s.subs.map(function (q) { return q.pts; })], m: [1, 0, 0, 1, 0, 0], op: 1, parent: null, n: n++, shapes: function () { return [s]; } }); return; }
       var last = run && run.shapes0, R = run && run.rb;
       if (run && prev === run && run.parent === it.parent && b[0] < R[2] + 6 && b[2] > R[0] - 6 && b[1] < R[3] + 6 && b[3] > R[1] - 6) { last.push(s); R[0] = Math.min(R[0], b[0]); R[1] = Math.min(R[1], b[1]); R[2] = Math.max(R[2], b[2]); R[3] = Math.max(R[3], b[3]); return; }
       run = { kind: 'relief', a: [], m: [1, 0, 0, 1, 0, 0], op: 1, parent: it.parent, shapes0: [s], rb: b.slice(), n: n++, shapes: function () { return this.shapes0; } };
@@ -108,14 +111,20 @@
       if (k === 'raw') { raw(it); return; }
       P.kinds[k] = (P.kinds[k] || 0) + 1;
       if (it.parent && it.parent.kind === 'sleigh') return;                      // the sleigh seats St Nick and carries the sack itself
+      it.on = P.layers.length;
+      if (k === 'waterFront') {                                          // whoever was drawn before it swims in it
+        P.things.forEach(function (t) { var y = t.a && t.a[1]; if (L.world[t.kind] && y > a[0] + 8 && !t.parent && t.a[2] < 2) t.wade = a[0] + 14; });
+        return;
+      }
+      if (k === 'waves') { var wt = P.water[P.water.length - 1]; if (wt) wt.pads = (wt.pads || []).concat(it.shapes()); return; }
       if (it.parent || !ENV[k]) { it.n = n++; if (!(ENV[k] && it.parent)) P.things.push(it); if (k === 'blob') blobby(it); return; }
       var sh = it.shapes();
       if (k === 'sky') { P.sky = a[0] || C.sky; if (P.sky === C.night) P.night = 1; }
       else if (k === 'room') { P.room = a[0] || {}; if (P.room.night) P.night = Math.max(P.night, .6); layer({ tag: 'rect', subs: [{ pts: [[-10, P.room.fy || 520], [1010, P.room.fy || 520], [1010, 710], [-10, 710]] }], box: [-10, P.room.fy || 520, 1010, 710] }, P.room.floor || C.floor, { floor: 1 }); }
       else if (k === 'hills') sh.forEach(function (s) { layer(s, s.fill); });
       else if (k === 'ground' || k === 'snowGround') layer(sh[0], sh[0].fill, k === 'snowGround' ? { snow: 1 } : null);
-      else if (k === 'flood') { layer(sh[0], sh[0].fill, { wet: 1 }); P.bubbles = sh.slice(1).map(function (s) { return [(s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2, (s.box[2] - s.box[0]) / 2]; }); }
-      else if (k === 'riverBand' || k === 'pond' || k === 'puddle') { if (!P.layers.length) layer(sh[0], sh[0].fill); P.water.push({ s: sh[0], c: sh[0].fill, over: P.layers.length, ice: k === 'pond' && a[4] && a[4].ice }); if (k === 'pond') sh.slice(1).forEach(function (s) { P.paint.push({ s: s, pad: 1 }); }); }
+      else if (k === 'flood') { P.things = P.things.filter(function (t) { return !(t.kind === 'relief' && t.rb[1] >= 520); }); layer(sh[0], sh[0].fill, { wet: 1, ytop: a[0] }); P.bubbles = sh.slice(1).map(function (s) { return [(s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2, (s.box[2] - s.box[0]) / 2]; }); }
+      else if (k === 'riverBand' || k === 'pond' || k === 'puddle') { if (!P.layers.length) layer(sh[0], sh[0].fill); P.water.push({ s: sh[0], c: sh[0].fill, over: P.layers.length, band: k === 'riverBand', pads: k === 'pond' ? sh.slice(1) : [], ice: k === 'pond' && a[4] && a[4].ice }); }
       else if (k === 'blanket') P.paint.push({ s: sh[0], cloth: 1 }, { s: sh[1] });
       else if (k === 'grassTufts') sh.forEach(function (s) { P.tufts.push([(s.box[0] + s.box[2]) / 2, s.box[3]]); });
       else if (k === 'stars' || k === 'skyDots' || k === 'heartOfStars') { it.list = sh.map(function (s) { return [(s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2, (s.box[3] - s.box[1]) / 2]; }); it.n = n++; P.things.push(it); }
@@ -145,10 +154,14 @@
     var N = P.layers.length;
     P.layers.forEach(function (l, i) {
       var j = N - 1 - i, a = 2900 + j * 650, b = a + 1000, off = j * 260;
+      if (l.wet) {                                                       // porridge as deep as the drawing has it: up to the house fronts (or the table)
+        var dd = P.room ? 1560 : flat(520), H = Math.max(20, HH - (l.ytop - HY) * dd / F);
+        l.high = H; l.depth = function (y) { return (HH - H) * F / Math.max(6, y - HY); }; return;
+      }
       l.depth = P.room ? flat : function (y) { var d = flat(y); return (d <= a ? d : a + (b - a) * (1 - Math.exp(-(d - a) / (b - a)))) + off; };
     });
-    P.at = function (x, y) {                                              // the ground depth under a picture point, null = not ground
-      for (var i = N - 1; i >= 0; i--) { var t = P.layers[i].top(x); if (t != null && y >= t - 4) return P.layers[i].depth(Math.max(y, t)); }
+    P.at = function (x, y, before) {                                      // the ground depth under a picture point, null = not ground
+      for (var i = N - 1; i >= 0; i--) { if (P.layers[i].wet && before != null && i >= before) continue; var t = P.layers[i].top(x); if (t != null && y >= t - 4) return P.layers[i].depth(Math.max(y, t)); }
       return null;
     };
   }
@@ -175,8 +188,10 @@
             while (px < X1) { var bw = (150 + r() * 170) * (.7 + q / 260); x.fillStyle = shade(cc, (r() - .55) * .14); x.fillRect(px, y0, bw, y1 - y0); x.fillStyle = 'rgba(60,30,20,.28)'; x.fillRect(px, y0, 1.6, y1 - y0); for (var gx = 0; gx < 4; gx++) { x.fillStyle = 'rgba(70,35,15,.07)'; x.fillRect(px + r() * bw * .5, y0 + r() * (y1 - y0), bw * (.2 + r() * .4), 1.2); } px += bw; }
             x.fillStyle = 'rgba(60,30,20,.34)'; x.fillRect(X0, y0, X1 - X0, 1.8 + q / 120);
           });
+        } else if (l.wet) {                                                // thick porridge: slow swirls
+          for (i = 0; i < 70; i++) { var wy = s.box[1] + Math.pow(r(), .7) * 260, wx = r() * 1000, wr = (30 + r() * 80) * Math.max(.1, (wy - HY) / 370); x.strokeStyle = r() < .6 ? 'rgba(255,250,232,.5)' : 'rgba(190,140,80,.16)'; x.lineWidth = 3 + r() * 5; x.beginPath(); x.ellipse(wx, wy, wr * 1.7, wr * .42, 0, r() * 6, r() * 6 + 2.4); x.stroke(); }
         } else for (i = 0; i < (l.cloud ? 60 : 520); i++) {
-          var py = ymin + Math.pow(r(), .8) * (YB - ymin), q = (py - HY) / 370, rad = (8 + r() * 46) * q, light = r() < .5;
+          var py = ymin + Math.pow(r(), .8) * (YB - ymin), q = Math.max(.02, (py - HY) / 370), rad = (8 + r() * 46) * q, light = r() < .5;
           x.fillStyle = l.snow || l.cloud ? (light ? 'rgba(255,255,255,.10)' : 'rgba(150,170,230,.07)') : light ? 'rgba(255,246,190,.075)' : 'rgba(20,60,50,.06)';
           x.beginPath(); x.ellipse(X0 + r() * (X1 - X0), py, rad * 1.9, rad * .55, 0, 0, 7); x.fill();
         }
@@ -216,7 +231,7 @@
   }
   function waterMesh(P, q) {
     var b = q.s.box, x0 = Math.max(-40, b[0]), x1 = Math.min(1040, b[2]), y0 = b[1], y1 = Math.min(YB - 5, b[3] >= 700 ? YB - 5 : b[3]), nx = Math.max(4, Math.round((x1 - x0) / 16)), ny = Math.max(4, Math.round((y1 - y0) / 8)), pos = [], uv = [], uv1 = [], idx = [], i, j;
-    var layers = P.layers.slice(0, q.over), one = b[2] - b[0] < 960 && b[3] < 700 && layers.length ? layers[layers.length - 1] : null, dep = function (x, y) { if (one) return one.depth(y); for (var n = layers.length - 1; n >= 0; n--) { var t = layers[n].top(x); if (t != null && y >= t) return layers[n].depth(y); } return layers.length ? layers[0].depth(Math.max(y, 345)) : flat(y); };
+    var layers = P.layers.slice(0, q.over), one = (q.band || b[2] - b[0] < 960 && b[3] < 700) && layers.length ? layers[layers.length - 1] : null, dep = function (x, y) { if (one) return one.depth(y); for (var n = layers.length - 1; n >= 0; n--) { var t = layers[n].top(x); if (t != null && y >= t) return layers[n].depth(y); } return layers.length ? layers[0].depth(Math.max(y, 345)) : flat(y); };
     for (i = 0; i <= nx; i++) for (j = 0; j <= ny; j++) { var x = x0 + (x1 - x0) * i / nx, y = y0 + (y1 - y0) * j / ny, p = world(x, y, dep(x, y) - 2); pos.push(p.x, p.y + 2.5, p.z); uv.push(i / nx, 1 - j / ny); uv1.push(p.x / 420, p.z / 420); }
     for (i = 0; i < nx; i++) for (j = 0; j < ny; j++) { var a = i * (ny + 1) + j, c = a + ny + 1; idx.push(a, a + 1, c, c, a + 1, c + 1); }
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('uv1', new T.Float32BufferAttribute(uv1, 2)); g.setIndex(idx); g.computeVertexNormals();
@@ -226,10 +241,11 @@
       c2.beginPath(); q.s.subs.forEach(function (s) { s.pts.forEach(function (p, n) { var yy = p[1] >= 700 ? YB + 20 : p[1]; if (n) c2.lineTo(p[0], yy); else c2.moveTo(p[0], yy); }); c2.closePath(); });
       var gr = c2.createLinearGradient(0, y0, 0, y1), base = q.ice ? '#DDF3FF' : q.c; gr.addColorStop(0, mix(base, '#FFFFFF', .3)); gr.addColorStop(.35, base); gr.addColorStop(1, shade(base, q.ice ? -.06 : -.2));
       c2.fillStyle = gr; c2.fill(); c2.clip(); c2.strokeStyle = 'rgba(255,255,255,.55)'; c2.lineWidth = 9; c2.stroke(); c2.strokeStyle = 'rgba(255,255,255,.85)'; c2.lineWidth = 4; c2.stroke();
+      (q.pads || []).forEach(function (s) { c2.beginPath(); s.subs.forEach(function (z) { z.pts.forEach(function (p, n) { if (n) c2.lineTo(p[0], p[1]); else c2.moveTo(p[0], p[1]); }); if (s.fill) c2.closePath(); }); if (s.fill) { c2.fillStyle = s.fill; c2.fill(); } else { c2.strokeStyle = s.stroke; c2.lineWidth = s.sw; c2.globalAlpha = .85; c2.lineCap = 'round'; c2.stroke(); c2.globalAlpha = 1; } });
       if (q.ice) { c2.strokeStyle = 'rgba(255,255,255,.8)'; c2.lineWidth = 2; var r = L.rng(9); for (var n = 0; n < 26; n++) { c2.beginPath(); var px = x0 + r() * (x1 - x0), py = y0 + r() * (y1 - y0); c2.moveTo(px, py); for (var z = 0; z < 4; z++) { px += (r() - .5) * 90; py += (r() - .5) * 22; c2.lineTo(px, py); } c2.stroke(); } }
     });
     var rip = L.ripples().clone(); rip.channel = 1; rip.needsUpdate = true;
-    var m = new T.MeshPhysicalMaterial({ map: tx, transparent: true, roughness: q.ice ? .16 : .1, clearcoat: 1, clearcoatRoughness: .06, normalMap: rip, normalScale: new T.Vector2(q.ice ? .08 : .4, q.ice ? .08 : .4), envMapIntensity: 1.5 });
+    var m = new T.MeshPhysicalMaterial({ map: tx, transparent: true, roughness: q.ice ? .16 : .34, clearcoat: q.band ? .25 : .6, clearcoatRoughness: .2, normalMap: rip, normalScale: new T.Vector2(q.ice ? .08 : .24, q.ice ? .08 : .24), envMapIntensity: q.band ? .5 : .9, emissive: '#FFFFFF', emissiveMap: tx, emissiveIntensity: P.night > .5 ? .05 : .32 });
     m.userData.own = m.userData.ownMap = true;
     var me = new T.Mesh(g, m); me.receiveShadow = true; me.renderOrder = 1;
     return { obj: me, tick: q.ice ? null : function (t) { rip.offset.set(t * .012, t * .035); } };
@@ -292,7 +308,7 @@
   }
 
   /* ================================================================== the things, each at its depth */
-  var BIRDS = { bird: 3600, flyer: 3600, kite: 2600, reindeer: 2500, sleigh: 2500, starFriend: 2300 };
+  var BIRDS = { bird: 3600, flyer: 2500, kite: 2600, reindeer: 2500, sleigh: 2500, starFriend: 2300 };
   var litMats = {};
   function lit(o) {                                                        // words keep their colour in the dark
     o.traverse(function (m) { if (!m.isMesh) return; var k = m.material.uuid; if (!litMats[k]) { var c = litMats[k] = m.material.clone(); c.emissive = c.color.clone(); c.emissiveIntensity = .42; } m.material = litMats[k]; });
@@ -337,12 +353,15 @@
       box.makeEmpty(); r.obj.traverse(function (n) { if (n.isMesh && !n.userData.fx) { if (n.isInstancedMesh && !n.boundingBox) n.computeBoundingBox(); box.expandByObject(n, false); } });
       if (box.isEmpty()) box.set(new V3(-10, 0, -10), new V3(10, 20, 10));
       q.bb = [q.X + box.min.x, q.Y - box.max.y, q.X + box.max.x, q.Y - box.min.y]; q.zf = Math.max(4, Math.min(170, box.max.z)); q.zb = Math.max(4, Math.min(170, -box.min.z));
-      q.d = null; items.push(q);
+      q.d = null; q.o2 = it.kind === 'dragon' && it.a[3] && it.a[3].fly; items.push(q);
     });
     function over(a, b, pad) { return a.bb[0] < b.bb[2] + (pad || 0) && a.bb[2] > b.bb[0] - (pad || 0) && a.bb[1] < b.bb[3] && a.bb[3] > b.bb[1]; }
     function inside(a, b) { return a.X > b.bb[0] && a.X < b.bb[2] && a.Y > b.bb[1] && a.Y < b.bb[3]; }
-    function base(q) { var d = P.at(q.X, q.Y); return d == null && q.Y >= 696 ? flat(700) : d; }
+    /* a small thing just beside somebody, at hand height: they hold it (the marshmallow stick, the biscuit on the fox's nose) */
+    function near(a, b) { var w = (b.bb[2] - b.bb[0]) * .3; return (a.centre || a.kind === 'gingerbread') && a.X > b.bb[0] - w && a.X < b.bb[2] + w && a.Y > b.bb[1] + (b.bb[3] - b.bb[1]) * .25 && a.Y < b.bb[3] - (b.bb[3] - b.bb[1]) * .2; }
+    function base(q) { var d = P.at(q.X, q.Y, q.on); return d == null && q.Y >= 696 ? flat(700) : d; }
     var N = items.length, i, j, a, b;
+    function low(q) { var y = Math.min(699, q.bb[3]), d = room ? (y > 524 ? flat(y) : null) : P.at(q.X, y); return d == null ? 1e9 : d - q.zb * d / F; }
     function lies(q) { return Math.abs(Math.abs(q.ang) - 90) < 25; }
     /* 1. what stands on what */
     for (i = 0; i < N; i++) {
@@ -351,25 +370,68 @@
       if (a.place === 'sky' || a.place === 'front') { a.how = a.place; continue; }
       if (a.place === 'wall') { a.how = 'loose'; continue; }
       if (a.windowOf) { for (j = i - 1; j >= 0; j--) if (items[j].inside) { a.how = 'with'; a.host = items[j]; a.gap = 26; break; } if (a.how) continue; }
+      if (a.kind === 'blob' && items[i + 1] && items[i + 1].kind === 'bowl' && Math.abs(items[i + 1].X - a.X) < 40) { a.how = 'with'; a.host = items[i + 1]; a.gap = 0; a.Y -= 20; continue; }
       if (a.onbed) { for (j = i - 1; j >= 0; j--) if (items[j].bed) { a.how = 'with'; a.host = items[j]; a.gap = 0; break; } if (a.how) continue; }
       for (j = i - 1; j >= 0 && !a.how; j--) {
         b = items[j]; if (b.parent) continue;
         if (b.inside && a.kind === 'figure' && a.X > b.inside[0] && a.X < b.inside[0] + b.inside[2]) { a.how = 'with'; a.host = b; a.gap = -90; a.keepY = 1; }
-        else if (b.bed && a.kind === 'figure' && a.X > b.bb[0] && a.X < b.bb[2] + 30 && a.Y < b.Y - 8 && a.Y > b.Y - b.h - 16) { a.how = 'with'; a.host = b; a.gap = 0; a.keepY = 1; a.lift = lies(a) ? 44 * a.S : 0; if (a.lift) { a.X += 30 * a.S; b.asleep = 1; } }
+        else if (b.bed && a.kind === 'figure' && a.X > b.bb[0] && a.X < b.bb[2] + 30 && a.Y < b.Y - 8 && a.Y > b.Y - b.h - 16) { a.how = 'with'; a.host = b; a.gap = 0; a.keepY = 1; a.lift = 0; if (lies(a)) { b.asleep = 1; var hd = a.char.headY * a.S, hr = 74 * a.char.B.hs * a.S; a.X = b.X - (b.half - 66) * b.S + hd; a.Y = b.Y - (b.h + 26) * b.S - hr * .8; } }   // the cheek on the pillow, the face clear of the quilt
         else if (b.top || b.stand || (b.relief && b.half * b.S > 60)) { var ty = b.top ? b.top(a.X) : b.Y - b.h * b.S; if (!(b.bed && a.kind !== 'figure') && Math.abs(a.Y - ty) <= (b.top ? 12 : 17) && Math.abs(a.X - b.X) <= b.half * b.S + 14) { a.how = 'on'; a.host = b; a.topY = ty; } }
       }
       if (a.how) continue;
       var bd = base(a), h = a.bb[3] - a.bb[1];
+      if (a.wade) { a.how = 'ground'; a.d = flat(a.wade); a.keepD = 1; continue; }
+      if (a.foot) { a.how = 'ground'; a.d = P.at(a.X, a.Y + a.foot) || flat(a.Y + a.foot); a.keepD = 1; continue; }
       if (a.place === 'ground' && bd != null) {
-        for (j = i - 1; j >= 0; j--) { b = items[j]; if ((b.kind === 'figure' || L.world[b.kind]) && b.how !== 'front' && b.how !== 'sky' && inside(a, b) && a.Y < b.bb[3] - (b.bb[3] - b.bb[1]) * .2 && h < (b.bb[3] - b.bb[1]) * .75) { a.how = 'held'; a.host = b; break; } }
+        for (j = i - 1; j >= 0; j--) { b = items[j]; if ((b.kind === 'figure' || L.world[b.kind]) && b.how !== 'front' && b.how !== 'sky' && (inside(a, b) || near(a, b)) && a.Y < b.bb[3] - (b.bb[3] - b.bb[1]) * .17 && h < (b.bb[3] - b.bb[1]) * .75) { a.how = 'held'; a.host = b; break; } }
         if (!a.how) { a.how = 'ground'; a.d = bd; }
       } else a.how = 'loose';
     }
+    function isHero(q) { return q.kind === 'figure' && q.o.hero; }
+    /* 1b. what somebody holds never covers the face: it goes down to the hands. What stands on a table behind the child moves beside them */
+    items.forEach(function (f, n) {
+      if (f.kind !== 'figure' || lies(f) || !f.char) return;
+      var R = 74 * f.char.B.hs * f.S, cy = f.Y - f.char.headY * f.S, chin = cy + R * .92, down = 0, list = [];
+      items.forEach(function (q, m) {
+        if (q === f || q.kind === 'figure' || q.kind === 'mouse' || q.kind === 'townMouse' || q.how === 'sky' || q.how === 'front' || q.parent) return;
+        if (q.kind === 'scarf' || q.kind === 'wisp') return;
+        if (q.kind === 'flower' && q.how === 'ground' && m > n && Math.abs(q.X - f.X) < 100 * f.S && q.Y < f.Y - 80 * f.S && q.Y > cy - R) { q.how = 'held'; q.host = f; var fd = Math.max(0, chin + 10 * f.S - q.bb[1]); q.Y += fd; q.bb[1] += fd; q.bb[3] += fd; return; }
+        var mine = q.how === 'held' && q.host === f || (q.how === 'ground' || q.how === 'loose' && q.bb[1] > cy - R) && m > n && q.bb[3] < f.Y - 30 * f.S && Math.abs(q.X - f.X) < R, w = q.bb[2] - q.bb[0], qh = q.bb[3] - q.bb[1];
+        if (!mine || Math.abs((q.bb[0] + q.bb[2]) / 2 - f.X) > R * .8 || w < 26 * f.S || qh < 20 * f.S || q.bb[3] < cy - R * .2) return;
+        q.how = 'held'; q.host = f; list.push(q); down = Math.max(down, chin - q.bb[1]);
+      });
+      if (isHero(f)) items.forEach(function (q) {
+        var w = (q.bb[2] - q.bb[0]) / 2, mx = (q.bb[0] + q.bb[2]) / 2, dx = 0;
+        if ((q.kind === 'mouse' || q.kind === 'townMouse') && (q.how === 'held' || q.how === 'loose') && Math.abs(mx - f.X) < R + w * .6 && q.bb[3] > cy - R * .4 && q.bb[3] < f.Y - 60 * f.S) dx = f.X + (mx < f.X ? -1 : 1) * (R * .98 + w * .7) - mx;
+        else if (q.text && q.bb[3] > cy - R * 1.3 && q.bb[1] < f.Y) { var gap = R * (q.bb[1] > chin ? .8 : 1.12) + w - Math.abs(mx - f.X); if (gap > 0 && Math.abs(mx - f.X) > R * .5) { dx = (mx < f.X ? -1 : 1) * Math.min(gap, 110); if (mx + dx - w < 14) dx = Math.min(0, 14 + w - mx); if (mx + dx + w > 986) dx = Math.max(0, 986 - w - mx); } }
+        if (dx) { q.X += dx; q.bb[0] += dx; q.bb[2] += dx; }
+      });
+      down = Math.min(down, 130 * f.S);
+      if (down > 4) list.forEach(function (q) { q.Y += down; q.bb[1] += down; q.bb[3] += down; });
+      if (isHero(f)) items.forEach(function (q) {
+        if (q.how !== 'on' || q.host.kind !== 'table' || q.kind === 'figure' || q.bb[0] > f.X + R * .5 || q.bb[2] < f.X - R * .5 || q.bb[3] < cy) return;
+        var w = (q.bb[2] - q.bb[0]) / 2 + 8, best = null, low2 = 1e9;
+        [f.X - R - w, f.X + R + w].forEach(function (x) {
+          if (Math.abs(x - q.host.X) > q.host.half * q.host.S - w * .6) return;
+          var s = Math.abs(x - q.X) * .2; items.forEach(function (o) { if (o !== q && o !== f && o !== q.host && (o.how === 'on' || o.kind === 'figure')) s += Math.max(0, Math.min(x + w, o.bb[2]) - Math.max(x - w, o.bb[0])) * 2; });
+          if (s < low2) { low2 = s; best = x; }
+        });
+        if (best != null) { q.bb[0] += best - q.X; q.bb[2] += best - q.X; q.X = best; }
+      });
+    });
+    items.forEach(function (f) {
+      if (!isHero(f)) return; var dr = items.filter(function (q) { return q.kind === 'dragon' && q.o2 && over(q, f); })[0];
+      if (dr) { f.d = null; f.how = 'with'; f.host = dr; f.gap = dr.zf * .55 + 30; f.X = dr.X - 92 * dr.S; f.Y = dr.Y - 96 * dr.S; }
+      var li = items.filter(function (q) { return q.kind === 'lion' && f.Y < q.Y - 50 && f.X > q.bb[0] && f.X < q.bb[2] && f.Y > q.bb[1]; })[0];
+      if (li) { f.d = null; f.how = 'with'; f.host = li; f.gap = li.zf * .8 + 20; f.keepY = 1; }
+    });
+    items.forEach(function (q) { if (q.kind === 'mouse' && q.host && q.host.kind === 'lion' && q.bb[3] < q.host.bb[1] + (q.host.bb[3] - q.host.bb[1]) * .45) { q.d = null; q.how = 'with'; q.gap = q.host.zf * .6; q.Y = q.host.bb[1] + 16; } });   // on top of his head, not on his brow
     /* 2. neighbours on the ground keep their drawing order without growing into each other */
     for (var pass = 0; pass < 7; pass++) for (i = 0; i < N; i++) for (j = i + 1; j < N; j++) {
       a = items[i]; b = items[j]; if (a.how !== 'ground' || b.how !== 'ground') continue;
+      if (isHero(a) && b.Y <= 705) { a = items[j]; b = items[i]; }        // the child is always the one in front
       var sunk = a.Y > 705 && b.Y <= 705, sunkB = b.Y > 705 && a.Y <= 705;
-      if (Math.abs(a.Y - b.Y) > 70 && !sunk && !sunkB) continue;
+      if (Math.abs(a.Y - b.Y) > 70 && !sunk && !sunkB && !(isHero(b) && a.Y > b.Y)) continue;
       var ox = Math.min(a.bb[2], b.bb[2]) - Math.max(a.bb[0], b.bb[0]); if (ox < .14 * Math.min(a.bb[2] - a.bb[0], b.bb[2] - b.bb[0]) || !over(a, b)) continue;
       var need = (a.zf * a.d / F + b.zb * b.d / F) * .82 - (a.d - b.d); if (need <= 1) continue;
       if (sunk) a.d += need; else if (sunkB) b.d = Math.max(1150, b.d - need);
@@ -392,20 +454,28 @@
         for (j = 0; j < N; j++) { b = items[j]; if (b === a || (a.place === 'wall' && j > i) || b.parent || b.how === 'sky' || b.how === 'front' || (j > i && b.how !== 'ground' && b.how !== 'loose') || !over(a, b)) continue;
           var ow = (Math.min(a.bb[2], b.bb[2]) - Math.max(a.bb[0], b.bb[0])) * (Math.min(a.bb[3], b.bb[3]) - Math.max(a.bb[1], b.bb[1])) / Math.max(1, (a.bb[2] - a.bb[0]) * (a.bb[3] - a.bb[1]));
           if (b.kind === 'figure') ow *= 1.5; if (b.how === 'loose' && j > i) ow *= .8; if (ow > score && ow > .12) { score = ow; best = [b, j]; } }
-        if (best && !(best[0].how === 'loose' && best[0].host === a)) { a.host = best[0]; a.how = best[1] < i ? 'held' : 'with'; a.gap = best[1] < i ? 0 : -a.zf * .5; if (best[0].how === 'loose' && best[0].d == null && best[1] > i) best[0].d = BIRDS[best[0].kind] || (room ? WALLD - 20 : 2300); }
-        else a.d = BIRDS[a.kind] || (!room && a.place === 'wall' ? base(a) || 2900 : 0) || (room && (a.place === 'wall' || a.relief || a.kind === 'stocking' || a.kind === 'crownIcon' || a.kind === 'mouseHole' || a.kind === 'blob') ? WALLD - 2 - a.zb : 2300);
+        if (best && !(best[0].how === 'loose' && best[0].host === a)) { a.host = best[0]; a.how = best[1] < i ? 'held' : 'with'; a.gap = best[1] < i ? 0 : -(a.zf + best[0].zb) * .95; if (best[0].how === 'loose' && best[0].d == null && best[1] > i) best[0].d = BIRDS[best[0].kind] || (room ? WALLD - 20 : 2300); }
+        else a.d = (BIRDS[a.kind] && Math.min(BIRDS[a.kind], low(a))) || (!room && a.place === 'wall' ? base(a) || 2900 : 0) || (room && (a.place === 'wall' || a.relief || a.kind === 'stocking' || a.kind === 'crownIcon' || a.kind === 'mouseHole' || a.kind === 'blob') ? WALLD - 2 - a.zb : 2300);
       }
     }
     for (i = 0; i < N; i++) settle(items[i], 0);
-    for (i = 0; i < N; i++) { a = items[i]; if (a.how !== 'front') continue; var dd = 1780; for (j = 0; j < N; j++) { b = items[j]; if (b.how === 'front' || b.how === 'sky' || b.d == null || !over(a, b, 4)) continue; dd = Math.min(dd, b.d - (b.zf + a.zb) * b.d / F - 14); } a.d = Math.max(820, dd); }
+    for (i = 0; i < N; i++) { a = items[i]; if ((a.how === 'held' || a.how === 'with' || a.how === 'ground') && (a.centre || a.kind === 'starFriend') && a.d != null && !(a.host && a.host.kind === 'bed')) { var lw = low(a); if (lw < a.d) { items.forEach(function (q) { if (q.host === a && q.d != null) q.d += lw - a.d; }); a.d = lw; } } }   // nothing sinks into the grass
+    for (i = 0; i < N; i++) {                                               // a cloud of soot behind whoever falls through it; eyes under a bridge in front of its posts
+      a = items[i]; if (a.kind !== 'soot' && a.kind !== 'relief') continue;
+      for (j = 0; j < N; j++) {
+        b = items[j]; if (b.d == null || !over(a, b)) continue;
+        if (a.kind === 'soot' && b.kind === 'figure') a.d = b.d + (b.zb + a.zf) * b.d / F; else if (a.kind === 'relief' && b.foot && j < i && a.how === 'ground') { a.d = b.d - (b.zf + a.zb) * b.d / F; a.how = 'loose'; }
+      }
+    }
+    for (i = 0; i < N; i++) { a = items[i]; if (a.how !== 'front') continue; var dd = 1780, dk = 0; for (j = 0; j < N; j++) { b = items[j]; if (b.how === 'front' || b.how === 'sky' || b.d == null || !over(a, b, 4)) continue; if (b.kind === 'figure' && !a.text && a.kind !== 'speech') { dk = Math.max(dk, b.d + (b.zb + a.zf) * b.d / F); continue; } dd = Math.min(dd, b.d - (b.zf + a.zb) * b.d / F - 14); } a.d = Math.max(820, dd, dk); }
     for (i = 0; i < N; i++) if (items[i].how === 'inner') { items[i].d = null; settle(items[i], 0); }
     /* 4. put them there */
     items.forEach(function (q) {
       var d = q.d || 2300, k = d / F, y = HH - (q.Y - HY) * k;
-      if (q.how === 'ground') { var d0 = base(q), y0 = HH - (q.Y - HY) * d0 / F; y = q.Y > 705 ? y : y0; q.Y0 = y0; }
+      if (q.how === 'ground') { var d0 = base(q), y0 = HH - (q.Y - HY) * d0 / F; y = q.Y > 705 || q.keepD ? y : y0; q.Y0 = y0; }
       if (q.how === 'on') { var hk = q.host.d / F; y = (q.host.obj.position.y || 0) + (q.host.Y - q.topY) * hk; }
       if (q.lift) y += q.lift * k;
-      if (q.onbed && q.host && !q.host.asleep) y -= 40 * k;
+      if (q.onbed && q.host && !q.host.asleep) y -= 30 * k;
       q.k = k; q.obj.position.set((q.X - 500) * k, y, -d); q.obj.scale.multiplyScalar(k);
     });
     return items;
@@ -417,13 +487,14 @@
     var grey = h.s < .42 && h.l < .9 && !n, warm = h.h < .14 && h.s > .4;
     if (P.room) {
       var wx = P.room.window ? (P.room.window[0] + (P.room.window[2] || 170) / 2 - 500) / 500 : -.5; sx = wx >= 0 ? 1 : -1;
-      if (n > .5) return { name: 'roomnight', hemi: ['#8C86E0', '#4A3A66', 1.15 - P.dim * .7], key: ['#B9C4FF', .95 - P.dim * .5], dir: [sx * .7, 1, .9], env: .2, rim: ['#8FA8FF', .35], fog: [mix(P.room.wall || C.wall, '#2A2560', .75), 2300, 9000], mist: .1, mistC: '#A9A4FF', lamp: 1, dust: '#FFDFA0', grade: [1.02, .98, 1.1], vig: .42, bloom: .6, dof: .55, ray: 0 };
-      return { name: 'room', hemi: ['#FFF6E8', '#E2B98E', 1.5], key: ['#FFE6BF', 2.15], dir: [sx * .85, 1.05, .95], env: .42, rim: ['#FFE0B0', .5], fog: [mix(P.room.wall || C.wall, '#FFF1D8', .5), 2500, 12000], mist: .05, mistC: '#FFF3DC', dust: '#FFF0C8', grade: [1.03, 1, .96], vig: .3, bloom: .45, dof: .5, ray: P.room.window ? 1 : 0, rayX: wx };
+      if (n > .5 && hsl(P.room.wall || C.wall).l > .6 && !P.dim) return { name: 'evening', hemi: ['#FFFBF4', '#E2D0C8', 1.42], key: ['#FFF2E0', 1.4], dir: [sx * .8, 1.05, .95], env: .34, rim: ['#AFC0FF', .5], fog: [mix(P.room.wall || C.wall, '#FFE8CC', .4), 2600, 13000], mist: 0, mistC: '#FFF3DC', lamp: 1, dust: '#FFDFA0', grade: [1.01, .995, .98], vig: .36, bloom: .5, dof: .5, ray: 0 };
+      if (n > .5) return { name: 'roomnight', hemi: ['#B4AEF0', '#6A5878', 1.75 - P.dim * .7], key: ['#CDD4FF', 1.45 - P.dim * .6], dir: [sx * .7, 1, .9], env: .3, rim: ['#8FA8FF', .35], fog: [mix(P.room.wall || C.wall, '#3A3474', .6), 2400, 11000], mist: .1, mistC: '#A9A4FF', lamp: 1, dust: '#FFDFA0', grade: [1.02, .98, 1.1], vig: .42, bloom: .6, dof: .55, ray: 0 };
+      return { name: 'room', hemi: ['#FFFFFF', '#E6D6CC', 1.55], key: ['#FFF4E2', 1.95], dir: [sx * .85, 1.05, .95], env: .42, rim: ['#FFEACC', .5], fog: [mix(P.room.wall || C.wall, '#FFFAF0', .4), 2700, 14000], mist: .05, mistC: '#FFF3DC', dust: '#FFF0C8', grade: [1, 1, 1], vig: .3, bloom: .45, dof: .5, ray: P.room.window ? 1 : 0, rayX: wx };
     }
-    if (n > .5) return { name: 'night', hemi: ['#7C84E8', '#2E2F66', 1.25], key: ['#CDD6FF', 1.75], dir: [P.kinds.moon || P.kinds.moonBig ? .6 : -.5, 1.1, .8], env: .22, rim: ['#8FA8FF', 1.3], fog: [w.rain ? '#555A88' : '#4A4594', 1900, 8600], mist: .34, mistC: '#A6A8FF', dust: w.rain || w.snowfall ? null : '#FFE27A', fly: 1, grade: [.98, .98, 1.1], vig: .42, bloom: .75, dof: .8, ray: .35, rayC: '#B8C2FF' };
+    if (n > .5) return { name: 'night', hemi: ['#98A0F0', '#3E3F78', 1.5], key: ['#DCE2FF', 1.95], dir: [P.kinds.moon || P.kinds.moonBig ? .6 : -.5, 1.1, .8], env: .22, rim: ['#8FA8FF', 1.3], fog: [w.rain ? '#555A88' : '#4A4594', 1900, 8600], mist: .34, mistC: '#A6A8FF', dust: w.rain || w.snowfall ? null : '#FFE27A', fly: 1, grade: [.98, .98, 1.1], vig: .42, bloom: .75, dof: .8, ray: .35, rayC: '#B8C2FF' };
     if (w.snowfall || P.layers.some(function (l) { return l.snow || hsl(l.color).l > .9 && !l.cloud; })) return { name: 'winter', hemi: ['#DCE8FF', '#C6D2F2', 1.45], key: ['#FFEFE0', 1.75], dir: [sx * .8, .95, .8], env: .34, rim: ['#DCE8FF', 1.1], fog: [mix(sky, '#EAF1FF', .5), 1900, 9000], mist: .4, mistC: '#FFFFFF', dust: null, grade: [.97, .99, 1.06], vig: .26, bloom: .35, dof: .8, ray: .3, rayC: '#FFFFFF' };
     if (w.rain || grey) return { name: 'grey', hemi: ['#E3EBF6', '#A9B8A0', 1.75], key: ['#F3F0EA', 1.45], dir: [sx * .5, 1.2, .8], env: .4, rim: ['#DDE8FF', .6], fog: [mix(sky, '#EEF2F8', .55), 1700, 8200], mist: .42, mistC: '#F4F7FF', dust: null, grade: [.99, 1, 1.03], vig: .3, bloom: .35, dof: .8, ray: .25, rayC: '#FFFFFF' };
-    if (warm) return { name: 'gold', hemi: ['#FFE2C0', '#D9A860', 1.3], key: ['#FFC27A', 2.5], dir: [sx * .9, .8, .75], env: .4, rim: ['#FFB060', 1.4], fog: [mix(sky, '#FFE9C8', .5), 2100, 9500], mist: .26, mistC: '#FFE8C4', dust: '#FFE3A0', grade: [1.05, 1, .94], vig: .32, bloom: .55, dof: .8, ray: 1, rayC: '#FFD9A0' };
+    if (warm) return { name: 'gold', hemi: ['#FFF4E6', '#E2C9A4', 1.45], key: ['#FFE0B4', 2.2], dir: [sx * .9, .8, .75], env: .4, rim: ['#FFB060', 1.4], fog: [mix(sky, '#FFF2DC', .5), 2500, 13000], mist: .2, mistC: '#FFF2DC', dust: '#FFE3A0', grade: [1.01, 1, .98], vig: .32, bloom: .55, dof: .8, ray: 1, rayC: '#FFD9A0' };
     return { name: 'day', hemi: ['#DDF0FF', '#B9D69A', 1.4], key: ['#FFEBCB', 2.35], dir: [sx * .8, 1.05, .8], env: .42, rim: ['#FFF0CC', .9], fog: [mix(sky, '#FFF6E2', .45), 2700, 13500], mist: .2, mistC: '#FFFFFF', dust: '#FFF6C8', grade: [1.02, 1, .98], vig: .26, bloom: .4, dof: .8, ray: .7, rayC: '#FFF2CF' };
   }
   function skyPlane(P, M) {
@@ -468,7 +539,7 @@
     sc.add(quad); quad.frustumCulled = false;
     function mat(fs, u) { return new T.ShaderMaterial({ vertexShader: vs, fragmentShader: 'varying vec2 v;\n' + fs, uniforms: u, depthTest: false, depthWrite: false }); }
     var U = function (v) { return { value: v }; };
-    var lin = 'uniform sampler2D tDepth; uniform float near, far; float dist(vec2 p){ float z = texture2D(tDepth, p).x; return near * far / (far - z * (far - near)); }\n float coc(float d){ return clamp(smoothstep(2900., 9000., d) * .5 + smoothstep(1150., 700., d) * .12, 0., 1.); }\n';
+    var lin = 'uniform sampler2D tDepth; uniform float near, far; float dist(vec2 p){ float z = texture2D(tDepth, p).x; return near * far / (far - z * (far - near)); }\n float coc(float d){ return clamp(smoothstep(3200., 9600., d) * .4 + smoothstep(1150., 700., d) * .12, 0., 1.); }\n';
     var bright = mat('uniform sampler2D t; uniform vec2 px; void main(){ vec3 c = vec3(0.); for (int i = 0; i < 4; i++) { vec2 o = vec2(i < 2 ? -1. : 1., (i == 0 || i == 2) ? -1. : 1.) * px; vec3 q = min(texture2D(t, v + o).rgb, vec3(6.)); float l = max(q.r, max(q.g, q.b)); c += q * smoothstep(.92, 1.7, l) / (1. + l * .35); } gl_FragColor = vec4(c * .25, 1.); }', { t: U(null), px: U(new T.Vector2()) });
     var pre = mat(lin + 'uniform sampler2D t; void main(){ float a = coc(dist(v)); gl_FragColor = vec4(min(texture2D(t, v).rgb, vec3(4.)) * (a + .002), a + .002); }', { t: U(null), tDepth: U(null), near: U(1), far: U(2) });
     var blur = mat('uniform sampler2D t; uniform vec2 d; void main(){ vec4 c = texture2D(t, v) * .1964; c += (texture2D(t, v + d * 1.41) + texture2D(t, v - d * 1.41)) * .2969; c += (texture2D(t, v + d * 3.29) + texture2D(t, v - d * 3.29)) * .0945; c += (texture2D(t, v + d * 5.2) + texture2D(t, v - d * 5.2)) * .0104; gl_FragColor = c; }', { t: U(null), d: U(new T.Vector2()) });
@@ -531,14 +602,15 @@
     P.layers.forEach(function (l) { S.add(layerMesh(P, l, G)); });
     P.water.forEach(function (w) { var q = waterMesh(P, w); S.add(q.obj); if (q.tick) ticks.push(q.tick); });
     if (G && !P.room) { var gr = grass(P, G); if (gr) { S.add(gr); ticks.push(function (t) { wind.value = t; }); } }
-    if (P.cloudFloor) cloudFloor(P, S);
-    if (P.bubbles) P.bubbles.forEach(function (b) { var d = P.at(b[0], b[1]); if (!d) return; var m = L.mesh(L.sphere(), '#FFF1D2', 'gloss'); m.position.copy(world(b[0], b[1], d)); m.scale.setScalar(b[2] * d / F); m.scale.y *= .7; S.add(m); });
+    if (P.bubbles) P.bubbles.forEach(function (b) { var d = P.at(b[0], b[1]); if (!d) return; var m = L.mesh(L.sphere(), '#FFF8E6', 'gloss'); m.position.copy(world(b[0], b[1], d)); m.scale.setScalar(b[2] * 1.25 * d / F); m.scale.y *= .75; S.add(m); });
     var items = place(P, P.things), lights = [], heroes = [];
+    if (P.cloudFloor) cloudFloor(P, S, items);
+    stageFix(P, items);
     items.forEach(function (q) {
       S.add(q.obj); if (q.tick) ticks.push(q.tick);
       q.obj.updateMatrixWorld(true);
       q.light.forEach(function (l) { var p = q.obj.localToWorld(new V3(l.x, l.y, l.z)); lights.push({ p: p, c: l.color, w: l.power || 1, r: (l.reach || 300) * q.k * Math.abs(q.S), q: q, l: l }); });
-      if (q.smoke) { var st = L.set.steam([0, 0]); st.obj.position.copy(q.obj.localToWorld(new V3().fromArray(q.smoke))); st.obj.scale.setScalar(q.k * 1.5); S.add(st.obj); ticks.push(st.tick); }
+      if (q.smoke) { var st = L.set.steam([0, 0]); st.obj.position.copy(q.obj.localToWorld(new V3().fromArray(q.smoke))); st.obj.scale.setScalar(q.k * 1.1); S.add(st.obj); ticks.push(st.tick); }
       if (q.char && q.o.hero) heroes.push(q);
       if (q.how === 'ground' && q.half * q.S < 300 && q.Y <= 705 && !q.relief) shadowUnder(q, S);
       if (q.how === 'sky' || q.how === 'front') q.obj.traverse(function (n) { if (n.isMesh) n.castShadow = false; });
@@ -546,7 +618,7 @@
     /* the lamps: always the same number, so the shaders are made once */
     lights.sort(function (a, b) { return b.w * b.r - a.w * a.r; });
     if (M.lamp && lights.length < 2) lights.push({ p: new V3((heroes[0] ? (heroes[0].X - 500) * .85 : 0) + 120, 420, -1180), c: '#FFCB8E', w: .5 - P.dim * .3, r: 1300, lamp: 1 });
-    for (i = 0; i < 5; i++) { (function (l) { var pl = new T.PointLight(l ? l.c : '#FFFFFF', 0, 0, 1.25); if (l) { var I = Math.pow(l.w, .6) * Math.pow(l.r, 1.25) * (P.night > .4 ? .62 : .3) * (l.lamp ? 1.5 : 1); pl.position.copy(l.p); pl.position.z += Math.min(160, l.r * .22); pl.intensity = I; ticks.push(function () { pl.intensity = I * (l.l && l.l.f || 1); }); } S.add(pl); })(lights[i]); }
+    for (i = 0; i < 5; i++) { (function (l) { var pl = new T.PointLight(l ? l.c : '#FFFFFF', 0, 0, 1.25); if (l) { var I = Math.pow(l.w, .6) * Math.pow(l.r, 1.25) * (P.night > .4 ? .5 : .26) * (l.lamp ? M.name === 'evening' ? .8 : 1.6 : 1); pl.position.copy(l.p); pl.position.z += Math.min(240, l.r * .34); pl.intensity = I; ticks.push(function () { pl.intensity = I * (l.l && l.l.f || 1); }); } S.add(pl); })(lights[i]); }
     var hemi = new T.HemisphereLight(M.hemi[0], M.hemi[1], M.hemi[2]), key = new T.DirectionalLight(M.key[0], M.key[1]), rim = new T.DirectionalLight(M.rim[0], M.rim[1]), dir = new V3().fromArray(M.dir).normalize();
     key.position.copy(dir).multiplyScalar(3400).add(new V3(0, 120, -2250)); key.target.position.set(0, 120, -2250); key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 4.5; key.shadow.bias = -.0005; key.shadow.normalBias = 2.2; var sc = key.shadow.camera; sc.left = -1850; sc.right = 1850; sc.top = 1500; sc.bottom = -1500; sc.near = 200; sc.far = 7200;
@@ -556,7 +628,7 @@
     var we = weather(P, M); S.add(we.obj); ticks = ticks.concat(we.tick);
     var cam = new T.PerspectiveCamera(2 * Math.atan(370 / F) * 180 / Math.PI, 1000 / 740, 380, 14000);
     S.updateMatrixWorld(true);
-    var stage = { scene: S, plan: P, items: items, heroes: heroes, mood: M, cam: cam, built: performance.now() - t0, t: 0 };
+    var stage = { scene: S, plan: P, items: items, lights: lights, heroes: heroes, mood: M, cam: cam, built: performance.now() - t0, t: 0 };
     stage.tick = function (t) { stage.t = t; for (var n = 0; n < ticks.length; n++) ticks[n](t); };
     /* view = the part of the picture to show {x, y, w, h} (picture units); sway {x, y, z} = how far the camera steps aside */
     stage.frame = function (w, h, view, sway) {
@@ -573,6 +645,7 @@
     };
     /* Move a character: picture position, lift off the ground, lean, size. Used by the cartoons. */
     stage.put = function (q, o) {
+      if (!q.mine) { q.home = q.obj.position.clone(); q.mine = items.filter(function (n) { return n !== q && (n.host === q && (n.how === 'held' || n.how === 'with') || n.place === 'front' && !n.text && n.kind !== 'speech' && Math.abs(n.X - q.X) < 110 * q.S && n.Y > q.Y - 330 * q.S && n.Y < q.Y && n.half < 60); }).map(function (n) { return [n.obj, n.obj.position.clone()]; }); }
       var d = q.d, y = o.y == null ? q.Y : o.y, x = o.x == null ? q.X : o.x, gd = q.how === 'ground' && y <= 705 ? P.at(x, y) : null;
       if (gd != null) d = gd + (q.d - (P.at(q.X, q.Y) || q.d));
       var k = d / F, s = (o.s == null ? q.S : o.s) * k, hy = gd != null ? HH - (y - HY) * gd / F : HH - (y - HY) * k;
@@ -580,7 +653,21 @@
       q.obj.position.set((x - 500) * k, hy + (o.lift || 0) * k, -d);
       q.obj.rotation.z = -(o.rot == null ? q.ang : o.rot) * Math.PI / 180; q.obj.rotation.y = (o.yaw || 0) * Math.PI / 180;
       q.obj.scale.set(((o.flip == null ? q.flipX : o.flip) ? -1 : 1) * s * (o.sx || 1), s * (o.sy || 1), s * (o.sx || 1));
+      q.mine.forEach(function (m) { var fx = ((o.flip == null ? q.flipX : o.flip) ? -1 : 1) * (q.flipX ? -1 : 1), dx = m[1].x - q.home.x, dz = m[1].z - q.home.z, ya = (o.yaw || 0) * Math.PI / 180; dx *= fx; m[0].position.set(q.obj.position.x + dx * Math.cos(ya) + dz * Math.sin(ya), m[1].y + q.obj.position.y - q.home.y, q.obj.position.z + dz * Math.cos(ya) - dx * Math.sin(ya)); });
       if (q.under) { if (!q.underW) q.underW = q.under.scale.clone(); var up = Math.max(.35, 1 - (o.lift || 0) / 260); q.under.position.set(q.obj.position.x, hy + 3, q.obj.position.z); q.under.scale.copy(q.underW).multiplyScalar(up * s / (q.S * q.k)); }
+    };
+    /* How much of the child can be seen, 0..1 (tools/3d/hero-seen.mjs): the hero's pixels in the picture / the hero's pixels alone. */
+    stage.seen = function (q) {
+      var r = L.renderer(), w = 500, h = 350, t = new T.WebGLRenderTarget(w, h), pink = new T.MeshBasicMaterial({ color: '#FF00FF', fog: false }), dark = new T.MeshBasicMaterial({ color: '#000000', fog: false, side: T.DoubleSide }), was = [], bg = S.environment, px = new Uint8Array(w * h * 4), out = [], tm = r.toneMapping;
+      S.traverse(function (n) { if (n.material && (n.isMesh || n.isSprite || n.isPoints)) { var mine = false; for (var p = n; p; p = p.parent) if (p === q.obj) mine = true; was.push([n, n.material, n.visible, mine]); if (n.isSprite || n.isPoints || n.material.transparent) { if (!mine || n.isSprite) n.visible = false; } n.material = mine ? pink : dark; } });
+      cam.position.set(0, HH, 0); cam.rotation.set(0, 0, 0); cam.setViewOffset(1000, 740, 0, 40, 1000, 700); cam.updateProjectionMatrix(); r.toneMapping = T.NoToneMapping;
+      for (var pass = 0; pass < 2; pass++) {
+        if (pass) was.forEach(function (x) { if (!x[3]) x[0].visible = false; });
+        r.setRenderTarget(t); r.setClearColor(0, 1); r.clear(); r.render(S, cam); r.readRenderTargetPixels(t, 0, 0, w, h, px);
+        var n = 0; for (var i2 = 0; i2 < px.length; i2 += 4) if (px[i2] > 120 && px[i2 + 2] > 120) n++; out.push(n);
+      }
+      was.forEach(function (x) { x[0].material = x[1]; x[0].visible = x[2]; }); r.setRenderTarget(null); r.setClearColor(0, 0); r.toneMapping = tm; t.dispose();
+      return out[1] ? out[0] / out[1] : 0;
     };
     stage.dispose = function () {
       items.forEach(function (q) { if (q.char && q.char.dispose) q.char.dispose(); });
@@ -594,13 +681,19 @@
     stage.tick(0);
     return stage;
   };
+  /* What one picture needs that the rules don't know. */
+  function stageFix(P, items) {
+    items.forEach(function (q) {
+      if (q.kind === 'fireplace' && items.some(function (b) { return b.kind === 'figure' && Math.abs(b.X - q.X) < 40 && b.Y < q.Y + 12 && b.Y > q.Y - 60; })) q.light.forEach(function (l) { l.power *= .12; });   // somebody is in the chimney
+    });
+  }
   function shadowUnder(q, S) {  // a soft contact shadow, so nothing seems to hover
     var m = new T.Mesh(L._sq || (L._sq = (function () { var g = new T.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); g.userData.keep = true; return g; })()), L._shm || (L._shm = new T.MeshBasicMaterial({ map: L.glowTex(), color: '#1C1238', transparent: true, opacity: .5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8, toneMapped: false })));
     var w = Math.max(40, q.half * q.S * 2.5) * q.k, d = Math.max(34, (q.zf + q.zb) * 1.25) * q.k;
     m.scale.set(w, 1, d); m.position.copy(q.obj.position); m.position.y += 3; m.position.z += (q.zf - q.zb) * q.k * .5; m.renderOrder = 2; S.add(m); q.under = m;
   }
-  function cloudFloor(P, S) {
-    var r = L.rng(51), bits = []; for (var i = 0; i < 90; i++) { var x = -150 + r() * 1300, t = P.topAt(Math.max(0, Math.min(1000, x))), y = t + Math.pow(r(), .8) * (745 - t), d = P.at(x, y); if (!d) continue; var rad = (26 + r() * 46) * d / F, p = world(x, y, d), g = new T.IcosahedronGeometry(rad, 3); g.deleteAttribute('uv'); g.scale(1.25, .5, 1); g.translate(p.x, p.y - rad * .2, p.z); bits.push(g); }
+  function cloudFloor(P, S, items) {
+    var r = L.rng(51), bits = [], feet = items.filter(function (q) { return q.how === 'ground' && q.Y <= 705; }); for (var i = 0; i < 90; i++) { var x = -150 + r() * 1300, t = P.topAt(Math.max(0, Math.min(1000, x))), y = t + Math.pow(r(), .8) * (745 - t), d = P.at(x, y); if (!d || feet.some(function (q) { return Math.abs(x - q.X) < q.half * q.S + 60 && y > q.Y - 60; })) continue; var rad = (26 + r() * 46) * d / F, p = world(x, y, d), g = new T.IcosahedronGeometry(rad, 3); g.deleteAttribute('uv'); g.scale(1.25, .5, 1); g.translate(p.x, p.y - rad * .2, p.z); bits.push(g); }
     var m = L.mesh(T.mergeGeometries(bits), '#FFFFFF', 'soft'); S.add(m);
   }
   function air(P, M, S, ticks) {  // mist between the depths and light shafts
