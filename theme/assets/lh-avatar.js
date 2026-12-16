@@ -246,6 +246,7 @@
     rounded: 'M-72 -30 Q-72 -78 -24 -78 L24 -78 Q72 -78 72 -30 L72 22 Q72 78 0 78 Q-72 78 -72 22Z',
     jaw: 'M-70 -36 C-70 -70 -40 -80 0 -80 C40 -80 70 -70 70 -36 L72 34 Q60 76 0 78 Q-60 76 -72 34Z'
   };
+  LH.FACE_DATA = { FACE: FACE, FACES: FACES };  // for the 3D engine (lh-3d-hero.js)
   function facePath(shape, fill, ink) {
     if (shape === 'oval') return ell(0, 0, 66, 81, fill, ink, 4.5);
     if (shape === 'chubby') return ell(0, 4, 80, 72, fill, ink, 4.5);
@@ -605,6 +606,7 @@
     reach: [[1.2, .32, .7, .34], [1.06, .22, .6, .26]],
     climb: [[.3, -.9, .55, -.2], [.42, .1, .5, .55]]
   };
+  LH.ARMS = ARMS;
   /* Torso details of the newer outfits (k: w half width, sh shoulder y, hip y, oc colour, tl torso outline). */
   function outfitDetails(out, k) {
     var w = k.w, sh = k.sh, hip = k.hip, oc = k.oc, ink = k.ink, s = '';
@@ -780,6 +782,18 @@
     var t = 'translate(' + P(o.x || 0) + ' ' + P(o.y || 0) + ')' + (o.rot ? ' rotate(' + o.rot + ')' : '') + ' scale(' + P(fx * 100) / 100 + ' ' + P(s * 100) / 100 + ')';
     return '<g transform="' + t + '"' + (o.ghost ? ' opacity=".92"' : '') + '>' + inner + '</g>';
   };
+  /* The 3D lab (lh-3d-scene.js) reads a picture as a list of things, not shapes. While LH.tag3d is on, a tagged drawing
+     function wraps its SVG in <g data-k="tree" data-a="[its arguments]">; off (always, outside the lab) it changes nothing. */
+  LH.tag3d = false;
+  LH.tagged = function (kind, fn) {
+    return function () {
+      var out = fn.apply(null, arguments);
+      if (!LH.tag3d || !out) return out;
+      var a = JSON.stringify([].slice.call(arguments), function (k, v) { return typeof v === 'string' && v.length > 300 ? null : v; });
+      return '<g data-k="' + kind + '" data-a="' + a.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '">' + out + '</g>';
+    };
+  };
+  LH.figure = LH.tagged('figure', LH.figure);
   /* Where the head is, for scenes that need it (speech bubbles, hats). */
   LH.headY = function (look) { var B = BODY[(LH.normal(look)).size] || BODY.kid; return B.head; };
 

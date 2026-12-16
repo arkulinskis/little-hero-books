@@ -1,0 +1,3 @@
+{ "name": "lh-3d-tools", "private": true, "type": "module",
+  "scripts": { "bundle": "node bundle.mjs" },
+  "devDependencies": { "three": "^0.171.0", "esbuild": "^0.24.0", "@gltf-transform/cli": "^4.1.0" } }

@@ -33,7 +33,7 @@ class Paint(PaintTemplate):
         self.book = book
         self.styles_panel.add_event_handler("x-style", self._pick)
         self.send_part.visible = False
-        r = anvil.server.call("paint_info", book["id"])
+        r = anvil.server.call("paint_info", book["id"], state.lab_on())
         if not r.get("ok"):  # not your book any more: an explanation instead of styles
             r.update(styles=[], ready=False, queue=None, pages=0, state=None, saved={})
         self.info = r
@@ -191,7 +191,7 @@ class Paint(PaintTemplate):
         """Use the saved pictures of this style first (unless fresh), then paint only the pages still missing."""
         pages, reused = list(range(self.info["pages"])), 0
         if not fresh and self._saved_pages():
-            r = state.call("paint_saved", self.book["id"], self.chosen)
+            r = state.call("paint_saved", self.book["id"], self.chosen, state.lab_on())
             if not r:
                 return
             reused, pages = len(r["used"]), list(r["missing"])
@@ -210,7 +210,8 @@ class Paint(PaintTemplate):
             self._bar(i, n)
             try:
                 blob = lh.paint_picture(self.book, idx)
-                r = anvil.server.call_s("paint_page", self.book["id"], idx, self.chosen, anvil.js.to_media(blob), fresh)
+                r = anvil.server.call_s("paint_page", self.book["id"], idx, self.chosen, anvil.js.to_media(blob), fresh,
+                                        state.lab_on())
             except Exception:
                 r = {"ok": False, "error": "A picture couldn't be sent. Check your connection and try again."}
             if r.get("ok") and r.get("status") != "failed":

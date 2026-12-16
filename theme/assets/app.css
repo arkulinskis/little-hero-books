@@ -1443,3 +1443,28 @@ input.anvil-role-tn-say, .anvil-role-tn-say input { width: 100%; box-sizing: bor
 .em-dlg .ui-field input, .em-dlg .ui-field textarea { width: 100%; }
 .em-dlg .ui-stack { gap: 14px; }
 .em-actions { margin-top: 6px; }
+
+/* ------------------------------------------------------------------ 3D lab (admins; theme/assets/lh-3d-boot.js) */
+.l3-host { position: relative; }
+.l3-live { position: absolute; display: block; pointer-events: none; z-index: 1; }
+.l3-in { animation: kit-fade var(--dur-slow) var(--ease-out); }
+.l3-turn { pointer-events: auto; cursor: grab; touch-action: pan-y; }
+.l3-turn:active { cursor: grabbing; }
+.l3-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 2; padding: 3px 12px; border-radius: 99px; background: rgba(43, 35, 80, .72); color: #fff; font: 700 .78rem/1.5 Nunito, sans-serif; white-space: nowrap; pointer-events: none; }
+.rd-night .rd-book:not(.out) .l3-live { filter: brightness(.72) saturate(.78) sepia(.12); }
+.l3-pill { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 400; max-width: min(92vw, 420px); padding: 10px 18px 12px; border-radius: 18px; background: #2b2350; color: #fff; font: 700 .9rem/1.4 Nunito, sans-serif; box-shadow: 0 10px 28px rgba(43, 35, 80, .34); animation: kit-fade var(--dur-base) var(--ease-out); }
+.l3-pill i { display: block; height: 4px; margin-top: 8px; border-radius: 4px; background: #ffc93c; transform: scaleX(.04); transform-origin: left; transition: transform var(--dur-slow) var(--ease-out); }
+.l3-pill.bad { background: #a3341a; }
+.ui-menu-state { margin-left: auto; padding: 1px 9px; border-radius: 99px; background: var(--c-surface-2); color: var(--c-muted); font-size: .78rem; font-weight: 800; }
+.ui-menu-state.on { background: #3dbe8b; color: #10241b; }
+.ui .ad-lab { max-width: 760px; }
+.ui .ad-lab { margin-bottom: 30px; }
+.l3-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.l3-chips .ui-btn.on { background: #ffc93c; color: #2b2350; border-color: #2b2350; }
+.l3-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.l3-grid figure { margin: 0; }
+.l3-grid figcaption { margin-top: 6px; font: 700 .86rem/1.4 Nunito, sans-serif; color: var(--c-muted); }
+.l3-both { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--c-surface-2); cursor: pointer; box-shadow: 0 6px 18px rgba(43, 35, 80, .16); }
+.l3-both:focus-visible { outline: 3px solid #4ea8f5; outline-offset: 3px; }
+.l3-was { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); pointer-events: none; }
+.l3-both.flat .l3-was { opacity: 1; }

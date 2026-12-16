@@ -24,6 +24,7 @@ def me():
 
 def set_me(value):
     _state["me"] = value or None
+    window.LH.lab3d.allow(is_admin())  # the 3D lab (theme/assets/lh-3d-boot.js) is for admins only
 
 
 def is_admin():
@@ -75,6 +76,17 @@ def store_get(key, default=None):
 
 def store_set(key, value):
     window.UI.store.set(key, value)
+
+
+def lab_on():
+    """Is the app drawing in 3D (admins only, remembered in this browser)?"""
+    return bool(window.LH.lab3d.on())
+
+
+def set_lab(on):
+    """Switch the 3D lab, then reload: every picture on the page is drawn again the other way."""
+    window.LH.lab3d.set(bool(on))
+    window.location.reload()
 
 
 def theme():

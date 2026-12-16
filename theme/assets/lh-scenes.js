@@ -1796,8 +1796,61 @@
         bed(640, 690, 300, 120, '#8A6BD8', '#463E8C', { noQuilt: true }) + h({ x: 760, y: 560, s: .68, pose: 'stand', mood: 'sleep', rot: -90 }) + quiltOf(640, 690, 300, 120, '#463E8C') + zzz(720, 380);
     }]
   };
+  /* The End of a cartoon in the 3D lab (the flat cartoon draws its own, lh-toon.js endCut): a sunny meadow, the hero waving. */
+  S.theend = {
+    cover: function (h) { return S.theend.pages[0](h); },
+    pages: [function (h) {
+      return sky() + sun(830, 120, 52) + cloud(190, 130, 1) + cloud(560, 90, .7) + hills(C.grass2, '#A6DB86', 470) + tree(120, 520, .9) + tree(890, 530, 1) + ground(560) + bush(260, 610, .9) + flowers(12, 590, 690, 17) +
+        h({ x: 500, y: 660, s: 1.05, pose: 'wave', mood: 'laugh' });
+    }]
+  };
   LH.goodnightSvg = function (hero, o) { return LH.sceneSvg('goodnight', 0, hero, Object.assign({ clip: LH.uid('gn') }, o || {})); };
   LH.SCENES = S;
+  /* The 3D lab: every scenery, furniture and animal function says what it drew (see LH.tagged in lh-avatar.js). The
+     untagged ones (garden, town, sleighTeam, gifts...) are made of tagged ones. */
+  (function (T3) {
+    blob = T3('blob', blob);
+    sky = T3('sky', sky); sun = T3('sun', sun); moon = T3('moon', moon); stars = T3('stars', stars); cloud = T3('cloud', cloud);
+    hills = T3('hills', hills); ground = T3('ground', ground); tree = T3('tree', tree); bush = T3('bush', bush); flower = T3('flower', flower);
+    flowers = T3('flowers', flowers); grassTufts = T3('grassTufts', grassTufts); house = T3('house', house); fence = T3('fence', fence);
+    room = T3('room', room); rain = T3('rain', rain); bolt = T3('bolt', bolt); zzz = T3('zzz', zzz); sparkles = T3('sparkles', sparkles);
+    hearts = T3('hearts', hearts); steam = T3('steam', steam); bunting = T3('bunting', bunting); table = T3('table', table); bowl = T3('bowl', bowl);
+    chair = T3('chair', chair); bed = T3('bed', bed); quiltOf = T3('quiltOf', quiltOf); pot = T3('pot', pot); flood = T3('flood', flood);
+    turnip = T3('turnip', turnip); wateringCan = T3('wateringCan', wateringCan); loom = T3('loom', loom); goldBag = T3('goldBag', goldBag);
+    mirror = T3('mirror', mirror); trumpet = T3('trumpet', trumpet); flagPole = T3('flagPole', flagPole); medal = T3('medal', medal);
+    beans = T3('beans', beans); beanstalk = T3('beanstalk', beanstalk); castle = T3('castle', castle); wheat = T3('wheat', wheat);
+    wheatField = T3('wheatField', wheatField); loaf = T3('loaf', loaf); oven = T3('oven', oven); windmill = T3('windmill', windmill);
+    cart = T3('cart', cart); workbench = T3('workbench', workbench); shoes = T3('shoes', shoes); shears = T3('shears', shears);
+    leather = T3('leather', leather); candle = T3('candle', candle); curtain = T3('curtain', curtain); shelf = T3('shelf', shelf);
+    tinyClothes = T3('tinyClothes', tinyClothes); mattresses = T3('mattresses', mattresses); pea = T3('pea', pea); ladder = T3('ladder', ladder);
+    fireplace = T3('fireplace', fireplace); mug = T3('mug', mug); pedestal = T3('pedestal', pedestal); speech = T3('speech', speech);
+    blanket = T3('blanket', blanket); bear = T3('bear', bear); dog = T3('dog', dog); cat = T3('cat', cat); mouse = T3('mouse', mouse);
+    hen = T3('hen', hen); chick = T3('chick', chick); duck = T3('duck', duck); cow = T3('cow', cow); sheep = T3('sheep', sheep);
+    bird = T3('bird', bird); crownIcon = T3('crownIcon', crownIcon); snowfall = T3('snowfall', snowfall); windowSnow = T3('windowSnow', windowSnow);
+    waves = T3('waves', waves); riverBand = T3('riverBand', riverBand); waterFront = T3('waterFront', waterFront); reeds = T3('reeds', reeds);
+    mountains = T3('mountains', mountains); hay = T3('hay', hay); rollingPin = T3('rollingPin', rollingPin); daisy = T3('daisy', daisy);
+    leaves = T3('leaves', leaves); scarf = T3('scarf', scarf); openBook = T3('openBook', openBook); picnic = T3('picnic', picnic);
+    carrot = T3('carrot', carrot); hammer = T3('hammer', hammer); gingerbread = T3('gingerbread', gingerbread); fox = T3('fox', fox);
+    horse = T3('horse', horse); swan = T3('swan', swan); flyer = T3('flyer', flyer); nest = T3('nest', nest); turkey = T3('turkey', turkey);
+    pond = T3('pond', pond); troll = T3('troll', troll); bridge = T3('bridge', bridge); goat = T3('goat', goat); tortoise = T3('tortoise', tortoise);
+    hare = T3('hare', hare); hedgehog = T3('hedgehog', hedgehog); finish = T3('finish', finish); thought = T3('thought', thought);
+    lion = T3('lion', lion); net = T3('net', net); ropeBits = T3('ropeBits', ropeBits); acacia = T3('acacia', acacia); well = T3('well', well);
+    stone = T3('stone', stone); onion = T3('onion', onion); potato = T3('potato', potato); cabbage = T3('cabbage', cabbage);
+    basket = T3('basket', basket); soupPot = T3('soupPot', soupPot); oak = T3('oak', oak); bee = T3('bee', bee); berries = T3('berries', berries);
+    seedBowl = T3('seedBowl', seedBowl); cake = T3('cake', cake); cheese = T3('cheese', cheese); jelly = T3('jelly', jelly);
+    teapot = T3('teapot', teapot); mouseHole = T3('mouseHole', mouseHole); mushroom = T3('mushroom', mushroom);
+    starFriend = T3('starFriend', starFriend); owl = T3('owl', owl); kite = T3('kite', kite); torch = T3('torch', torch);
+    heartOfStars = T3('heartOfStars', heartOfStars); streak = T3('streak', streak); frog = T3('frog', frog); umbrella = T3('umbrella', umbrella);
+    puddle = T3('puddle', puddle); splash = T3('splash', splash); rainbow = T3('rainbow', rainbow); bench = T3('bench', bench);
+    boots = T3('boots', boots); raincoat = T3('raincoat', raincoat); rainWindow = T3('rainWindow', rainWindow); dragon = T3('dragon', dragon);
+    popcorn = T3('popcorn', popcorn); flame = T3('flame', flame); marshmallow = T3('marshmallow', marshmallow); bucket = T3('bucket', bucket);
+    cave = T3('cave', cave); rocks = T3('rocks', rocks); townMouse = T3('townMouse', townMouse); xtree = T3('xtree', xtree);
+    stocking = T3('stocking', stocking); giftBox = T3('giftBox', giftBox); sack = T3('sack', sack); sleigh = T3('sleigh', sleigh);
+    reindeer = T3('reindeer', reindeer); skyDots = T3('skyDots', skyDots); moonBig = T3('moonBig', moonBig);
+    snowGround = T3('snowGround', snowGround); roofTop = T3('roofTop', roofTop); windowFront = T3('windowFront', windowFront);
+    armchair = T3('armchair', armchair); milkCookies = T3('milkCookies', milkCookies); bell = T3('bell', bell);
+    sugarplums = T3('sugarplums', sugarplums); soot = T3('soot', soot); txt = T3('txt', txt);
+  })(LH.tagged);
 
   /* The main character, or the "your hero here" outline in the generic book. */
   function heroLook(hero, o) {
@@ -1808,7 +1861,7 @@
   }
   function heroDrawer(hero, hook) {
     return function (o) {
-      o = Object.assign({}, o);
+      o = Object.assign({}, o); o.hero = 1;
       // the cartoon engine (lh-toon.js) lifts the hero out of the picture: it gets the slot and leaves a marker
       if (hook && hero && hero.look) return hook(o, heroLook(hero, o));
       if (hero && hero.look) return LH.figure(heroLook(hero, o), o);
@@ -1864,6 +1917,7 @@
     if (!fn) return '';
     var inner, id = o.clip || 'lhc', defs = '', over = '';
     try { inner = fn(heroDrawer(hero, o.heroHook)); } catch (e) { console.error('scene', key, page, e); inner = rect(0, 0, 1000, 700, '#FFE7C2'); }
+    if (o.raw) return inner;   // the 3D lab reads the bare drawing (lh-3d-scene.js)
     if (o.outline) inner = LH.outline(inner);
     else {
       // a warm pastel wash, a soft glow in the middle and gently darker corners, like a painted page

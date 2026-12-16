@@ -295,6 +295,10 @@
     }
     function pageHtml() { return LH.pageHtml(book, pages[at], at, pages.length, { outline: colouring, painted: paintOn }); }
     function preload() {  // the next painted picture into memory, so turning the page doesn't flash
+      var nx = pages[at + 1];
+      if (LH.lab3d && nx && !colouring && !(paintOn && LH.paintSrc(book, LH.paintIndex(book, nx)))) {
+        if (nx.kind === 'story') LH.lab3d.prefetch(book.story, nx.i, book.hero); else if (nx.kind === 'goodnight') LH.lab3d.prefetch('goodnight', 0, book.hero);
+      }
       if (!paintOn || at + 1 >= pages.length) return;
       var src = LH.paintSrc(book, LH.paintIndex(book, pages[at + 1]));
       if (src && !LH.media.has(src)) LH.media.load(src).catch(function () {});
@@ -778,7 +782,11 @@
   var PX = 1500, DPI = 300, K = 1, OUT = false, PRINT = false;
   function ink() { return OUT ? INK : SOFT; }
   function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
-  function svgImage(svg) {
+  function svgImage(svg) {  // in the 3D lab the pictures inside are rendered first (lh-3d-boot.js)
+    if (LH.lab3d && LH.lab3d.on()) return LH.lab3d.resolve(svg).then(drawnImage);
+    return drawnImage(svg);
+  }
+  function drawnImage(svg) {
     return new Promise(function (resolve, reject) {
       var img = new Image();
       img.onload = function () { resolve(img); };

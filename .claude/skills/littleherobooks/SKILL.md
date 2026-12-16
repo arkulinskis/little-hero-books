@@ -322,6 +322,36 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
 - **Tests:** server tests (cartoons section) + `tools/ui/cartoon.js` (after seed.js: director, path by pointer events,
   save/reload, Reel, MP4 export, Start over) + phone.js (#cartoons, an example cartoon wide and reel).
 
+## 3D lab (2026-12-16, the user's ask: "go from 2d to 3d while keeping the spirit of the app"; admins only)
+
+- **What:** one switch (account menu "3D pictures", or Admin -> 3D lab) turns every drawing in this browser into a lit 3D
+  render: studio tiles + turntable, covers, living reader pages, PDFs, gift card, cartoons, and the picture sent to the painting
+  studio. Only admins: `state.set_me` calls `LH.lab3d.allow(is_admin)`; the choice is `UI.store` "lh3d". Guests, members and
+  family links never load any of it. Colour me in and the colouring book stay flat.
+- **The drawing stays the truth.** Nothing is laid out twice: with `LH.tag3d` on, every drawing function wraps its SVG in
+  `<g data-k="kind" data-a="[args]">` (`LH.tagged`, lh-avatar.js + the list at the end of lh-scenes.js). `lh-3d-scene.js`
+  reads that tagged drawing and builds the same picture with models. A new drawing function = add it to that list and give it a
+  3D kind; an unknown kind is extruded from its own paths. Tagging off = byte-identical 2D.
+- **Files (theme/assets):** `lh-3d-boot.js` (small, always loaded: switch, queue, living pages, `resolve` for canvases),
+  then on demand via `window.LH3D_FILES` in head_html: `three-lh.js` (three r171 bundle, `node tools/3d/bundle.mjs`),
+  `lh-3d.js` (materials, kits, studio light, `L.portrait`), `lh-3d-hero.js` (`L.hero.build/avatar`), `lh-3d-world.js`
+  (animals), `lh-3d-things.js`, `lh-3d-set.js` (scenery drawn by code), `lh-3d-scene.js` (`L.stage(key, page, hero)`:
+  depth from the ground line, moods, light, fog, weather, post), and the Blender kits `lh3d-hero|world|things.glb`.
+- **Models:** `tools/blender/<kit>.py` -> `bash tools/blender/build.sh hero|world|things` (Blender 5.3; rules in
+  tools/blender/CONTRACT.md). Then `python tools/assets.py`.
+- **Camera:** origin, 330 above the ground, horizon at picture y 330, focal 1700; a thing whose feet are at picture y stands at
+  depth 330*1700/(y-330). So a 3D picture lines up with its drawing.
+- **How pictures swap:** `LH.sceneSvg/avatarSvg` return the normal `<svg>` + `data-l3="<recipe>"`; a MutationObserver renders the
+  visible ones and puts an `<image>` on top. Canvas users go through `svgImage()` -> `LH.lab3d.resolve(svg)` (PNG data
+  inside: an SVG used as an image can't load blob: URLs). The skin check swaps `LH.COL.skin` while asking: the recipe keeps it.
+- **Cartoons:** `T.plan` still uses the flat drawing for the hero's slots; `stage3d()` in lh-toon.js plays the same moves on
+  `stage.heroes[j]` with `stage.put`. The End = `S.theend`.
+- **Painting:** `paint_page/paint_info/paint_saved(..., lab)` (ignored unless admin) give 3D-sourced paintings their own
+  fingerprint, so saved styles of the two kinds never mix.
+- **Looking at it:** `node tools/3d/shot.mjs out.png @script.js 1260` (real GPU, no server); in the app
+  `GL=1 python -I tools/ui_test.py --only lab.js`. Admin -> 3D lab shows every picture next to its drawing.
+- `L.still = true` while a still is built: no random blink phase, so the same picture always comes out the same.
+
 ## Gotchas found building it (Nov 2026)
 
 - **A remounted reader must drop its click listener.** The Reader component remounts into the same DOM node (e.g. after

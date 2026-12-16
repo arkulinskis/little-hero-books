@@ -408,8 +408,9 @@ def state_for(book_row, rows=None):
             "status": "painting" if open_n else ("failed" if count["failed"] else "done")}
 
 
-def look_key(book_row):
-    """A fingerprint of what the pictures show: the story and the hero's look. Saved paintings are reused only while it
+def look_key(book_row, lab=False):
+    """lab=True: pictures painted from the 3D lab's renders (admins), kept apart from those painted from the drawings.
+    A fingerprint of what the pictures show: the story and the hero's look. Saved paintings are reused only while it
     matches (edit the hero, and the book needs painting again)."""
     hero = book_row["hero"]
     look = hero["look"] if hero is not None else None
@@ -417,6 +418,8 @@ def look_key(book_row):
     if Stories.is_user_key(book_row["story"]):  # a written story can swap its pictures: a different picture = paint again
         s = Stories.get(book_row["story"]) or {}
         fp["pics"] = [s.get("cover")] + list(s.get("pics") or [])
+    if lab:
+        fp["lab"] = "3d"
     raw = json.dumps(fp, sort_keys=True, default=str)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
@@ -445,6 +448,11 @@ def _saved(book_row):
     return list(t.search(book=book_row))
 
 
+def _lab(me, lab):
+    """Only admins have the 3D lab: for everyone else the flag means nothing."""
+    return bool(lab) and C.is_admin(me)
+
+
 def _save(row, style, look):
     """Keep a finished picture for this book, page and style (replacing an older one)."""
     if not look or row["picture"] is None or not style:
@@ -471,13 +479,13 @@ def remember(book_row, rows):
         _save(r, r["picture_style"], lk)
 
 
-def saved_styles(book_row, prune=False):
+def saved_styles(book_row, prune=False, lab=False):
     """{style: [pages]} saved for the hero as they look now. prune=True deletes pictures of an older look."""
-    lk = look_key(book_row)
+    lk, other = look_key(book_row, lab), look_key(book_row, not lab)
     out = {}
     for sp in _saved(book_row):
         if sp["look"] != lk:
-            if prune:
+            if prune and sp["look"] != other:
                 sp.delete()
             continue
         out.setdefault(sp["style"], []).append(int(sp["page"]))
@@ -643,7 +651,7 @@ def _reply(book_row, rows=None):
 
 # ------------------------------------------------------------------------------------------- callables
 @anvil.server.callable(require_user=True)
-def paint_info(book_id):
+def paint_info(book_id, lab=False):
     """For the Paint dialog: the styles, whether the studio is on, its queue, and how this book is going."""
     me = C.require_user()
     r = _own_book(book_id, me)
@@ -652,14 +660,14 @@ def paint_info(book_id):
     rows = sync(r, force=True)
     remember(r, rows)
     return C.ok(styles=STYLES, ready=configured(), queue=_queue(), pages=Voice.page_count(r),
-                paint=paint_for(r, rows), state=state_for(r, rows), saved=saved_styles(r, prune=True))
+                paint=paint_for(r, rows), state=state_for(r, rows), saved=saved_styles(r, prune=True, lab=_lab(me, lab)))
 
 
 @anvil.server.callable(require_user=True)
-def paint_page(book_id, page, style, picture, fresh=False):
+def paint_page(book_id, page, style, picture, fresh=False, lab=False):
     """Keep one page's drawing and send it to be painted (replaces that page's earlier painting request). The picture
     must be the page's own vector drawing (PNG at the drawing's size): it is the truth every pass starts from.
-    fresh=True: a new random seed instead of the page's stable one ("Paint fresh")."""
+    fresh=True: a new random seed instead of the page's stable one ("Paint fresh"). lab=True (admins): the picture is the 3D lab's render of that drawing."""
     me = C.require_user()
     r = _own_book(book_id, me)
     if r is None:
@@ -705,14 +713,14 @@ def paint_page(book_id, page, style, picture, fresh=False):
     else:
         row = app_tables.paintings.add_row(book=r, page=p, style=style, source=data, status="sending", attempts=0,
                                            created=C.now(), updated=C.now())
-    _set_look(row, look_key(r))
+    _set_look(row, look_key(r, _lab(me, lab)))
     _set(row, fresh=bool(fresh), verified=None, auto_retries=0, skin_check=None)  # (columns may not exist yet)
     _submit(row)
     return C.ok(page=p, status=row["status"], error=row["error"] if row["status"] == "failed" else None)
 
 
 @anvil.server.callable(require_user=True)
-def paint_saved(book_id, style):
+def paint_saved(book_id, style, lab=False):
     """Use the pictures saved from an earlier painting in this style (same hero look) at once. Returns the pages used
     and the pages still missing (the dialog sends only those)."""
     me = C.require_user()
@@ -721,7 +729,7 @@ def paint_saved(book_id, style):
         return C.fail("You can only paint your own books.")
     if style not in BY_STYLE:
         return C.fail("Pick one of the painting styles.")
-    lk = look_key(r)
+    lk = look_key(r, _lab(me, lab))
     rows = {}
     for x in _rows(r):
         rows.setdefault(int(x["page"]), x)

@@ -127,6 +127,8 @@ Keep this list current: it is the first thing read before every change.
 - **Painting:** is the studio set up (the App Secrets), the Image Enhancer address (saved here, else the secret
   `image_enhancer_url`, else https://image-enhancer.anvil.app), "Check the connection" (key accepted, studio PC on,
   queue length) and how many books and pages were painted.
+- **3D lab** (2026-12-16, an experiment): a switch that draws the whole app in 3D in this browser (Blender models, light, fog,
+  living pages, turntable studio, 3D cartoons), and every picture next to its drawing. Families always see the drawings.
 - **Demo data:** 3 example parents, 4 example heroes (Juniper, Kofi, Amara, Sasha) and 5 example books; remove or reload.
 
 ## Setting it up in Anvil (once)

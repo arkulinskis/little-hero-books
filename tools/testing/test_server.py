@@ -598,6 +598,20 @@ JOBS[T.paintings.get(book=bk_row, page=2)["job_id"]]["status"] = "done"
 ok(call("paint_status", bk))
 assert ok(call("paint_info", bk))["saved"] == {"comic": [2]}
 assert ok(call("paint_forget", bk))["saved"] == {} and not T.saved_paintings.search(book=bk_row)
+# the 3D lab (admins): pictures painted from its renders are saved apart from those painted from the drawings
+ok(call("paint_page", bk, 2, "comic", png(), False, True))   # ana is no admin: the flag means nothing
+JOBS[T.paintings.get(book=bk_row, page=2)["job_id"]]["status"] = "done"
+ok(call("paint_status", bk))
+assert ok(call("paint_info", bk))["saved"] == {"comic": [2]} == ok(call("paint_info", bk, True))["saved"]
+was_admin, ana["is_admin"] = ana["is_admin"], True
+assert ok(call("paint_info", bk, True))["saved"] == {}, "nothing painted from 3D yet"
+ok(call("paint_page", bk, 3, "comic", png(), False, True))
+JOBS[T.paintings.get(book=bk_row, page=3)["job_id"]]["status"] = "done"
+ok(call("paint_status", bk))
+assert ok(call("paint_info", bk, True))["saved"] == {"comic": [3]} and ok(call("paint_info", bk))["saved"] == {"comic": [2]}
+assert ok(call("paint_saved", bk, "comic", True))["used"] == [3]
+ana["is_admin"] = was_admin
+ok(call("paint_forget", bk))
 assert ok(call("paint_status", bk))["paint"]["2"]["style"] == "comic", "the painting on show stays"
 # the skin check: the browser reports, the server keeps, repaints from the drawing (new seed) or flags
 row2 = T.paintings.get(book=bk_row, page=2)

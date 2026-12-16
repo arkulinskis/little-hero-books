@@ -8,6 +8,7 @@
         <a href="#admin/feedback" anvil:name="tab_feedback"><i class="ic ic-inbox"></i>Feedback</a>
         <a href="#admin/users" anvil:name="tab_users"><i class="ic ic-users"></i>Users</a>
         <a href="#admin/painting" anvil:name="tab_painting"><i class="ic ic-palette"></i>Painting</a>
+        <a href="#admin/lab" anvil:name="tab_lab"><i class="ic ic-sparkle"></i>3D lab</a>
         <a href="#admin/demo" anvil:name="tab_demo"><i class="ic ic-database"></i>Demo data</a>
       </nav>
     
@@ -74,6 +75,23 @@
           </div>
           <anvil-component type="Label" name="check_line" prop:role='["ad-check-line"]' prop:visible="false"></anvil-component>
           <anvil-component type="Label" name="paint_stats" prop:role='["fine-print"]'></anvil-component>
+        </div>
+      </div>
+    
+      <div anvil:name="lab_part">
+        <div class="ui-card ad-lab">
+          <h3>3D lab</h3>
+          <p class="muted">An experiment only admins can see: the same heroes and stories, with Blender models, real light and fog instead of flat drawings. It covers the studio, the covers, the reader, PDFs, cartoons and the pictures sent to the painting studio. Colour me in stays flat. Families and family links always see the drawings.</p>
+          <div class="ui-row">
+            <anvil-component type="Button" name="lab_button" prop:text="Switch to 3D" prop:role='["btn","btn-primary","ic-sparkle"]'></anvil-component>
+            <anvil-component type="Button" name="lab_still_button" prop:text="Keep pictures still" prop:role='["btn","ic-moon"]'></anvil-component>
+          </div>
+          <anvil-component type="Label" name="lab_note" prop:role='["fine-print"]'></anvil-component>
+        </div>
+        <div anvil:name="lab_gallery_part">
+          <h3 class="ad-lab-h">Every picture, side by side</h3>
+          <p class="muted">Tap a picture to swap between the 3D render and the drawing it was made from. The name under it is handy for notes.</p>
+          <div anvil:name="lab_gallery" class="l3-gallery"></div>
         </div>
       </div>
     

@@ -292,7 +292,7 @@
       if (talk && Math.floor(ua / .14) % 2) mood = g.mood === 'wow' ? 'happy' : 'wow';
       else if (ua % 3.1 > 2.97) mood = 'sleep';  // a blink
     }
-    return { x: x, y: y, lift: lift, sc: sc, sx: sx, sy: sy, rot: rot, face: face, pose: pose, mood: mood, talk: talk, bubble: bubble };
+    return { x: x, y: y, lift: lift, sc: sc, sx: sx, sy: sy, rot: rot, face: face, pose: pose, mood: mood, talk: talk, bubble: bubble, moving: moving };
   };
 
   /* ------------------------------------------------------------------ effects (worked out from the time alone, so
@@ -529,7 +529,7 @@
     }
     function drop(keep) {
       Object.keys(assets).forEach(function (k) {
-        if (Math.abs(+k - keep) > 1) { (assets[k].layers || []).forEach(function (c) { c.width = 0; }); delete assets[k]; delete ready[k]; }
+        if (Math.abs(+k - keep) > 1) { if (assets[k].stage) assets[k].stage.dispose(); assets[k].gone = true; (assets[k].layers || []).forEach(function (c) { c.width = 0; }); delete assets[k]; delete ready[k]; }
       });
     }
     function build() {
@@ -554,6 +554,13 @@
       if (k < 0 || k >= plan.shots.length) return Promise.resolve();
       if (assets[k]) return assets[k].p;
       var s = plan.shots[k], w = Math.round(SW * R), h = Math.round(SH * R), a = assets[k] = { layers: [] };
+      if (LH.lab3d && LH.lab3d.on()) {  // the 3D lab: the scene itself, lit and alive, instead of flat layers
+        a.p = LH.lab3d.cartoon(book.story, s.kind === 'end' ? 'end' : s.kind === 'title' ? 'cover' : s.i, hero).then(function (st) {
+          if (a.gone || destroyed) { st.dispose(); return; }
+          a.stage = st; a.memo = []; ready[k] = true; drop(k);
+        }, function (e) { console.error('cartoon scene', k, e); ready[k] = true; });
+        return a.p;
+      }
       a.p = Promise.all(s.cut.layers.map(function (svg) { return raster(svg, w, h); })).then(function (cs) {
         a.layers = cs;
         var need = [];
@@ -613,6 +620,7 @@
       var m0 = moves[0], g0 = slots[0];
       var cam = camera(s, Math.min(u, s.dur), m0 ? [m0.x, m0.y - (s.kind === 'end' ? 210 : 150) * g0.s] : null);
       ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+      if (a.stage) stage3d(a, s, slots, moves, cam, ua);
       ctx.setTransform(cam.k, 0, 0, cam.k, -cam.x * cam.k, -cam.y * cam.k);
       a.layers.forEach(function (layer, li) {
         ctx.drawImage(layer, 0, 0, SW, SH);
@@ -653,6 +661,24 @@
       if (armed >= 0) recordOverlay(u, s);
       else transition(k, u, head);
       return true;
+    }
+    /* 3D: the same moves, acted by the model (it turns instead of flipping, and really walks). */
+    function stage3d(a, s, slots, moves, cam, ua) {
+      a.stage.tick(1.2 + ua);
+      slots.forEach(function (g, j) {
+        var q = a.stage.heroes[j], mv = moves[j], m = a.memo[j] || (a.memo[j] = { pose: null, at: 0, yaw: 0 });
+        if (!q) return;
+        var walks = mv.moving > 15 && s.act !== 'hop' && s.act !== 'spin' && s.act !== 'dance', pose = walks ? 'stand' : mv.pose, fast = s.act === 'run' || mv.moving > 160;
+        if (m.pose !== pose) { m.pose = pose; m.at = ua; }
+        var d = Math.abs(ua - m.at), yaw = s.act === 'spin' ? ua * 240 : walks ? mv.face * 62 : s.act === 'dance' ? mv.face * 22 : 0;
+        m.yaw = s.act === 'spin' ? yaw : m.yaw + (yaw - m.yaw) * .18;
+        q.char.setPose(pose, d < .22 ? d / .22 : 1); q.char.setMood(mv.mood);
+        q.char.walk(ua * (fast ? 15 : 9), walks ? 1 : 0);
+        q.char.look(mv.talk ? Math.sin(ua * 2.1) * 10 : 0, mv.talk ? Math.sin(ua * 3.3) * 4 : 0);
+        a.stage.put(q, { x: mv.x, y: mv.y, lift: walks ? 0 : mv.lift, rot: g.rot + (walks ? 0 : mv.rot), s: mv.sc, flip: g.flip, yaw: m.yaw, sx: s.act === 'spin' ? 1 : mv.sx, sy: mv.sy });
+        q.char.idle(ua);
+      });
+      ctx.drawImage(a.stage.frame(W, H, { x: cam.x, y: cam.y, w: cam.w, h: cam.h }), 0, 0, W, H);
     }
     function recordOverlay(u, s) {
       var p = clamp(u / s.dur, 0, 1), k = Math.min(W, H) / 720;
@@ -964,7 +990,7 @@
         var was = playing, keep = t; pause();
         dir = parseDir(d);
         if (dir.shape && dir.shape !== shape) setShape(dir.shape);
-        Object.keys(assets).forEach(function (k) { (assets[k].layers || []).forEach(function (c) { c.width = 0; }); });
+        drop(-99);
         build(); t = clamp(keep, 0, plan.total - .01); cur = shotAt(t); hold = 0; draw(); ui();  // same scene: no onShot, no new narration
         if (was) play(); else kick();
       },
@@ -990,7 +1016,7 @@
         document.removeEventListener('keydown', onKey);
         document.removeEventListener('fullscreenchange', onFs);
         if (root.classList.contains('tn-full')) setFull(false);
-        Object.keys(assets).forEach(function (k) { (assets[k].layers || []).forEach(function (c) { c.width = 0; }); });
+        drop(-99);
         el.innerHTML = '';
       }
     };

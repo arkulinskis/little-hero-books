@@ -1,23 +1,26 @@
 from anvil import *
+import anvil.js
+from anvil.js import window
 
 from ._anvil_designer import AdminTemplate
-from ... import state
+from ... import lh, state
 
-TABS = ["overview", "library", "feedback", "users", "painting", "demo"]
+TABS = ["overview", "library", "feedback", "users", "painting", "lab", "demo"]
 
 
 class Admin(AdminTemplate):
     """#admin/<tab>: overview numbers, the story library's stats, the old feedback inbox, users (admin / active
-    switches), the painting studio (Image Enhancer address, secrets, connection check) and the demo data. Each tab is its own address, so the browser's back button works."""
+    switches), the painting studio (Image Enhancer address, secrets, connection check), the 3D lab (theme/assets/lh-3d-boot.js) and the demo data. Each tab is its own address, so the browser's back button works."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
         self.tab = args[0] if args and args[0] in TABS else "overview"
         self._filter = "new"
         parts = {"overview": self.overview_part, "library": self.library_part, "feedback": self.feedback_part,
-                 "users": self.users_part, "painting": self.painting_part, "demo": self.demo_part}
+                 "users": self.users_part, "painting": self.painting_part, "lab": self.lab_part, "demo": self.demo_part}
         tabs = {"overview": self.tab_overview, "library": self.tab_library, "feedback": self.tab_feedback,
-                "users": self.tab_users, "painting": self.tab_painting, "demo": self.tab_demo}
+                "users": self.tab_users, "painting": self.tab_painting, "lab": self.tab_lab,
+                "demo": self.tab_demo}
         for name in TABS:
             parts[name].visible = name == self.tab
             tabs[name].classes["on"] = name == self.tab
@@ -126,6 +129,34 @@ class Admin(AdminTemplate):
         self.check_line.text = "Connected: the key works, %s, %s." % (
             pc, state.plural(r["waiting"], "picture", "pictures") + " in the queue")
         self.check_line.role = ["ad-check-line", "ad-ok"]
+
+    # ---- 3D lab
+    def _lab(self):
+        on, problem = state.lab_on(), window.LH.lab3d.problem()
+        self.lab_button.text = "Back to the drawings" if on else "Switch to 3D"
+        self.lab_button.enabled = on or not problem
+        still = bool(state.store_get("lh3d-still", False))
+        self.lab_still_button.text = "Let pictures move" if still else "Keep pictures still"
+        self.lab_still_button.visible = on
+        self.lab_note.text = problem or (
+            "3D is on in this browser. The first 3D picture loads about 5 MB of models, once." if on
+            else "3D is off in this browser.")
+        self.lab_gallery_part.visible = on
+        if on:
+            heroes = (state.call("get_shelf") or {}).get("heroes") or []
+            names = dict((s["key"], s["plain"]) for s in (state.call("admin_library") or {}).get("stories") or [])
+            stories = [{"key": k, "name": names.get(k, k), "pages": window.LH.SCENES[k].pages.length}
+                       for k in lh.STORY_KEYS]
+            window.LH.lab3d.gallery(anvil.js.get_dom_node(self.lab_gallery), heroes[0] if heroes else None, stories)
+
+    @handle("lab_button", "click")
+    def lab_button_click(self, **event_args):
+        state.set_lab(not state.lab_on())
+
+    @handle("lab_still_button", "click")
+    def lab_still_button_click(self, **event_args):
+        state.store_set("lh3d-still", not state.store_get("lh3d-still", False))
+        self._lab()
 
     # ---- demo data
     def _demo(self):

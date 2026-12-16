@@ -1,7 +1,7 @@
 // Drive headless Chrome over the DevTools protocol: load a URL, run steps, log console + exceptions.
 // node tools/live/drive.mjs <url> <steps.json> <outdir>   (outdir gets log.txt, screenshots and a fresh Chrome profile)
 // steps: [{wait: ms} | {eval: "js"} | {shot: "name", full: true} | {waitFor: "js expr", timeout: ms}]
-// env WINDOW="390,844" sets the window size (default 1280,1000); SCALE=2 takes full-page shots at 2x pixels.
+// env WINDOW="390,844" sets the window size (default 1280,1000); SCALE=2 takes full-page shots at 2x pixels; GL=1 = real WebGL (3D mode).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +15,7 @@ const steps = JSON.parse(fs.readFileSync(stepsFile, 'utf8').split('$TEST_PASSWOR
 fs.mkdirSync(outDir, { recursive: true });
 const port = process.env.CDP_PORT ? +process.env.CDP_PORT : 9300 + Math.floor(Math.random() * 500);
 const chrome = process.env.CDP_PORT ? { kill() {} } : spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
-  '--headless=new', '--disable-gpu', `--remote-debugging-port=${port}`, `--user-data-dir=${path.resolve(outDir, 'profile')}`,
+  '--headless=new', ...(process.env.GL ? ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] : ['--disable-gpu']), `--remote-debugging-port=${port}`, `--user-data-dir=${path.resolve(outDir, 'profile')}`,
   `--window-size=${process.env.WINDOW || '1280,1000'}`, '--no-first-run', '--disable-extensions',
   // a fake microphone (a beep, or FAKE_AUDIO=<wav>) with permission granted, and sound that may play without a click: "Record my voice"
   '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required',

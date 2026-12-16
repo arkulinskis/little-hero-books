@@ -55,6 +55,10 @@ class Shell(ShellTemplate):
             self.menu_name.text = me.get("name") or ""
             self.menu_email.text = me.get("email") or ""
             self.admin_link.visible = bool(me.get("is_admin"))
+            self.lab_switch.visible = bool(me.get("is_admin"))
+            lab = state.lab_on()
+            self.lab_on_mark.visible, self.lab_off_mark.visible = lab, not lab
+            state.set_attr(self.lab_switch, "aria-checked", "true" if lab else "false")
 
     def _paint_active(self):
         self._paint_me()
@@ -106,6 +110,9 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def lab_click(self, event):
+        state.set_lab(not state.lab_on())
 
     def feedback_click(self, event):
         self.menu.visible = False
