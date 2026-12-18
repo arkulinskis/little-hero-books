@@ -120,6 +120,15 @@ def paint_picture(book, index):
     return LH.paintPicture(book, index)
 
 
+def hero_where(book, index):
+    """Where the hero is in a page's picture, as fractions of it: {x0, y0, x1, y1, px} or {} (hero too small)."""
+    import json
+    try:
+        return json.loads(LH.heroWhere(book, index)) or None
+    except Exception:
+        return None
+
+
 def skin_check(book, index, src):
     """Compare the hero's skin in a painted picture (its address) with the drawing. A JSON string: {skipped} or
     {drawn, painted, picture, relative, pixels} (lightness, CIE L*). Waits until both pictures are drawn."""

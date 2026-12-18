@@ -24,7 +24,7 @@ def me():
 
 def set_me(value):
     _state["me"] = value or None
-    window.LH.lab3d.allow(is_admin())  # the 3D lab (theme/assets/lh-3d-boot.js) is for admins only
+    window.LH.lab3d.allow(True)  # 3D pictures (theme/assets/lh-3d-boot.js): everyone, on by default (2026-12-18)
 
 
 def is_admin():
@@ -79,7 +79,7 @@ def store_set(key, value):
 
 
 def lab_on():
-    """Is the app drawing in 3D (admins only, remembered in this browser)?"""
+    """Is the app drawing in 3D (everyone, on unless switched off in this browser)?"""
     return bool(window.LH.lab3d.on())
 
 

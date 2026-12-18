@@ -55,7 +55,7 @@ class Shell(ShellTemplate):
             self.menu_name.text = me.get("name") or ""
             self.menu_email.text = me.get("email") or ""
             self.admin_link.visible = bool(me.get("is_admin"))
-            self.lab_switch.visible = bool(me.get("is_admin"))
+            self.lab_switch.visible = True  # 3D pictures: everyone since 2026-12-18
             lab = state.lab_on()
             self.lab_on_mark.visible, self.lab_off_mark.visible = lab, not lab
             state.set_attr(self.lab_switch, "aria-checked", "true" if lab else "false")

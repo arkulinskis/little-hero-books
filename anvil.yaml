@@ -411,6 +411,11 @@ db_schema:
         width: 200
       name: skin_check
       type: simpleObject
+    - admin_ui:
+        order: 20
+        width: 200
+      name: hint
+      type: simpleObject
     indexes: []
     server: full
     title: Paintings

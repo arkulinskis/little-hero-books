@@ -509,7 +509,8 @@
     el.innerHTML = '<div class="tn" tabindex="-1"><div class="tn-stage"><canvas class="tn-canvas" role="img" aria-label="' + UI.esc(LH.title(book.story, hero)) + ', a cartoon"></canvas>' +
       '<button type="button" class="tn-big" data-tn="toggle" aria-label="Play the cartoon">' + svgIcon(PLAY) + '</button>' +
       '<div class="tn-hint" hidden></div>' +
-      '<button type="button" class="tn-exit ui-btn sm" data-tn="full">' + UI.icon('shrink') + '<span>Exit full screen</span></button></div>' +
+      '<button type="button" class="tn-exit ui-btn sm" data-tn="full">' + UI.icon('shrink') + '<span>Exit full screen</span></button>' +
+      '<div class="tn-cap" aria-hidden="true"></div></div>' +
       '<div class="tn-bar"><button type="button" class="ui-btn sm icon tn-play" data-tn="toggle" aria-label="Play">' + svgIcon(PLAY) + '</button>' +
       '<span class="tn-time">0:00</span><input class="tn-scrub" type="range" min="0" max="1000" value="0" aria-label="Where in the cartoon">' +
       '<button type="button" class="ui-btn sm icon tn-sound" data-tn="sound" aria-label="Sound" aria-pressed="' + !muted + '">' + UI.icon('volume') + '</button>' +
@@ -517,6 +518,22 @@
       '<div class="tn-strip" role="list" aria-label="Scenes"></div></div>';
     var root = el.querySelector('.tn'), canvas = el.querySelector('canvas'), ctx = canvas.getContext('2d');
     var scrub = el.querySelector('.tn-scrub'), timeEl = el.querySelector('.tn-time'), hint = el.querySelector('.tn-hint'), strip = el.querySelector('.tn-strip');
+    var capEl = el.querySelector('.tn-cap'), capShot = -1, capSaid = -1, shownPlaying = null;
+    /* Captions on screen (2026-12-18, the user's ask): the page's words sit in a band under the picture, never on top of
+       the action; the words already read turn bright. Only a downloaded video has them drawn into the picture. */
+    function setCap(k, s, p) {
+      capEl.hidden = dir.captions === false;
+      var on = dir.captions !== false && armed < 0 && s.kind === 'page';
+      if (!on) { if (capShot !== -2) { capEl.innerHTML = ''; capShot = -2; capSaid = -1; } return; }
+      if (capShot !== k) {
+        capEl.innerHTML = '<p>' + s.text.replace(/\s*\n\s*/g, ' ').split(/\s+/).map(function (w) { return '<span>' + UI.esc(w) + '</span>'; }).join(' ') + '</p>';
+        capShot = k; capSaid = -1;
+      }
+      var ws = capEl.firstChild.children, said = Math.min(ws.length, Math.floor(p * ws.length * 1.08));
+      if (said === capSaid) return;
+      for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('said', i < said);
+      capSaid = said;
+    }
 
     function setShape(s) {
       shape = T.SHAPES[s] ? s : 'wide';
@@ -543,6 +560,7 @@
           '<span class="tn-thumb">' + pic + '</span><span class="tn-lab">' + (s.kind === 'page' ? (s.i + 1) : label) + '</span></button>';
       }).join('');
       t = clamp(t, 0, plan.total - .01);
+      capShot = -1;
       prep(shotAt(t));
     }
     function shotAt(tt) {
@@ -654,9 +672,10 @@
         bigText(ctx, 'The End', W / 2, H * .2, Math.round(Math.min(W, H) * .13), W * .9, u);
         bigText(ctx, book.story.source || '', W / 2, H * .33, Math.round(Math.min(W, H) * .03), W * .84, u - .7, '#FFFFFF');
         bigText(ctx, 'Made with Little Hero App · littleheroapp.com', W / 2, H - Math.min(W, H) * .05, Math.round(Math.min(W, H) * .026), W * .9, u - 1.2, '#FFFFFF');
-      } else if (dir.captions !== false && armed < 0) {
-        captions(ctx, s.text, clamp((u - .3) / Math.max(1, s.dur - 1.2), 0, 1), W, H);
+      } else if (dir.captions !== false && armed < 0 && exporting) {
+        captions(ctx, s.text, clamp((u - .3) / Math.max(1, s.dur - 1.2), 0, 1), W, H);  // a video carries its words
       }
+      setCap(k, s, clamp((u - .3) / Math.max(1, s.dur - 1.2), 0, 1));
       if (m0 && m0.bubble && head) bubble(ctx, s.say, head[0], head[1] - 30 * Math.min(W, H) / 720, u, W, H);
       if (armed >= 0) recordOverlay(u, s);
       else transition(k, u, head);
@@ -801,6 +820,8 @@
       var p = plan.total ? t / plan.total : 0;
       scrub.value = String(Math.round(p * 1000));
       timeEl.textContent = clock(t) + ' / ' + clock(plan.total);
+      if (shownPlaying === playing) return;  // rebuilding the icons every frame swallowed clicks on the pause button
+      shownPlaying = playing;
       var lab = playing ? 'Pause' : 'Play';
       el.querySelectorAll('[data-tn=toggle]').forEach(function (b) { b.innerHTML = svgIcon(playing ? PAUSE : PLAY); b.setAttribute('aria-label', lab + ' the cartoon'); });
       root.classList.toggle('playing', playing);

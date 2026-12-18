@@ -1315,9 +1315,9 @@ html.rd-full-on { overflow: hidden; }
 
 /* ===== Cartoons (2026-12-11): the player (lh-toon.js), the Cartoons page and the director ===== */
 .tn { position: relative; display: grid; gap: 10px; }
-.tn-stage { position: relative; display: grid; place-items: center; background: #231c3d; border: 2.5px solid var(--c-edge); border-radius: var(--radius);
+.tn-stage { position: relative; display: grid; place-items: center; grid-template-rows: auto auto; background: #231c3d; border: 2.5px solid var(--c-edge); border-radius: var(--radius);
   box-shadow: var(--shadow); overflow: hidden; }
-.tn-canvas { display: block; width: 100%; height: auto; max-height: min(72vh, 760px); object-fit: contain; touch-action: none; cursor: pointer; }
+.tn-canvas { display: block; width: 100%; height: auto; max-height: min(68vh, 940px); object-fit: contain; touch-action: none; cursor: pointer; }
 .tn[data-shape="reel"] .tn-canvas { width: auto; height: min(72vh, 760px); max-width: 100%; }
 .tn[data-shape="square"] .tn-canvas { width: auto; height: min(64vh, 640px); max-width: 100%; }
 .tn.recording .tn-canvas { cursor: grab; outline: 4px solid var(--c-brand); outline-offset: -4px; }
@@ -1332,6 +1332,13 @@ html.rd-full-on { overflow: hidden; }
 .tn-hint { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(43, 35, 80, .88); color: #fff;
   font: 700 .95rem/1.35 var(--font-body); text-align: center; pointer-events: none; }
 .tn-exit { display: none; }
+/* the words under the picture (2026-12-18): never on top of the action; a fixed height so the picture doesn't jump */
+.tn-cap { align-self: stretch; width: 100%; min-height: calc(3 * 1.4em + 24px); padding: 12px 20px; display: grid; place-items: center;
+  background: #1a1430; color: rgba(255, 255, 255, .6); font: 700 clamp(1rem, 1.5vw, 1.3rem)/1.4 var(--font-body); text-align: center; }
+.tn-cap p { margin: 0; max-width: 62ch; }
+.tn-cap .said { color: #fff; }
+.tn-cap[hidden] { display: none; }
+.tn-bar .ui-btn svg, .tn-big svg { pointer-events: none; }
 .tn-bar { display: flex; align-items: center; gap: 10px; }
 .tn-bar .ui-btn.icon { width: 40px; height: 40px; padding: 0; flex: none; }
 .tn-bar .ui-btn.icon svg, .tn-bar .ui-btn.icon .ic { width: 20px; height: 20px; }
@@ -1353,7 +1360,7 @@ html.rd-full-on { overflow: hidden; }
 /* full screen: the stage fills the screen (the browser's full screen, or the whole window where there is none) */
 .tn.tn-full { position: fixed; inset: 0; z-index: 800; background: #1a1430; padding: 10px; grid-template-rows: 1fr auto; }
 .tn.tn-full .tn-stage { border-radius: 12px; }
-.tn.tn-full .tn-canvas, .tn.tn-full[data-shape] .tn-canvas { max-height: calc(100vh - 80px); height: calc(100vh - 80px); width: auto; max-width: 100%; }
+.tn.tn-full .tn-canvas, .tn.tn-full[data-shape] .tn-canvas { max-height: calc(100vh - 80px - 7.2rem); height: calc(100vh - 80px - 7.2rem); width: auto; max-width: 100%; }
 .tn.tn-full .tn-strip { display: none; }
 .tn.tn-full .tn-bar { color: #fff; }
 .tn.tn-full .tn-time { color: #e6e0ff; }
@@ -1389,7 +1396,8 @@ html.rd-full-on { overflow: hidden; }
 .tn-new .go { color: var(--c-link); }
 
 /* the cartoon page and the director */
-.tn-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; margin-top: 14px; }
+.ui-wrap.tn-wrap { max-width: min(1680px, 100%); padding-left: clamp(12px, 2vw, 28px); padding-right: clamp(12px, 2vw, 28px); }
+.tn-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; margin-top: 14px; }
 .tn-layout.solo { grid-template-columns: minmax(0, 1fr); }
 .tn-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
 .tn-shapes .anvil-role-seg-btn > button { font: 700 .88rem/1 var(--font-body); border: 0; background: none; color: var(--c-muted); padding: 9px 15px;

@@ -460,6 +460,12 @@ assert P.hero_words({"skin": "s20", "hair": "none", "hat": "hijab", "size": "a1"
     "Their skin is very deep brown, as dark as in the drawing. The child is a child of about 1 with no hair yet, wearing a hijab."
 assert "<" not in P.hero_words({"hair": "bob", "hairColor": "<script>x", "eyeColor": "evil\"one"})
 assert P.hero_words(None) == "" and P.hero_words({}) == ""
+# where the child is + 3D renders named as such (2026-12-18)
+assert P.where_words({"x0": .1, "y0": .6, "x1": .25, "y1": .9}) == "on the left, near the bottom"
+assert P.where_words({"x0": .4, "y0": .1, "x1": .6, "y1": .9}) == "in the middle, big and close up"
+assert P.where_words({"x0": 2, "y0": 0, "x1": 1, "y1": 1}) == "" and P.where_words(None) == ""
+h3 = P.hint_of({"x0": .7, "y0": .5, "x1": .9, "y1": .8}, True)
+assert h3 == {"src": "3d", "where": "on the right, halfway up"} and P.hint_of(None) == {"src": "drawing"}
 worst = {"size": "a12", "skin": "s16", "hair": "curlylong", "hairColor": "strawberry", "eyeColor": "lightbrown",
          "freckles": True, "cheeks": True, "glasses": "star", "hat": "flower", "outfit": "astro", "outfitColor": "berry"}
 for st in P.BY_STYLE:
@@ -598,19 +604,15 @@ JOBS[T.paintings.get(book=bk_row, page=2)["job_id"]]["status"] = "done"
 ok(call("paint_status", bk))
 assert ok(call("paint_info", bk))["saved"] == {"comic": [2]}
 assert ok(call("paint_forget", bk))["saved"] == {} and not T.saved_paintings.search(book=bk_row)
-# the 3D lab (admins): pictures painted from its renders are saved apart from those painted from the drawings
-ok(call("paint_page", bk, 2, "comic", png(), False, True))   # ana is no admin: the flag means nothing
-JOBS[T.paintings.get(book=bk_row, page=2)["job_id"]]["status"] = "done"
-ok(call("paint_status", bk))
-assert ok(call("paint_info", bk))["saved"] == {"comic": [2]} == ok(call("paint_info", bk, True))["saved"]
-was_admin, ana["is_admin"] = ana["is_admin"], True
+# 3D pictures (everyone since 2026-12-18): pictures painted from the 3D renders are saved apart from those painted
+# from the drawings
+assert not ana["is_admin"], "3D painting is for everyone, not only admins"
 assert ok(call("paint_info", bk, True))["saved"] == {}, "nothing painted from 3D yet"
 ok(call("paint_page", bk, 3, "comic", png(), False, True))
 JOBS[T.paintings.get(book=bk_row, page=3)["job_id"]]["status"] = "done"
 ok(call("paint_status", bk))
 assert ok(call("paint_info", bk, True))["saved"] == {"comic": [3]} and ok(call("paint_info", bk))["saved"] == {"comic": [2]}
 assert ok(call("paint_saved", bk, "comic", True))["used"] == [3]
-ana["is_admin"] = was_admin
 ok(call("paint_forget", bk))
 assert ok(call("paint_status", bk))["paint"]["2"]["style"] == "comic", "the painting on show stays"
 # the skin check: the browser reports, the server keeps, repaints from the drawing (new seed) or flags

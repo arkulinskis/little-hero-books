@@ -71,8 +71,15 @@ KEY_RE = re.compile(r"^[A-Za-z0-9_-]{20,40}$")
 # - don't say "page" or "book": the model paints an open book into the picture; "add no creatures" drops the bears;
 # - say the skin colour first, in its own sentence: otherwise darker skin comes out lighter in soft-light styles.
 PROMPT = ("Keep every character, the animals too, in the same place, size and pose, with the same face, hair and clothes, "
-          "and the child's skin exactly as dark or light as in the drawing. Gentle and friendly for young children. "
+          "and the child's skin exactly as dark or light as in the {pic}. Gentle and friendly for young children. "
           "Add nothing new and no text.")
+# 2026-12-18: everyone sees 3D pictures, and a book painted while 3D is on starts from the 3D render (a soft toy-like
+# scene with real light and depth). The painter is told so, and the words say "picture" instead of "drawing".
+SOURCE_3D = ("This image is a soft 3D render of the scene: use its shapes, depth and light as the guide, keep every "
+             "figure's proportions, and turn the toy-like render into the style asked for.")
+# Where the child is (2026-12-18): the box around the hero's skin, measured in the browser (LH.heroWhere), told in
+# words so the painter knows which figure the hero words describe (pages with three bears, a wolf or a crowd).
+WHERE = "In this image the child{name} is {where}."
 STYLE_EXTRA = {
     "fantasy": "Keep the same place, house, trees and sky; make it magical only with light and colour.",
     "claymation": "Model the child in clay of exactly the drawn skin colour.",
@@ -81,16 +88,18 @@ STYLE_EXTRA = {
 # ("Papa Bear", "the porridge", "the red door") instead of guessing from shapes. The words only explain the drawing:
 # the painter is told to recognise things with them, never to write them or to add what the drawing doesn't show.
 SCENE_INTRO = ("What this picture shows, in the words that go with it (use them only to recognise who and what is "
-               "in the drawing; {who}do not write any of these words, and add nothing they mention that isn't drawn): ")
+               "in the {pic}; {who}do not write any of these words, and add nothing they mention that isn't shown): ")
 MAX_SCENE = 900   # characters of the page's words (a verse page of the Christmas poem is ~450)
 MAX_PROMPT = 1500  # Image Enhancer keeps at most this many characters of an app's extra words (600 before 2026-12-08)
 # The part that must always arrive in full: hero + rules + style fix. Image Enhancer versions before 2026-12-08 cut the
 # extra words at 600, so these stay under that and the page's words come last (only they get cut on an old service).
-CORE_PROMPT = 600
+# 900 since 2026-12-18 (the 3D and where-is-the-child sentences); the live service keeps 1,500 since 2026-12-08.
+CORE_PROMPT = 900
 # Part of every saved painting's fingerprint: change it when the words sent to the painter change for the better, so
 # pictures saved with older words aren't reused ("2026-11-09b": the fix for invented glasses and lighter skin;
 # "2026-12-08": the page's own words are sent too).
-WORDS_VERSION = "2026-12-08"
+# "2026-12-18": where the child is, and the 3D render named as such.
+WORDS_VERSION = "2026-12-18"
 PRONOUN_WORDS = {
     "she": {"he": "she", "He": "She", "him": "her", "his": "her", "His": "Her", "child": "girl", "royal": "princess",
             "royals": "princesses"},
@@ -148,7 +157,7 @@ def _clean_word(v):
     return re.sub(r"[^a-z -]", "", str(v or "").lower())[:20]
 
 
-def hero_words(look, pronoun=None):
+def hero_words(look, pronoun=None, pic="drawing"):
     """The hero in words, from the studio choices, e.g. "Her skin is fair, as light as in the drawing. The child is a
     girl of about 6 with green eyes, ginger curly hair, freckles and rosy cheeks, wearing sky-blue dungarees and round
     glasses." Glasses, hats and freckles are named only when the hero has them. Empty without a look."""
@@ -158,8 +167,8 @@ def hero_words(look, pronoun=None):
     skin = ""
     if look.get("skin") in SKIN_WORDS:
         pos = {"she": "Her", "he": "His"}.get(pronoun or "", "Their")
-        skin = "%s skin is %s, as %s as in the drawing. " % (pos, SKIN_WORDS[look["skin"]],
-                                                              "light" if look["skin"] in LIGHT_SKINS else "dark")
+        skin = "%s skin is %s, as %s as in the %s. " % (pos, SKIN_WORDS[look["skin"]],
+                                                         "light" if look["skin"] in LIGHT_SKINS else "dark", pic)
     age = AGES.get(look.get("size") or "")
     who = "a %s%s" % (KIND.get(pronoun or "", "child"), " of about %d" % age if age else "")
     feats = []
@@ -239,13 +248,61 @@ def page_words(book_row, page):
     return text
 
 
-def prompt_for(book_row, style, page=None):
-    """The extra words sent with each page: the hero in words, the rules, the style's own fix and (with a page) that
-    page's own words with how to use them. The hero, rules and style fix stay under CORE_PROMPT; if they don't, the
-    style fix goes first (never the hero). The page's words come last and are the only part ever shortened."""
+def where_words(where):
+    """{x0, y0, x1, y1} (fractions of the picture, the hero's skin) -> "on the left, near the bottom". "" if unknown."""
+    try:
+        x0, y0, x1, y1 = (float(where[k]) for k in ("x0", "y0", "x1", "y1"))
+    except Exception:
+        return ""
+    if not (0 <= x0 <= x1 <= 1 and 0 <= y0 <= y1 <= 1):
+        return ""
+    cx, cy, tall = (x0 + x1) / 2, (y0 + y1) / 2, y1 - y0
+    side = "on the left" if cx < .36 else "on the right" if cx > .64 else "in the middle"
+    height = "near the top" if cy < .34 else "near the bottom" if cy > .66 else "halfway up"
+    if tall > .6:
+        return "%s, big and close up" % side
+    return "%s, %s%s" % (side, height, ", small and far away" if tall < .12 and (x1 - x0) < .12 else "")
+
+
+def hint_of(where=None, lab=False):
+    """What a page's painting remembers besides the picture: is it a 3D render, and where the child is."""
+    h = {"src": "3d" if lab else "drawing"}
+    w = where_words(where) if isinstance(where, dict) else ""
+    if w:
+        h["where"] = w
+    return h
+
+
+def _row_hint(row):
+    try:
+        h = row["hint"]
+    except Exception:  # before the owner accepts the Schema Mismatch (paintings.hint)
+        h = None
+    if isinstance(h, dict) and h:
+        return h
+    try:  # older rows: the look fingerprint says whether the source was a 3D render
+        return {"src": "3d"} if row["book"] is not None and _row_look(row) == look_key(row["book"], True) else {}
+    except Exception:
+        return {}
+
+
+def prompt_for(book_row, style, page=None, hint=None):
+    """The extra words sent with each page: the hero in words, where the child is, the rules, the style's own fix,
+    whether the source is a 3D render and (with a page) that page's own words with how to use them. The hero, rules
+    and style fix stay under CORE_PROMPT; if they don't, the style fix goes first (never the hero). The page's words
+    come last and are the only part ever shortened."""
+    hint = hint or {}
+    pic = "3D picture" if hint.get("src") == "3d" else "drawing"
     hero = book_row["hero"] if book_row is not None else None
-    who = hero_words(hero["look"], hero["pronoun"]) if hero is not None else ""
-    for words in ([who, PROMPT, STYLE_EXTRA.get(style, "")], [who, PROMPT]):
+    try:
+        name = (hero["name"] or "").strip() if hero is not None else ""
+    except Exception:
+        name = ""
+    who = hero_words(hero["look"], hero["pronoun"], pic) if hero is not None else ""
+    where = WHERE.format(name=(" (%s)" % name) if name else "", where=hint["where"]) if hint.get("where") else ""
+    rules = PROMPT.format(pic=pic)
+    src = SOURCE_3D if hint.get("src") == "3d" else ""
+    for words in ([who, where, rules, src, STYLE_EXTRA.get(style, "")], [who, where, rules, src], [who, where, rules]):
         core = " ".join(w for w in words if w)
         if len(core) <= CORE_PROMPT:
             break
@@ -253,11 +310,7 @@ def prompt_for(book_row, style, page=None):
     scene = page_words(book_row, page)
     if not scene:
         return core
-    try:
-        name = (hero["name"] or "").strip() if hero is not None else ""
-    except Exception:
-        name = ""
-    intro = SCENE_INTRO.format(who=("%s is the child described above; " % name) if name else "")
+    intro = SCENE_INTRO.format(pic=pic, who=("%s is the child described above; " % name) if name else "")
     room = MAX_PROMPT - len(core) - len(intro) - 3
     if room < 40:
         return core
@@ -409,7 +462,7 @@ def state_for(book_row, rows=None):
 
 
 def look_key(book_row, lab=False):
-    """lab=True: pictures painted from the 3D lab's renders (admins), kept apart from those painted from the drawings.
+    """lab=True: pictures painted from the 3D renders, kept apart from those painted from the drawings.
     A fingerprint of what the pictures show: the story and the hero's look. Saved paintings are reused only while it
     matches (edit the hero, and the book needs painting again)."""
     hero = book_row["hero"]
@@ -449,8 +502,8 @@ def _saved(book_row):
 
 
 def _lab(me, lab):
-    """Only admins have the 3D lab: for everyone else the flag means nothing."""
-    return bool(lab) and C.is_admin(me)
+    """Is this book being painted from its 3D pictures? Everyone has 3D since 2026-12-18 (admins only before)."""
+    return bool(lab)
 
 
 def _save(row, style, look):
@@ -532,7 +585,7 @@ def _submit(row):
     _use()
     book = row["book"]
     try:
-        job = enhancer.submit(row["source"], row["style"], prompt=prompt_for(book, row["style"], row["page"]),
+        job = enhancer.submit(row["source"], row["style"], prompt=prompt_for(book, row["style"], row["page"], _row_hint(row)),
                               fidelity="strict",
                               megapixels=1.0, seed=_row_seed(row),
                               size="source", fmt="jpeg", ref="lhb:%s:%d" % (book.get_id(), int(row["page"])),
@@ -664,10 +717,11 @@ def paint_info(book_id, lab=False):
 
 
 @anvil.server.callable(require_user=True)
-def paint_page(book_id, page, style, picture, fresh=False, lab=False):
+def paint_page(book_id, page, style, picture, fresh=False, lab=False, where=None):
     """Keep one page's drawing and send it to be painted (replaces that page's earlier painting request). The picture
     must be the page's own vector drawing (PNG at the drawing's size): it is the truth every pass starts from.
-    fresh=True: a new random seed instead of the page's stable one ("Paint fresh"). lab=True (admins): the picture is the 3D lab's render of that drawing."""
+    fresh=True: a new random seed instead of the page's stable one ("Paint fresh"). lab=True: the picture is the 3D render of that drawing.
+    where: the box around the hero in the picture (LH.heroWhere), told to the painter in words."""
     me = C.require_user()
     r = _own_book(book_id, me)
     if r is None:
@@ -714,7 +768,8 @@ def paint_page(book_id, page, style, picture, fresh=False, lab=False):
         row = app_tables.paintings.add_row(book=r, page=p, style=style, source=data, status="sending", attempts=0,
                                            created=C.now(), updated=C.now())
     _set_look(row, look_key(r, _lab(me, lab)))
-    _set(row, fresh=bool(fresh), verified=None, auto_retries=0, skin_check=None)  # (columns may not exist yet)
+    _set(row, fresh=bool(fresh), verified=None, auto_retries=0, skin_check=None,  # (columns may not exist yet)
+         hint=hint_of(where, _lab(me, lab)))
     _submit(row)
     return C.ok(page=p, status=row["status"], error=row["error"] if row["status"] == "failed" else None)
 

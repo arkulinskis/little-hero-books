@@ -211,7 +211,7 @@ class Paint(PaintTemplate):
             try:
                 blob = lh.paint_picture(self.book, idx)
                 r = anvil.server.call_s("paint_page", self.book["id"], idx, self.chosen, anvil.js.to_media(blob), fresh,
-                                        state.lab_on())
+                                        state.lab_on(), where=lh.hero_where(self.book, idx))
             except Exception:
                 r = {"ok": False, "error": "A picture couldn't be sent. Check your connection and try again."}
             if r.get("ok") and r.get("status") != "failed":

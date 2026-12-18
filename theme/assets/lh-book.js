@@ -1060,6 +1060,29 @@
     });
   };
 
+  /* Where the hero is in a page's picture (2026-12-18): the box around the hero's skin, found the way the skin check
+     finds it (the page drawn twice, once with the skin in a marker colour). Fractions of the picture, sent with the
+     painting so the painter is told which figure is the child. JSON {x0, y0, x1, y1, px} or {} when the hero is too
+     small (or not there). */
+  LH.heroWhere = function (book, idx) {
+    if (!book.hero || !book.hero.look) return Promise.resolve('{}');
+    return Promise.all([pageCanvas(book, idx), pageCanvas(book, idx, '#00FF00')]).then(function (r) {
+      var w = r[0].width, h = r[0].height, A = r[0].getContext('2d').getImageData(0, 0, w, h).data, B = r[1].getContext('2d').getImageData(0, 0, w, h).data;
+      var x0 = w, y0 = h, x1 = -1, y1 = -1, px = 0;
+      for (var y = 0; y < h; y += 3) {
+        for (var x = 0; x < w; x += 3) {
+          var i = (y * w + x) * 4;
+          if (Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2]) > 90) {
+            px++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+          }
+        }
+      }
+      if (px < 30) return '{}';
+      var f = function (v, d) { return Math.round(v / d * 1000) / 1000; };
+      return JSON.stringify({ x0: f(x0, w), y0: f(y0, h), x1: f(x1, w), y1: f(y1, h), px: px });
+    }).catch(function () { return '{}'; });
+  };
+
   /* The cover's drawing as a JPEG Blob (1216 x 851, about 100 kB) for "Email it": mail apps can't show SVG. */
   LH.coverPicture = function (book) {
     return pageCanvas(book, 0).then(function (c) {

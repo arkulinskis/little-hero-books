@@ -1,4 +1,5 @@
-/* lh-3d-boot.js: the 3D lab's switch and plumbing (2026-12-16, an experiment for admins). Always loaded (small); the
+/* lh-3d-boot.js: the 3D pictures' switch and plumbing (2026-12-16 for admins; since 2026-12-18 for everyone and on by
+   default, the user's call). Always loaded (small); the
    engine, the Blender models and the story stages (about 6 MB, 4 MB over the wire) load the first time a 3D picture is needed.
 
    While the switch is on, LH.avatarSvg and LH.sceneSvg answer with the same <svg> (same classes, same viewBox) holding
@@ -6,9 +7,9 @@
    render on top, so every Form, the reader, the PDF, the gift card and the painting studio work unchanged. The flat
    drawing stays the truth: it decides who is where, and it is what shows if 3D can't run.
 
-     LH.lab3d.allow(isAdmin)     who may use it (Python: state.set_me). Everyone else always gets the drawings
+     LH.lab3d.allow(v)           kept for old callers: everyone may use 3D now (no WebGL 2 = the drawings)
      LH.lab3d.on()               is the app drawing in 3D now
-     LH.lab3d.set(true|false)    the switch, remembered in this browser (UI.store "lh3d")
+     LH.lab3d.set(true|false)    the switch, remembered in this browser (UI.store "lh3d"; not set = on)
      LH.lab3d.ready()            Promise: engine + models loaded
      LH.lab3d.resolve(svg)       Promise of the svg text with its 3D pictures inside as PNG data (canvas, PDF, painting)
      LH.lab3d.prefetch(story, page, hero)   build the next page's stage ahead of time
@@ -20,7 +21,7 @@
   'use strict';
   var LH = window.LH, UI = window.UI;
   if (!LH || !LH.sceneSvg || !LH.avatarSvg) return;
-  var B = LH.lab3d = {}, allowed = false, wanted = false, failed = '', NS = 'http://www.w3.org/2000/svg';
+  var B = LH.lab3d = {}, allowed = true, wanted = UI.store.get('lh3d', true) !== false, failed = '', NS = 'http://www.w3.org/2000/svg';
   var flatScene = LH.sceneSvg2d = LH.sceneSvg, flatAvatar = LH.avatarSvg2d = LH.avatarSvg;
   var SCENE_W = [480, 800, 1200, 1700], AVATAR_W = [160, 320, 640, 1000], STILL_T = 1.2;
   var count = { stills: 0, live: 0, stages: 0, reused: 0, ms: 0, frames: 0, errors: 0 };
@@ -33,10 +34,10 @@
     }
     return gl;
   }
-  B.allow = function (v) { allowed = !!v; wanted = allowed && !!UI.store.get('lh3d', false); };
+  B.allow = function () { allowed = true; wanted = UI.store.get('lh3d', true) !== false; };
   B.allowed = function () { return allowed; };
   B.on = function () { return allowed && wanted && !failed && supported(); };
-  B.set = function (v) { UI.store.set('lh3d', !!v); wanted = allowed && !!v; };
+  B.set = function (v) { UI.store.set('lh3d', !!v); wanted = !!v; };
   B.problem = function () { return failed || (supported() ? '' : 'This browser has no WebGL 2, which the 3D pictures need.'); };
 
   /* ------------------------------------------------------------------ loading, once */

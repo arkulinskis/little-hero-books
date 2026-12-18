@@ -188,7 +188,7 @@ class Book(BookTemplate):
         try:
             blob = lh.paint_picture(self.book, self._page)
             r = state.call("paint_page", self._data["id"], self._page, style, anvil.js.to_media(blob), True,
-                           state.lab_on())
+                           state.lab_on(), lh.hero_where(self.book, self._page))
         except Exception:
             r = None
             state.toast("That page couldn't be sent. Check your connection and try again.")

@@ -1,4 +1,4 @@
-/* lh-3d.js: the 3D lab's core (2026-12-16, admins only): materials, the Blender kits, model parts, the studio light.
+/* lh-3d.js: the 3D lab's core (2026-12-16; for everyone since 2026-12-18): materials, the Blender kits, model parts, the studio light.
    Loaded on demand by lh-3d-boot.js after three-lh.js. Its friends: lh-3d-hero.js (characters), lh-3d-world.js (animals
    and things), lh-3d-scene.js (story pictures: placing, light, fog, the living page, cartoons).
    Units and axes: the drawings' own units; x right, y UP, z toward the viewer; feet at 0,0,0. */
