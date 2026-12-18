@@ -722,10 +722,13 @@ native_deps:
     <script>window.LH_I18N_V = {"fr":"e70c8f56c2","es":"08feaf1637","it":"c938352d91","ru":"93fc2f3ced","lv":"63cf13ee43"};</script>
     <script src="_/theme/lh-i18n.js?v=76ab29ae58"></script>
     <script src="_/theme/ark-music.js?v=6d0ae6dcf6"></script>
-    <script src="_/theme/lh-avatar.js?v=ed63926a32"></script>
-    <script src="_/theme/lh-scenes.js?v=2c021f16bc"></script>
-    <script src="_/theme/lh-book.js?v=81306839f6"></script>
-    <script src="_/theme/lh-toon.js?v=d8bda0ed14"></script>
+    <script src="_/theme/lh-avatar.js?v=6f6e4c8c6d"></script>
+    <script src="_/theme/lh-scenes.js?v=0610901e3e"></script>
+    <script src="_/theme/lh-stories-more.js?v=5cf80757fd"></script>
+    <script src="_/theme/lh-book.js?v=0f520afd85"></script>
+    <script src="_/theme/lh-narration.js?v=bdbdbc1847"></script>
+    <script src="_/theme/lh-narrator.js?v=7839e42ad7"></script>
+    <script src="_/theme/lh-toon.js?v=da867add22"></script>
     <!-- 3D lab (admins only): loaded by lh-3d-boot.js the first time a 3D picture is drawn -->
     <script>window.LH3D_FILES = {
       'three-lh.js': '_/theme/three-lh.js?v=ebe34463a8',

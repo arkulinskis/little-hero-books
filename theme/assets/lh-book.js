@@ -274,14 +274,15 @@
     var canRec = !!opts.record && LH.canRecord() && !!opts.onVoiceSave;
     var paintOn = UI.store.get('painted', true) !== false;
     var canSpeak = 'speechSynthesis' in window;
+    var narrator = !!(LH.narrator && LH.narrator.has(book));
     el.innerHTML = '<div class="rd' + (night ? ' rd-night' : '') + '"><button type="button" class="rd-exit" data-rd="full" hidden>' + UI.icon('shrink') + '<span>Exit full screen</span></button>' +
       '<div data-rd-ask></div><div data-rd-crayons></div><div data-rd-rec></div><div class="rd-stage"><button class="rd-nav prev" data-rd="prev" aria-label="Previous page">' + UI.icon('back') + '</button>' +
       '<div class="rd-book" data-rd-book></div><button class="rd-nav next" data-rd="next" aria-label="Next page">' + UI.icon('arrow') + '</button></div>' +
       '<div class="rd-bar"><div class="rd-dots" data-rd-dots></div><div class="rd-tools">' +
-      (canSpeak || canRec || Object.keys(voice).length ? '<button class="ui-btn sm" data-rd="speak">' + UI.icon('chat') + '<span>Read to me</span></button>' : '') +
+      (canSpeak || canRec || narrator || Object.keys(voice).length ? '<button class="ui-btn sm" data-rd="speak">' + UI.icon('chat') + '<span>Read to me</span></button>' : '') +
       (canRec ? '<button class="ui-btn sm" data-rd="rec" aria-pressed="false">' + UI.icon('mic') + '<span>Record my voice</span></button>' : '') +
       '<button class="ui-btn sm' + (night ? ' on' : '') + '" data-rd="night" aria-pressed="' + night + '">' + UI.icon('moon') + '<span>Bedtime</span></button>' +
-      ((canSpeak || Object.keys(voice).length) ? '<button class="ui-btn sm" data-rd="listen"' + (night ? '' : ' hidden') + '>' + UI.icon('volume') + '<span>Just listen</span></button>' : '') +
+      ((canSpeak || narrator || Object.keys(voice).length) ? '<button class="ui-btn sm" data-rd="listen"' + (night ? '' : ' hidden') + '>' + UI.icon('volume') + '<span>Just listen</span></button>' : '') +
       (window.ArkMusic ? '<button class="ui-btn sm' + (LH.music.on() ? ' on' : '') + '" data-rd="music" aria-pressed="' + LH.music.on() + '">' + UI.icon('music') + '<span>Music</span></button>' : '') +
       '<button class="ui-btn sm' + (paintOn ? ' on' : '') + '" data-rd="paint" aria-pressed="' + paintOn + '"' + (LH.hasPaint(book) ? '' : ' hidden') + '>' + UI.icon('palette') + '<span>Painted</span></button>' +
       (opts.colour === false ? '' : '<button class="ui-btn sm" data-rd="colour">' + UI.icon('brush') + '<span>Colour me in</span></button>') +
@@ -339,22 +340,62 @@
       draw(dir);
     }
 
-    /* ---- reading aloud: the recorded voice where there is one, the speech voice elsewhere */
+    /* ---- reading aloud: the family's own recording where there is one, else the storyteller (lh-narrator.js,
+       library stories), else the device's speech voice */
     function speak() {
       var mine = at;
       stopAudio();
       try { speechSynthesis.cancel(); } catch (e) {}
       LH.music.duck(true);
       var next = function () { if (reading && mine === at) { if (at < pages.length - 1) setTimeout(function () { if (reading && mine === at) go(at + 1); }, night ? 1800 : 900); else listenEnd(); } };
-      if (voice[at]) playVoice(at, next, function () { if (reading && mine === at) synth(mine, next); });
+      var fallback = function () { if (reading && mine === at) synth(mine, next); };
+      if (voice[at]) playVoice(at, next, fallback);
+      else if (narrating(at)) narrate(at, next, fallback);
       else synth(at, next);
       if (voice[at + 1] && !LH.media.has(voiceSrc(at + 1))) LH.media.load(voiceSrc(at + 1)).catch(function () {});  // the next page's voice, ready
+      else if (!voice[at + 1] && narrating(at + 1)) { var w = LH.narrator.steps(book, pages[at + 1]); if (w) w.catch(function () {}); }
+    }
+    function narrating(p) { return !!(LH.narrator && pages[p] && LH.narrator.can(book, pages[p])); }
+    /* The storyteller: steps are whole clips (one blob each) and, now and then, words the device voice says (a name
+       with no recording, a dedication people wrote). */
+    function narrate(p, next, onFail) {
+      var mine = playId, run = LH.narrator.steps(book, pages[p]);
+      if (!run) return onFail();
+      playing = 'narrator';
+      run.then(function (steps) {
+        var i = 0;
+        var step = function () {
+          if (mine !== playId || !alive) return;
+          if (i >= steps.length) { playing = null; playSrc = ''; return next(); }
+          var s = steps[i++];
+          if (s.speak) return say(s.speak, step);
+          audio.onended = step;
+          audio.onerror = function () { if (mine === playId) { playing = null; onFail(); } };
+          audio.src = s.url; playSrc = s.url;
+          try { audio.preservesPitch = audio.webkitPreservesPitch = true; } catch (e) {}
+          audio.playbackRate = night ? 0.92 : 1;  // a touch slower at bedtime
+          var pr = audio.play();
+          if (pr && pr.catch) pr.catch(function (e) { if (e && e.name === 'AbortError') return; if (mine === playId) { playing = null; onFail(); } });
+        };
+        if (!audio) { audio = new Audio(); audio.preload = 'auto'; }
+        step();
+      }, function () { if (mine === playId) { playing = null; onFail(); } });
+    }
+    function say(text, done) {
+      if (!canSpeak) return done();
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.rate = night ? .8 : .9; u.pitch = night ? 1 : 1.08; if (LH.speechLang) u.lang = LH.speechLang();
+        u.onend = done; u.onerror = done;
+        speechSynthesis.speak(u);
+      } catch (e) { done(); }
     }
     function synth(p, next) {
       if (!canSpeak) { setTimeout(next, 1500); return; }
       try {
         var u = new SpeechSynthesisUtterance(LH.pageSpeech(book, pages[p]));
         u.rate = night ? .8 : .9; u.pitch = night ? 1 : 1.08;  // slower and calmer at bedtime
+        if (LH.speechLang) u.lang = LH.speechLang();  // the reading voice speaks the visitor's language
         LH.lastUtterance = { rate: u.rate, pitch: u.pitch, text: u.text };  // for the UI tests
         u.onend = next;
         speechSynthesis.speak(u);
@@ -395,7 +436,6 @@
       askEl.innerHTML = ask ? '<div class="rd-ask" role="group" aria-label="Bedtime reading">' + UI.icon('moon') + '<span>Bedtime? Dim the pages for a calm story.</span>' +
         '<button type="button" class="ui-btn sm primary" data-rd="night-yes">Dim the pages</button><button type="button" class="ui-btn sm ghost" data-rd="night-no">Not tonight</button></div>' : '';
     }
-        if (LH.speechLang) u.lang = LH.speechLang();  // the reading voice speaks the visitor's language
     /* ---- Just listen: reads to the end on an almost black screen; then dark, and the screen may sleep */
     function drawDark() {
       if (!darkEl) return;
@@ -468,6 +508,7 @@
         audio.onended = function () { playing = null; playSrc = ''; if (recMode) drawRec(); if (onEnd) onEnd(); };
         audio.onerror = function () { playing = null; playSrc = ''; if (onFail) onFail(); };
         audio.src = u;
+        audio.playbackRate = 1;
         var pr = audio.play();
         if (pr && pr.catch) pr.catch(function (e) { if (e && e.name === 'AbortError') return; playing = null; playSrc = ''; if (onFail) onFail(); });
       };

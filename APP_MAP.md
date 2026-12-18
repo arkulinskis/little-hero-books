@@ -53,6 +53,9 @@ around them with an offset instead of whole files.
 - **Page words in the paint prompt** (2026-12-08): `Painting.page_words` + `prompt_for(book, style, page)` send each
   page's story text with the drawing, after the hero and rules; needs Image Enhancer's 1500-character limit (branch
   `longer-prompts` there). Details in the guide's "Paint this book".
+- **Storyteller voice** (2026-12-18): library stories are read by a recorded AI narrator: data `theme/assets/lh-narration.js`
+  (generated), player `theme/assets/lh-narrator.js`, reader hook `narrate()` in lh-book.js; recording tools in `tools/narrate/`
+  (narrate.py in the IndexTTS venv, check.py, publish.py -> R2 vo/lhb/). Details in the guide's "Storyteller voice".
 <!-- /NOTES -->
 
 ## Pages (`client_code/router.py`)

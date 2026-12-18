@@ -215,6 +215,38 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
   `document.querySelector('.rd').parentNode.lhReader` (voice(), audio(), playing(), playingSrc(), at(), full(), setFull()).
 - Not verified here: a real iPhone/Safari recording and playback (MediaRecorder MP4/AAC is expected there).
 
+## Storyteller voice (2026-12-18, the user's ask: "the voice is too robotic")
+- **What:** "Read to me" in library stories plays an expressive AI narrator (IndexTTS-2.5, local GPU, timbre from
+  `tools/narrate/voice.wav` = Kokoro af_heart). Order per page: the family's own recording > storyteller > device voice.
+  Stories people write, a dedication people typed and names with no clip use the device voice (as a step inside the page).
+- **How the name gets in:** `tools/narrate/narrate.py` (runs in `C:/Users/arkvi/AI/indextts/.venv`) fills each page for
+  she/he/they with the stand-in name "Kit", records every sentence on its own with a mood from its words (`mood()`:
+  warm, excited, curious, surprised, scared, sad, cross, sleepy, joyful), finds "Kit" with torchaudio's MMS forced aligner
+  (CPU: on the 8 GB card it slows IndexTTS 4x) and cuts at the quietest point. A page = pieces `[hash, "m", hash, ...]`.
+  Names (`tools/narrate/names.txt`, ~700) are recorded in a carrier sentence and cut into three clips: m (medial),
+  p (possessive "Mila's"), f (end of sentence). Sentences shared by she/he/they are recorded once (cache by text+mood+seed).
+- **Files:** audio in `Documents/CLAUDE/little-hero-books-narration` (pieces/, names/, units/, manifest.json, names.json),
+  NOT in the repo. `tools/narrate/publish.py` copies them to `APP_MAKER/media/public/vo/lhb*/`, uploads to R2
+  (`vo/lhb/<hash>.mp3`, `vo/lhb-names/<sha1('lhb:'+name)[:16]>.mp3`, immutable) and writes `theme/assets/lh-narration.js`
+  (`LH.NARRATION`: pieces per story/page/pronoun, `lens` per page, name clip offsets by hash only, never plain names).
+- **Browser:** `theme/assets/lh-narrator.js` (`LH.narrator.steps(book, page)`) downloads pieces + name clip, joins them
+  with 8 ms crossfades into one WAV blob; the reader's `narrate()` in lh-book.js plays the steps (0.92x at Bedtime).
+  A page whose template length differs from `lens` (edited text) falls back to the device voice until re-recorded.
+- **After editing story text or adding stories:** `narrate.py pages` (only changed pages record), then
+  `python tools/narrate/check.py --name Mila --pron she [--only key] [--reseed]` (faster-whisper listens back;
+  --reseed re-takes bad pages), then `python tools/narrate/publish.py` and push. New names: add to names.txt,
+  `narrate.py names`, publish. Browser test: `node tools/narrate/test_narrator.mjs bears Mila` (local files, no R2).
+- **Narrator Recorder (tray app, the user's ask 2026-12-18):** `tools/narrate/tray.pyw` (pythonw, pystray) runs the queue
+  `OUT/queue.json` (default jobs: pages, names, check --reseed, pages) one job at a time at below-normal priority; menu
+  shows progress (`OUT/progress.json` from narrate.py) + Pause/Resume/Stop/Start, "Look for new stories and names" (queues
+  the default jobs again), logs (`OUT/tray.log`, `OUT/job-N.log`), "Start with Windows" (Startup shortcut, on by default).
+  Pause/Stop reach the job via `OUT/control.json` (checked before every sentence; stop = exit code 3, job back to waiting).
+  Your choice lives in `OUT/tray.json`; Quit keeps it, so a reboot resumes. Restart ends leftover narrate/check processes.
+  Add jobs by editing queue.json ({"label","py":"tts"|"main","script","args"}). Languages: IndexTTS-2.5 = English + Chinese
+  only, other languages need another engine wired into narrate.py first.
+- **Privacy:** legal kit 2026-12-18 (provider `arkvital_media_narrator`): the name clip is fetched by a code made from the
+  first name. IndexTTS-2.5 = bilibili Model Use License (commercial OK under 100M MAU / RMB 1B revenue).
+
 ## Paint this book (2026-11-08)
 
 - **What:** every picture of a book repainted by Image Enhancer (the user's own service: github.com/arkulinskis/
