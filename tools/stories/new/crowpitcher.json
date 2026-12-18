@@ -1,0 +1,34 @@
+{
+ "key": "crowpitcher",
+ "order": 10,
+ "title": "{name} and the Thirsty Crow",
+ "plain": "The Crow and the Pitcher",
+ "source": "Retold from Aesop’s fable “The Crow and the Pitcher”, in the public domain.",
+ "blurb": "A thirsty crow, a deep tin pail, and a clever idea, one pebble at a time.",
+ "color": "#4ea8f5",
+ "pages": [
+  "It was the hottest day of the whole summer. The flowers drooped, the grass was dry and crunchy, and {name} was fanning {his} face with a big green leaf. Even the bees were too hot to buzz.",
+  "By the garden fence sat a little black Crow with her beak wide open. “Caw,” she croaked in a tiny, dry voice. “I’m so thirsty, and I have flown all morning looking for water.”",
+  "{name} looked all around the garden. Next to the gate stood a tall tin pail. {He} peeked inside. Right at the very bottom was a little puddle of cool, clear water. “Look, Crow!” {he} called.",
+  "Crow hopped up onto the rim and pushed her beak down, down, down. But the water was too low. She stretched her neck. She stood on tiptoe. Her beak still couldn’t reach. “Oh dear,” she sighed.",
+  "“We could tip the pail over,” said {name}. They pushed and pulled together, but the pail was too heavy and too wobbly. If it fell, all the water would spill. So they both sat down to think.",
+  "Then {name} spotted a heap of smooth pebbles by the path. Crow’s eyes twinkled. “I have an idea!” she said. She picked up a pebble in her beak and dropped it into the pail. Plop!",
+  "“Let me help!” said {name}. {He} handed Crow pebble after pebble, and Crow dropped them in, one at a time. Plop, plop, plop! They counted together: one, two, three… all the way to twenty.",
+  "Little by little, the water crept up, higher and higher, until it was nearly at the top. Crow dipped her beak in and drank and drank. “Ahhh!” she said. “That is the best water in the whole world.”",
+  "Then {name} filled a wide bowl with water and set it in the shade, so every thirsty bird could have a drink. “Little by little does the trick,” said Crow, and she gave {name} a happy wink."
+ ],
+ "scenes": {
+  "cover": [["garden", {"house": false}], ["tree", 860, 560, 1.1], ["bucket", 620, 690, 2], ["duck", 620, 572, 0.75, {"c": "#3A3355", "flip": true}], ["stone", 760, 680, 1.6], ["stone", 800, 670, 1.28], ["stone", 780, 690, 1.44], ["sparkles", 620, 480, 90, 6, 12], ["hero", {"x": 330, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["garden", {}], ["bush", 820, 600, 1.1], ["flower", 700, 680, "#FF8FB8", 1], ["flower", 880, 690, "#FFFFFF", 1], ["bee", 760, 470, 1.2], ["txt", 600, 300, 52, "PHEW!", "#FFFFFF", -6], ["hero", {"x": 440, "y": 690, "s": 0.9, "pose": "walk", "mood": "oops"}]],
+   [["garden", {"house": false}], ["bush", 140, 600, 1], ["duck", 680, 690, 0.85, {"c": "#3A3355", "flip": true, "mood": "wow"}], ["speech", 690, 250, 320, 70, "Caw! So thirsty!", 680], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy"}]],
+   [["garden", {"house": false}], ["tree", 900, 560, 1], ["bucket", 640, 680, 1.6], ["duck", 820, 690, 0.7, {"c": "#3A3355", "flip": true}], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["garden", {"house": false}], ["bucket", 560, 680, 1.7], ["duck", 560, 580, 0.65, {"c": "#3A3355"}], ["txt", 600, 330, 44, "Oh dear…", "#FFFFFF", -4], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "shrug", "mood": "oops"}]],
+   [["garden", {"house": false}], ["bush", 880, 600, 1], ["bucket", 520, 680, 1.7], ["duck", 720, 690, 0.7, {"c": "#3A3355", "flip": true, "mood": "wow"}], ["txt", 520, 360, 48, "WOBBLE!", "#FFC93C", -8], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "reach", "mood": "oops"}]],
+   [["garden", {"house": false}], ["stone", 140, 690, 1.76], ["stone", 190, 676, 1.44], ["stone", 170, 700, 1.6], ["stone", 230, 694, 1.28], ["bucket", 660, 680, 1.6], ["duck", 660, 586, 0.62, {"c": "#3A3355", "flip": true}], ["stone", 640, 470, 0.5], ["txt", 760, 360, 50, "PLOP!", "#FFC93C", 6], ["hero", {"x": 400, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["garden", {"house": false}], ["stone", 220, 690, 1.76], ["stone", 270, 676, 1.44], ["stone", 250, 700, 1.6], ["bucket", 620, 680, 1.6], ["duck", 620, 586, 0.62, {"c": "#3A3355", "flip": true}], ["txt", 620, 300, 46, "1, 2, 3…", "#FFFFFF", -4], ["hero", {"x": 440, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]],
+   [["garden", {"house": false}], ["bucket", 580, 680, 1.6], ["duck", 580, 586, 0.62, {"c": "#3A3355"}], ["splash", 640, 560, 0.6], ["sparkles", 580, 470, 100, 6, 23], ["txt", 760, 330, 52, "AHHH!", "#FFFFFF", 6], ["hero", {"x": 320, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["garden", {}], ["tree", 780, 560, 1.1], ["bowl", 640, 690, 1.5, "#4EA8F5", {"full": false}], ["duck", 760, 690, 0.75, {"c": "#3A3355", "flip": true}], ["bird", 560, 200, 1], ["bird", 640, 160, 0.8], ["bird", 900, 230, 0.7], ["hearts", 600, 330, 2], ["hero", {"x": 420, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

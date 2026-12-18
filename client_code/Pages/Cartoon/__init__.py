@@ -73,7 +73,7 @@ class Cartoon(CartoonTemplate):
         self._id, self._mine = c["id"], bool(c["mine"])
         self._saving = bool(c.get("saving"))
         book = books.as_book(r["story"], c["hero"], id=c["id"], dedication=c.get("dedication") or "",
-                             voice=c.get("voice") or {}, voiceBase=voice_base())
+                             voice=c.get("voice") or {}, voiceBase=voice_base(), look3d=c.get("look3d") is not False)
         self.book_link.url = router.href("book", c["id"])
         self.copy_link.visible = not self._mine
         self.copy_link.url = router.href("studio", "copy", c["hero"]["id"])
@@ -92,7 +92,7 @@ class Cartoon(CartoonTemplate):
             self._fail("This one is still wrapped", "Open the present first: the cartoon is inside it.", go="present")
             return
         book = books.as_book(r["story"], b["hero"], dedication=b.get("dedication") or "", voice=b.get("voice") or {},
-                             voiceBase=voice_base())
+                             voiceBase=voice_base(), look3d=b.get("look3d") is not False)
         self.back_cartoons.visible, self.back_book.visible = False, True
         state.set_attr(self.back_link, "href", router.href("read", key))
         self.book_link.url = router.href("read", key)
@@ -116,6 +116,9 @@ class Cartoon(CartoonTemplate):
         self.director.visible = self._mine
         self.stage_area.classes["solo"] = not self._mine
         self.video_button.visible = lh.can_make_video()
+        # 2026-12-18: making a video needs a free account; visitors see the button greyed
+        self.video_button.enabled = bool(state.me())
+        self.video_button.tooltip = "" if state.me() else "Sign up free to make a video of this cartoon"
         hero = book["hero"]["name"]
         if self._mine and book.get("voice"):
             sound = "%s hears your recorded voice where you recorded a page, and the device’s reading voice elsewhere." % hero

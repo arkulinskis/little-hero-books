@@ -5,7 +5,7 @@ from ... import books, router, state
 
 
 class Library(LibraryTemplate):
-    """#library, #library/<heroRef>: the nineteen stories (in season, The Night Before Christmas first) (and, signed in, the ones you wrote). The "Starring" strip redraws every cover with the chosen
+    """#library, #library/<heroRef>: every library story (in season, The Night Before Christmas first) (and, signed in, the ones you wrote). The "Starring" strip redraws every cover with the chosen
     hero: one of yours, your unsaved studio draft, an example hero, or nobody (the generic "your hero here" book).
     Read a story (#story/<key>/<heroRef>) or make it into a book on your shelf."""
 

@@ -1,20 +1,22 @@
 <anvil-form layout="Little_Hero_App.Layouts.Shell" prop:active="landing">
   <anvil-block slot="content">
-    <div class="page-landing">
+    <div class="page-landing" anvil:dom-node="page">
       <section class="lp-hero">
+        <div class="lp-snow" aria-hidden="true"></div>
         <div class="ui-wrap">
           <div>
-            <h1>Classic bedtime stories, <em>starring your child</em></h1>
-            <p class="lp-lead">Build a cartoon look-alike of your little one, from curls to freckles. Then watch them step into <span anvil:dom-node="count_lead">nineteen</span> stories (or one you write yourself), and download each book as a PDF to read, print, colour in or share.</p>
+            <div class="eyebrow lp-eyebrow" anvil:dom-node="eyebrow"></div>
+            <h1 anvil:dom-node="hero_h1">Classic bedtime stories, <em>starring your child</em></h1>
+            <p class="lp-lead" anvil:dom-node="hero_lead"></p>
             <div class="lp-cta" anvil:name="guest_cta">
-              <a href="#studio" class="ui-btn primary lg"><i class="ic ic-wand"></i>Design your hero</a>
-              <a href="#library" class="ui-btn lg sun">Browse the stories</a>
+              <a href="#story/bears" class="ui-btn primary lg" anvil:dom-node="read_cta"><i class="ic ic-book"></i><span anvil:dom-node="read_cta_text">Read a story now</span></a>
+              <a href="#auth/signup" class="ui-btn lg sun"><i class="ic ic-wand"></i>Make your child the hero</a>
             </div>
             <div class="lp-cta" anvil:name="member_cta">
               <a href="#home" class="ui-btn primary lg">Open my bookshelf <i class="ic ic-arrow"></i></a>
               <a href="#library" class="ui-btn lg sun">The stories</a>
             </div>
-            <p class="small muted lp-signup" anvil:name="signup_note">No sign-up needed to try. <a href="#auth/signup"><b>Create a free account</b></a> to keep a bookshelf.</p>
+            <p class="small muted lp-signup" anvil:name="signup_note">Reading is open to everyone. <a href="#auth/signup"><b>A free account</b></a> lets you design your child’s hero, keep a bookshelf, download PDFs and make cartoons.</p>
             <div class="lp-proof">
               <span><i class="ic ic-check"></i>Free</span>
               <span><i class="ic ic-check"></i>No photos needed</span>
@@ -26,7 +28,7 @@
               <div class="l"><div class="pic">
                   <anvil-component type="Little_Hero_App.Components.Scene" name="art_scene" prop:story_key="bears" prop:page="3" prop:align="right"></anvil-component>
                 </div></div>
-              <div class="r"><p anvil:dom-node="art_text"></p><div class="num">4</div></div>
+              <div class="r"><p anvil:dom-node="art_text"></p><div class="num" anvil:dom-node="art_num">4</div></div>
             </div>
             <div class="lpx-sticker s1">
               <span class="face"><anvil-component type="Little_Hero_App.Components.Avatar" name="art_face" prop:crop="head"></anvil-component></span>
@@ -38,6 +40,14 @@
         </div>
       </section>
     
+      <section aria-labelledby="lp-feat-h" class="lp-section lp-featured">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2 id="lp-feat-h" anvil:dom-node="featured_head">Jump into a story</h2><p anvil:dom-node="featured_sub"></p></div>
+          <anvil-component type="RepeatingPanel" name="featured_panel" prop:item_template="Little_Hero_App.Items.FeatureStory" prop:role='["lp-feats"]'></anvil-component>
+          <div class="lp-feat-more"><a href="#library" class="ui-btn"><i class="ic ic-book"></i><span anvil:dom-node="all_link">See every story</span></a> <a href="#cartoons" class="ui-btn sun"><i class="ic ic-film"></i>Watch a cartoon</a></div>
+        </div>
+      </section>
+
       <section aria-labelledby="lp-gift-h" class="lp-gift" anvil:name="gift_strip">
         <div class="ui-wrap">
           <div class="lp-gift-in">
@@ -90,7 +100,7 @@
     
       <section class="lp-section">
         <div class="ui-wrap">
-          <div class="lp-head"><h2><span anvil:dom-node="count_head">Nineteen</span> stories, one little hero</h2><p>Tap a face to change who stars in the whole library.</p></div>
+          <div class="lp-head"><h2><span anvil:dom-node="count_head">All the</span> stories, one little hero</h2><p>Tap a face to change who stars in the whole library.</p></div>
           <anvil-component type="RepeatingPanel" name="shelf_panel" prop:item_template="Little_Hero_App.Items.ShelfCover" prop:role='["lp-shelf"]'></anvil-component>
           <div class="lp-plank"></div>
           <anvil-component type="Timer" name="pal_timer" prop:interval="4.2"></anvil-component>
@@ -103,7 +113,7 @@
           <div class="lp-head"><h2>Little touches, big smiles</h2></div>
           <div class="ui-grid lp-feats">
             <div class="ui-card lp-feature"><i class="ic ic-wand"></i><h3>A hero studio</h3><p anvil:dom-node="studio_feat">30 hairstyles, 20 skin tones, 16 face shapes, hijab, patka and kippah, 15 kinds of glasses, capes and crowns. “Surprise me” for wild ideas.</p></div>
-            <div class="ui-card lp-feature"><i class="ic ic-book"></i><h3><span anvil:dom-node="count_feat">19</span> stories, or write your own</h3><p>Classic tales retold short and kind, three brand-new ones, The Night Before Christmas, and a page for writing your own: start blank or change any story, then pick a picture for every page.</p></div>
+            <div class="ui-card lp-feature"><i class="ic ic-book"></i><h3><span anvil:dom-node="count_feat">19</span> stories, or write your own</h3><p>Classic tales from Aesop, the Grimms, Andersen and folk tales from around the world, retold short and kind, plus brand-new ones and Christmas stories. Or write your own: start blank or change any story.</p></div>
             <div class="ui-card lp-feature"><i class="ic ic-download"></i><h3>A real PDF book</h3><p>Cover, dedication page, the story and “The End”, made right in your browser. Print-ready with bleed for photo-book printers.</p></div>
             <div class="ui-card lp-feature"><i class="ic ic-brush"></i><h3>Colour me in</h3><p>Every book also comes as an outline colouring book: colour the pages on screen, or print them for the crayons.</p></div>
             <div class="ui-card lp-feature"><i class="ic ic-volume"></i><h3>Read to me</h3><p>The app reads each page aloud and turns the pages by itself. Lovely for wind-down time.</p></div>
@@ -137,7 +147,7 @@
             <details><summary>Can I write my own story?</summary><p>Yes. Open “Write” to start from a blank page, or take any story from the library and change the words, the pictures and the number of pages. Your hero steps into every picture you choose, and your stories stay private to you. Make one into a book to read it aloud, print it or share it with family.</p></details>
             <details><summary>Can I give it as a gift?</summary><p>Yes, and it can’t arrive late. On your book’s page press Gift it, pick the wrapping paper, who it’s from and the day it opens (Christmas Eve, Christmas Day, any day, or straight away). The book’s family link then shows a wrapped present that counts the sleeps, and on the day your child taps the bow to unwrap it. Save the gift card with its QR code to print and put under the tree. Grown-ups can peek inside first to check the spelling and the likeness.</p></details>
             <details><summary>Who can see my child’s name and cartoon?</summary><p>Only you, when you’re signed in. If you make a family link for a book, people with that link can see that one book. You can turn the link off any time.</p></details>
-            <details><summary>Can I try it before signing up?</summary><p>Yes! Open the hero studio and read any story with your hero straight away. A free account lets you keep heroes, fill a bookshelf and download PDFs.</p></details>
+            <details><summary>Can I try it before signing up?</summary><p>Yes! Every story can be read, listened to and watched as a cartoon with an example hero, no account needed. A free account lets you design your own child’s hero, keep a bookshelf, download PDFs, record your voice and have books painted.</p></details>
           </div>
         </div>
       </section>
@@ -145,8 +155,8 @@
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-band">
-            <div><h2>Tonight’s story could star them</h2><p>Make a hero in a minute. No sign-up needed to try.</p></div>
-            <a href="#studio" class="ui-btn lg" anvil:name="band_link"><i class="ic ic-wand"></i>Design your hero</a>
+            <div><h2>Tonight’s story could star them</h2><p>A free account, then a hero in about a minute.</p></div>
+            <a href="#auth/signup" class="ui-btn lg" anvil:name="band_link"><i class="ic ic-wand"></i>Design your hero</a>
           </div>
         </div>
       </section>

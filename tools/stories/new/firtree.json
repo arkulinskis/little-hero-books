@@ -1,0 +1,35 @@
+{
+ "key": "firtree",
+ "order": 35,
+ "title": "{name} and the Little Fir Tree",
+ "plain": "The Fir Tree",
+ "source": "Retold from “The Fir Tree” by Hans Christian Andersen (1844), in the public domain. This version has a new, happy ending.",
+ "blurb": "A little fir tree longs to be a Christmas tree. Then it gets to be one, and so much more.",
+ "color": "#3e9e58",
+ "season": "christmas",
+ "pages": [
+  "At the edge of the forest grew a little fir tree. All around it stood big tall trees, and the little fir tree wished and wished to be big too. {name} came to visit it every day. “Don’t be in such a hurry,” {name} told it. “Enjoy the sunshine and the fresh air!”",
+  "But the little tree would not listen. When a hare came bounding by and jumped right over its top, it sighed and shook its needles. {name} measured it against {his} own nose. “Look! You have grown a whole finger taller since spring.”",
+  "In winter, a wise old owl told the little tree stories. “I have peeked through windows in the town,” he hooted. “I have seen fir trees standing in warm rooms, covered in lights and shiny balls and sweets!” The little fir tree trembled. “Oh, I wish that could be me!”",
+  "Just before Christmas, {name} and Dad came with a spade and a big red pot. “Not with an axe,” said {name}. “With its roots, so it can keep on growing.” They dug ever so gently, set the little tree on the old red sledge and pulled it home through the snow.",
+  "What a fuss there was! {name} hung up shiny balls, paper stars and little red apples. Dad climbed the ladder, and {name} passed him the golden star for the very top. The little fir tree stood perfectly still. It hardly dared to breathe.",
+  "On Christmas Eve, the lights twinkled and everyone sang. Presents were piled up underneath, and {name} told the tree a bedtime story about a little fir tree who wanted to be big. It was the happiest night of the little tree’s life.",
+  "After Christmas, the decorations went back into their box, and the tree went into the shed. It was dark and quiet, and the tree felt quite forgotten. But every day {name} came with a watering can. “Not long now,” {he} whispered. “Just wait until spring.”",
+  "When the snow melted, {name} and Dad carried the little fir tree into the garden and planted it in the sunniest spot. Birds came to sit on its branches, the sun warmed its needles, and the little tree stretched, and stretched, and stretched.",
+  "It grew taller than {name}, then taller than Dad, then taller than the garden shed. And every Christmas, {name} hung lights in its branches and seeds for the birds, and the fir tree glowed in the snow, the happiest tree in the whole wide world."
+ ],
+ "scenes": {
+  "cover": [["sky", "#2E2A63"], ["moonBig", 160, 120, 46], ["skyDots", 0, 20, 1000, 330, 26, 5], ["hills", "#E9F1FA", "#F4F8FF"], ["house", 40, 560, 220, 160, {"wall": "#FFE1B0", "roof": "#C8372D", "lit": true}], ["xtree", 640, 690, 1.05, {"lit": true}], ["snowGround", 660], ["gifts", 820, 690, 0.8], ["snowfall", 40, 3], ["hero", {"x": 400, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["sky"], ["sun", 860, 100, 44], ["cloud", 360, 80, 0.8], ["hills", "#59B45E", "#6CC46A", -40], ["tree", 120, 600, 1.7, {"c": "#3E9E58"}], ["tree", 820, 600, 1.8, {"c": "#2F8A4E"}], ["tree", 960, 620, 1.5, {"c": "#3E9E58"}], ["xtree", 600, 640, 0.5], ["ground", 612, "#8ED37A"], ["flowers", 8, 640, 690, 11], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy"}]],
+   [["sky"], ["sun", 140, 100, 44], ["hills", "#59B45E", "#6CC46A", -40], ["tree", 880, 600, 1.8, {"c": "#2F8A4E"}], ["xtree", 560, 640, 0.5], ["ground", 612, "#8ED37A"], ["hare", 600, 370, 0.8, {"pose": "run"}], ["txt", 600, 230, 50, "BOING!", "#FFFFFF", -6], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "reach", "mood": "laugh"}]],
+   [["sky", "#DCE9F5"], ["cloud", 120, 100, 1], ["hills", "#E9F1FA", "#F4F8FF"], ["tree", 800, 610, 1.8, {"c": "#2F8A4E"}], ["owl", 860, 340, 0.9], ["xtree", 560, 650, 0.52], ["snowGround", 622], ["thought", 520, 170, {"$": [["xtree", 520, 210, 0.2, {"lit": true}]]}], ["snowfall", 34, 11], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "stand", "mood": "wow"}]],
+   [["sky", "#DCE9F5"], ["cloud", 600, 90, 1], ["hills", "#E9F1FA", "#F4F8FF"], ["tree", 100, 600, 1.6, {"c": "#2F8A4E"}], ["snowGround", 600], ["sleigh", 640, 690, 0.8], ["xtree", 650, 590, 0.42], ["per", "dad", 880, 690, 0.76, {"pose": "walk", "mood": "laugh", "flip": true}], ["snowfall", 30, 13], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "walk", "mood": "laugh"}]],
+   [["xRoom", {"window": [80, 80, 190, 160], "night": false}], ["xtree", 560, 690, 1.05], ["ladder", 720, 690, 300, -40], ["per", "dad", 760, 560, 0.66, {"pose": "reach", "mood": "laugh", "flip": true}], ["sparkles", 560, 230, 70, 6, 15], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "reach", "mood": "laugh"}]],
+   [["xRoom", {}], ["fireplace", 160, 620, 0.8], ["xtree", 560, 690, 1.05, {"lit": true}], ["gifts", 600, 690, 0.8], ["per", "mum", 820, 690, 0.72, {"pose": "cheer", "mood": "laugh", "flip": true}], ["per", "dad", 930, 690, 0.72, {"pose": "wave", "mood": "laugh", "flip": true}], ["txt", 760, 280, 40, "♪", "#FFFFFF"], ["txt", 860, 240, 40, "♫", "#FFFFFF"], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["room", {"wall": "#8F7A66", "floor": "#7A5A40", "dot": "#9E8A74", "window": [700, 80, 170, 140], "night": true, "curtain": "#A86B3A"}], ["xtree", 560, 690, 0.8], ["giftBox", 820, 690, 150, 90, "#C98B4E", "#A86B3A"], ["mouse", 760, 690, 0.6], ["wateringCan", 450, 600, 0.6], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "hold", "mood": "calm"}]],
+   [["garden", {}], ["xtree", 600, 660, 0.7], ["ground", 640, "#B9875A"], ["bird", 520, 300, 0.8], ["bird", 690, 260, 0.6], ["chick", 650, 520, 0.6], ["per", "dad", 820, 690, 0.76, {"pose": "cheer", "mood": "laugh", "flip": true}], ["wateringCan", 940, 690, 0.6], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["sky", "#2E2A63"], ["moonBig", 850, 110, 44], ["skyDots", 0, 20, 1000, 300, 22, 19], ["hills", "#E9F1FA", "#F4F8FF"], ["house", 30, 560, 220, 160, {"wall": "#FFE1B0", "roof": "#C8372D", "lit": true}], ["xtree", 620, 720, 1.45, {"lit": true}], ["snowGround", 660], ["per", "dad", 880, 690, 0.74, {"pose": "wave", "mood": "laugh", "flip": true}], ["chick", 470, 440, 0.5], ["snowfall", 30, 21], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

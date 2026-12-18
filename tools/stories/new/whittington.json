@@ -1,0 +1,756 @@
+{
+ "key": "whittington",
+ "order": 39,
+ "title": "{name} and Whittington’s Cat",
+ "plain": "Dick Whittington and His Cat",
+ "source": "Retold from the English folk tale “Dick Whittington and His Cat”, in the public domain.",
+ "blurb": "One penny, one cat, and a palace full of mice. What could possibly happen?",
+ "color": "#c8372d",
+ "pages": [
+  "{name} had heard that in the big city of London, the streets were paved with gold. So one morning, {he} packed a little bundle and set off down the long road, with one penny in {his} pocket and a song in {his} heart.",
+  "But when {name} got there, the streets were plain grey stones, and muddy ones too! Luckily, a kind merchant called Mr Fitzwarren gave {name} a job helping in his busy kitchen, and a little bed up in the attic.",
+  "There was just one problem. The attic was full of mice! They squeaked, they scampered and they tickled {name}’s toes all night long. So {name} spent {his} only penny on a stripy cat called Whiskers. By morning, every single mouse had packed its bags and moved out.",
+  "One day, Mr Fitzwarren’s ship was ready to sail to faraway lands. “Everyone may send something to sell,” he said. {name} had nothing but Whiskers, and {he} would never sell Whiskers. “Then come along as the cabin helper,” said the merchant kindly, “and bring her too.”",
+  "As the ship set off, all the church bells of London began to ring, and they seemed to sing: “Ding dong, come back, {name}! Lord Mayor of London you will be!” {name} laughed. “Me? Lord Mayor? Whatever next!” On the long voyage, Whiskers had three fluffy kittens.",
+  "At last they reached a faraway land, and the king and queen invited everyone to a feast. But as soon as the food was served, hundreds of mice came scampering across the table! They pinched the bread, nibbled the cheese and danced in the jelly. “Every day it’s the same,” sighed the queen.",
+  "“I know someone who can help,” said {name}, and {he} opened the basket. Out jumped Whiskers and her kittens. One look, one loud MEOW, and the mice ran out of the door, down the steps and far, far away. Not one was ever seen in that palace again.",
+  "“Such clever cats!” cried the king. “Would you sell us one?” {name} could never sell Whiskers, but the fluffiest kitten had already curled up in the queen’s lap. “She can stay, if she likes it here,” said {name}. The king was so happy that he gave {name} a chest full of gold.",
+  "When the ship came home, {name} shared the gold with everyone in the kitchen, and the cook baked an enormous cake. And when {name} grew up, the bells were right: Lord Mayor of London, three times! Whiskers sat on {his} lap at every single meeting."
+ ],
+ "scenes": {
+  "cover": [
+   [
+    "town",
+    {}
+   ],
+   [
+    "bell",
+    260,
+    180,
+    0.9
+   ],
+   [
+    "bell",
+    740,
+    160,
+    0.8
+   ],
+   [
+    "txt",
+    500,
+    140,
+    46,
+    "♪",
+    "#FFFFFF"
+   ],
+   [
+    "cat",
+    620,
+    690,
+    1.0,
+    {
+     "c": "#C9A483"
+    }
+   ],
+   [
+    "mouse",
+    880,
+    690,
+    0.8
+   ],
+   [
+    "sparkles",
+    620,
+    480,
+    90,
+    6,
+    3
+   ],
+   [
+    "hero",
+    {
+     "x": 380,
+     "y": 690,
+     "s": 0.95,
+     "pose": "cheer",
+     "mood": "laugh"
+    }
+   ]
+  ],
+  "pages": [
+   [
+    [
+     "lane",
+     {
+      "sunny": true,
+      "sd": 51
+     }
+    ],
+    [
+     "house",
+     830,
+     452,
+     60,
+     60,
+     {
+      "wall": "#FFD9E6",
+      "roof": "#4EA8F5"
+     }
+    ],
+    [
+     "house",
+     895,
+     448,
+     50,
+     70,
+     {
+      "wall": "#FFE7A8",
+      "roof": "#EF5A36"
+     }
+    ],
+    [
+     "txt",
+     870,
+     330,
+     30,
+     "London",
+     "#FFFFFF"
+    ],
+    [
+     "basket",
+     530,
+     590,
+     0.7
+    ],
+    [
+     "hero",
+     {
+      "x": 420,
+      "y": 690,
+      "s": 0.9,
+      "pose": "walk",
+      "mood": "happy"
+     }
+    ]
+   ],
+   [
+    [
+     "town",
+     {}
+    ],
+    [
+     "puddle",
+     300,
+     660,
+     120
+    ],
+    [
+     "puddle",
+     760,
+     620,
+     90
+    ],
+    [
+     "per",
+     "minister",
+     700,
+     690,
+     0.78,
+     {
+      "pose": "point",
+      "mood": "happy",
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     480,
+     200,
+     44,
+     "No gold?!",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "shrug",
+      "mood": "oops"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#C9B8A0",
+      "floor": "#A97A4E",
+      "dot": "#B8A58C",
+      "window": [
+       420,
+       70,
+       150,
+       130
+      ],
+      "night": true,
+      "curtain": "#8A5A3B"
+     }
+    ],
+    [
+     "bed",
+     230,
+     690,
+     300,
+     110,
+     "#A86B3A",
+     "#4EA8F5"
+    ],
+    [
+     "cat",
+     600,
+     690,
+     0.9,
+     {
+      "c": "#C9A483"
+     }
+    ],
+    [
+     "mouse",
+     820,
+     690,
+     0.6,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "mouse",
+     900,
+     680,
+     0.55,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "mouseHole",
+     960,
+     520,
+     1.2
+    ],
+    [
+     "txt",
+     800,
+     330,
+     44,
+     "MEOW!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 420,
+      "y": 690,
+      "s": 0.88,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "sky"
+    ],
+    [
+     "sun",
+     860,
+     100,
+     44
+    ],
+    [
+     "cloud",
+     140,
+     90,
+     0.8
+    ],
+    [
+     "waterFront",
+     430
+    ],
+    [
+     "ground",
+     600,
+     "#D9CDB8"
+    ],
+    [
+     "flagPole",
+     900,
+     600,
+     "#EF5A36"
+    ],
+    [
+     "giftBox",
+     760,
+     600,
+     110,
+     80,
+     "#C98B4E",
+     "#A86B3A"
+    ],
+    [
+     "sack",
+     840,
+     620,
+     0.5
+    ],
+    [
+     "per",
+     "minister",
+     640,
+     690,
+     0.76,
+     {
+      "pose": "wave",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "cat",
+     500,
+     690,
+     0.75,
+     {
+      "c": "#C9A483",
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "happy"
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#FFE2BC"
+    ],
+    [
+     "sun",
+     860,
+     100,
+     44
+    ],
+    [
+     "waterFront",
+     420
+    ],
+    [
+     "ground",
+     600,
+     "#D9CDB8"
+    ],
+    [
+     "bell",
+     200,
+     200,
+     0.9
+    ],
+    [
+     "bell",
+     500,
+     140,
+     1
+    ],
+    [
+     "bell",
+     800,
+     220,
+     0.85
+    ],
+    [
+     "txt",
+     360,
+     260,
+     40,
+     "DING!",
+     "#FFFFFF",
+     -8
+    ],
+    [
+     "txt",
+     650,
+     280,
+     40,
+     "DONG!",
+     "#FFFFFF",
+     8
+    ],
+    [
+     "cat",
+     600,
+     690,
+     0.7,
+     {
+      "c": "#C9A483"
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "shrug",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "feastRoom"
+    ],
+    [
+     "table",
+     560,
+     690,
+     600
+    ],
+    [
+     "loaf",
+     380,
+     572,
+     0.6
+    ],
+    [
+     "cheese",
+     520,
+     572,
+     0.9
+    ],
+    [
+     "jelly",
+     680,
+     572,
+     0.8
+    ],
+    [
+     "mouse",
+     450,
+     572,
+     0.55
+    ],
+    [
+     "mouse",
+     600,
+     572,
+     0.5,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "mouse",
+     760,
+     572,
+     0.55
+    ],
+    [
+     "per",
+     "queen",
+     900,
+     690,
+     0.76,
+     {
+      "pose": "shrug",
+      "mood": "oops",
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     560,
+     300,
+     44,
+     "squeak squeak!",
+     "#FFFFFF",
+     -4
+    ],
+    [
+     "hero",
+     {
+      "x": 180,
+      "y": 690,
+      "s": 0.9,
+      "pose": "point",
+      "mood": "wow"
+     }
+    ]
+   ],
+   [
+    [
+     "feastRoom"
+    ],
+    [
+     "table",
+     560,
+     690,
+     600
+    ],
+    [
+     "cheese",
+     520,
+     572,
+     0.9
+    ],
+    [
+     "cat",
+     600,
+     690,
+     0.95,
+     {
+      "c": "#C9A483",
+      "flip": true
+     }
+    ],
+    [
+     "cat",
+     470,
+     690,
+     0.45,
+     {
+      "c": "#C9A483",
+      "flip": true
+     }
+    ],
+    [
+     "cat",
+     740,
+     690,
+     0.45,
+     {
+      "c": "#F0A04B",
+      "flip": true
+     }
+    ],
+    [
+     "mouse",
+     900,
+     690,
+     0.5
+    ],
+    [
+     "mouse",
+     960,
+     670,
+     0.45
+    ],
+    [
+     "txt",
+     640,
+     280,
+     60,
+     "MEOW!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "basket",
+     360,
+     690,
+     0.8
+    ],
+    [
+     "hero",
+     {
+      "x": 220,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "chair",
+     700,
+     690,
+     1.3,
+     "#E9B53B"
+    ],
+    [
+     "per",
+     "queen",
+     700,
+     690,
+     0.76,
+     {
+      "pose": "sit",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "cat",
+     690,
+     600,
+     0.4,
+     {
+      "c": "#F0A04B"
+     }
+    ],
+    [
+     "per",
+     "king",
+     880,
+     690,
+     0.78,
+     {
+      "pose": "point",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "giftBox",
+     500,
+     690,
+     140,
+     90,
+     "#C98B4E",
+     "#E9B53B"
+    ],
+    [
+     "txt",
+     470,
+     560,
+     70,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     530,
+     550,
+     70,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "sparkles",
+     500,
+     560,
+     90,
+     7,
+     11
+    ],
+    [
+     "cat",
+     400,
+     690,
+     0.6,
+     {
+      "c": "#C9A483"
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 240,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "wow"
+     }
+    ]
+   ],
+   [
+    [
+     "town",
+     {}
+    ],
+    [
+     "bunting",
+     40,
+     -20,
+     1020
+    ],
+    [
+     "table",
+     600,
+     690,
+     360
+    ],
+    [
+     "cake",
+     600,
+     572,
+     1.2
+    ],
+    [
+     "per",
+     "dad",
+     820,
+     690,
+     0.74,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "per",
+     "minister",
+     940,
+     690,
+     0.7,
+     {
+      "pose": "wave",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "cat",
+     470,
+     690,
+     0.7,
+     {
+      "c": "#C9A483"
+     }
+    ],
+    [
+     "hearts",
+     600,
+     220,
+     3
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.92,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ]
+  ]
+ }
+}

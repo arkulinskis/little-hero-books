@@ -1,0 +1,36 @@
+{
+ "key": "jingle",
+ "order": 51,
+ "title": "{name} and the Reindeer Who Lost His Jingle",
+ "plain": "The Reindeer Who Lost His Jingle",
+ "source": "A brand-new story, written for Little Hero App.",
+ "blurb": "Clunk! A young reindeer’s bell has gone quiet on the night he flies with Santa.",
+ "color": "#b8743a",
+ "original": true,
+ "season": "christmas",
+ "pages": [
+  "One snowy afternoon, {name} was walking in the woods when a young reindeer with wobbly legs trotted out of the trees. Round his neck hung a shiny bell. He gave it a shake. Clunk. Just clunk. No jingle at all.",
+  "“I’m Twig,” said the reindeer, and his lip wobbled. “Tonight I pull Santa’s sleigh for the very first time. But my bell has lost its jingle! Reindeer bells have to jingle, so everyone knows that Santa is coming.”",
+  "“Don’t worry,” said {name}. “We will look for it together. Where did you hear it last?” Twig thought hard. “At the frozen pond!” So they hurried to the pond and listened. Creak went the ice. Whoo went the wind. But there was no jingle.",
+  "“Maybe on the big hill,” said Twig. They climbed to the very top, and {name} showed Twig how to slide down on his tummy. Wheee! Twig laughed so much that his antlers wobbled. But his bell still only went clunk.",
+  "{name} sat down in the snow to think. Then {he} picked up the bell and peeped inside. It was packed full of snow! “Twig,” said {name}, “did you fall in a snowdrift today?” Twig went pink. “I was practising my flying,” he said. “I crashed.”",
+  "{name} took off {his} mittens and held the cold bell in {his} warm hands. {He} breathed on it gently, huff, huff, huff, the way you warm your fingers on a frosty morning. Drip, went the snow. Drip, drip, drip.",
+  "“Now shake it!” said {name}. Twig shook his head, and the bell rang out loud and bright. Ting-a-ling-a-ling! Twig was so happy that he leapt into the air, and for a moment all four hooves left the ground.",
+  "That night, {name} pressed {his} nose to the window. Across the moon flew Santa’s sleigh, and at the very front, proudest of all, was a little reindeer with a shiny bell. Jingle, jingle, jingle, all the way across the sky.",
+  "On Christmas morning, {name} found hoofprints in the snow and a tiny note: “Thank you for finding my jingle. Love, Twig.” {name} smiled. Sometimes the thing we lost is not lost at all. It just needs a friend to help warm it up."
+ ],
+ "scenes": {
+  "cover": [["sky", "#DCE9F5"], ["cloud", 120, 110, 1], ["cloud", 640, 80, 0.9], ["hills", "#E9F1FA", "#F4F8FF"], ["tree", 90, 560, 1.1, {"c": "#2F7F4C"}], ["tree", 930, 540, 0.9, {"c": "#3E8E4E"}], ["snowfall", 22, 11], ["reindeer", 590, 690, 0.95, {}], ["bell", 650, 590, 0.5], ["sparkles", 650, 560, 90, 6, 13], ["hero", {"x": 300, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["sky", "#DCE9F5"], ["cloud", 160, 100, 0.9], ["cloud", 700, 90, 0.8], ["hills", "#E9F1FA", "#F4F8FF"], ["tree", 520, 560, 1.2, {"c": "#2F7F4C"}], ["tree", 900, 550, 1, {"c": "#3E8E4E"}], ["snowfall", 22, 15], ["reindeer", 640, 690, 0.9, {}], ["bell", 700, 600, 0.45], ["txt", 760, 420, 44, "clunk.", "#FFFFFF", -6], ["hero", {"x": 250, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["sky", "#DCE9F5"], ["cloud", 100, 100, 0.8], ["hills", "#E9F1FA", "#F4F8FF"], ["tree", 120, 560, 1, {"c": "#3E8E4E"}], ["snowfall", 18, 17], ["thought", 700, 140, {"$": [["sleigh", 690, 172, 0.3, {}]]}], ["reindeer", 560, 690, 0.95, {}], ["bell", 620, 586, 0.5], ["hero", {"x": 270, "y": 690, "s": 0.9, "pose": "hold", "mood": "oops"}]],
+   [["pondScene", {"season": "winter"}], ["snowfall", 16, 19], ["reindeer", 690, 680, 0.8, {}], ["bell", 740, 590, 0.4], ["txt", 520, 300, 40, "creak…", "#FFFFFF", -6], ["txt", 840, 230, 36, "whoo…", "#FFFFFF", 6], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "stand", "mood": "calm"}]],
+   [["sky", "#DCE9F5"], ["sun", 860, 100, 40], ["cloud", 160, 110, 0.8], ["hills", "#E9F1FA", "#F4F8FF", -40], ["tree", 900, 470, 0.8, {"c": "#3E8E4E"}], ["snowfall", 14, 21], ["reindeer", 260, 560, 0.65, {"fly": true}], ["txt", 520, 260, 56, "Wheee!", "#FFC93C", -8], ["hero", {"x": 600, "y": 680, "s": 0.88, "pose": "cheer", "mood": "laugh"}]],
+   [["sky", "#DCE9F5"], ["cloud", 140, 100, 0.8], ["cloud", 620, 70, 0.7], ["hills", "#E9F1FA", "#F4F8FF"], ["tree", 900, 550, 1, {"c": "#2F7F4C"}], ["reindeer", 680, 690, 0.85, {"flip": true}], ["bell", 470, 560, 0.9], ["snowfall", 10, 23], ["txt", 560, 330, 40, "Full of snow!", "#FFFFFF", -5], ["hero", {"x": 290, "y": 690, "s": 0.9, "pose": "hold", "mood": "wow"}]],
+   [["sky", "#DCE9F5"], ["cloud", 680, 90, 0.8], ["hills", "#E9F1FA", "#F4F8FF"], ["tree", 100, 560, 1, {"c": "#3E8E4E"}], ["reindeer", 700, 690, 0.85, {"flip": true}], ["bell", 450, 520, 0.8], ["splash", 450, 650, 0.6], ["txt", 470, 330, 38, "huff, huff", "#FFFFFF", -6], ["txt", 560, 610, 30, "drip!", "#7FC8F8", 6], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "hold", "mood": "calm"}]],
+   [["sky", "#DCE9F5"], ["sun", 860, 100, 40], ["cloud", 120, 110, 0.8], ["hills", "#E9F1FA", "#F4F8FF"], ["tree", 100, 560, 1, {"c": "#3E8E4E"}], ["reindeer", 620, 560, 0.85, {"fly": true}], ["bell", 690, 470, 0.5], ["sparkles", 680, 420, 160, 9, 25], ["txt", 560, 160, 52, "Ting-a-ling!", "#FFC93C", -6], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["room", {"wall": "#D9D0F2", "floor": "#B9875A", "dot": "#C5BCF5", "window": [90, 70, 500, 330], "night": true, "curtain": "#D8433A"}], ["skyDots", 100, 80, 580, 300, 12, 27], ["sleighTeam", 160, 330, 0.3, {}], ["txt", 470, 470, 40, "Jingle, jingle!", "#FFC93C", -5], ["hero", {"x": 780, "y": 690, "s": 0.92, "pose": "point", "mood": "wow", "flip": true, "look": {"outfit": "pyjamas"}}]],
+   [["xRoom", {"night": false, "window": [560, 70, 260, 200]}], ["reindeer", 700, 250, 0.3, {"fly": true}], ["xtree", 140, 690, 0.8, {"lit": true}], ["gifts", 300, 690, 0.45], ["speech", 360, 330, 300, 70, "Love, Twig", 440], ["bell", 650, 600, 0.6], ["sparkles", 650, 570, 60, 5, 29], ["hero", {"x": 520, "y": 690, "s": 0.92, "pose": "hold", "mood": "laugh", "look": {"outfit": "pyjamas"}}]]
+  ]
+ }
+}

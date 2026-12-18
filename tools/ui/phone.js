@@ -33,7 +33,7 @@
     type(inputs[0], 'Phone Tester'); type(inputs[1], 'phone' + Date.now() + '@example.com'); type(inputs[2], 'Hb-' + Math.random().toString(36).slice(2) + '-Kq7');
     const tick = $('.au-card input[type=checkbox]'); if (tick && !tick.checked) tick.click();
     $$('.anvil-role-btn-block button').find((b) => /Create account/.test(b.textContent)).click();
-    await until(() => location.hash === '#home' && window.UI_READY, 'signed in', 30000);
+    await until(() => /^#(home|studio\/new)$/.test(location.hash) && window.UI_READY, 'signed in', 30000);  // the studio gate remembers #studio/new
     for (const h of ['#home', '#library', '#studio/new', '#profile', '#story/bears/blank', '#write', '#write/new/bears']) await check(h);
     await check('#cartoons', () => $$('.tn-card').length);
     const ex = $('.tn-card').getAttribute('href');

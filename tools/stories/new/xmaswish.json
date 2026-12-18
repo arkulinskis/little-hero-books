@@ -1,0 +1,36 @@
+{
+ "key": "xmaswish",
+ "order": 52,
+ "title": "{name} and the Star for the Tree",
+ "plain": "The Star for the Tree",
+ "source": "A brand-new story, written for Little Hero App.",
+ "blurb": "The Christmas star has vanished, so your hero makes a brand-new one.",
+ "color": "#3e9e5e",
+ "original": true,
+ "season": "christmas",
+ "pages": [
+  "On the day before Christmas, {name} and {his} family decorated the tree. They hung shiny baubles, golden tinsel and twinkly lights. Then {name} opened the little box where the star always lived. It was empty!",
+  "“Where can it be?” said Grandma. {name} looked under the armchair. {He} looked behind the curtains and inside the toy box. Grandpa even looked in the biscuit tin. But the star was nowhere to be found, and the tree looked a little bit sad without it.",
+  "{name} thought for a moment. “If we can’t find our star,” {he} said, “we can make a new one!” {He} fetched card, glue, golden paper and a big pot of glitter. Grandma found some ribbon, and Grandpa found the scissors.",
+  "{name} drew a star with five points. Grandpa helped to cut it out, snip, snip, snip. Then {name} covered it in golden paper and drew a big smiley face in the middle. {He} added so much glitter that some landed on the cat’s nose. Achoo!",
+  "When the star was finished, {name} held it up and frowned. One point was long, one point was short, and one point was a little bit bent. “It’s wonky,” {he} said quietly. Grandma smiled. “The best stars are made with love. And this one is full of it.”",
+  "Grandpa held the ladder steady, and {name} climbed up, one step at a time. {He} reached out and put the star right on the very top of the tree. Everybody clapped. The wonky star sparkled in the lamplight, smiling its big smile.",
+  "That night, when the lamps were low, {name} looked out of the window. High in the dark sky, one real star twinkled brighter than all the rest. It looked down at the little golden star on the tree, and {name} was sure it smiled back.",
+  "On Christmas morning, the cat stretched and yawned in her basket, and there, tucked under her paws, was the old star! She had carried it off to keep her company. Everybody laughed. “Now we have two stars,” said {name}.",
+  "So {name} put the old star in the window, where it could twinkle at the sky, and the wonky star stayed on top of the tree. And every Christmas after that, {name}’s homemade star had the best place of all."
+ ],
+ "scenes": {
+  "cover": [["xRoom", {"window": [120, 70, 230, 180]}], ["starFriend", 270, 130, 26, {"mood": "happy"}], ["xtree", 760, 690, 0.92, {"lit": true}], ["starFriend", 760, 283, 38, {"mood": "happy"}], ["gifts", 590, 690, 0.5], ["cat", 900, 690, 0.5, {}], ["sparkles", 760, 290, 90, 6, 31], ["hero", {"x": 380, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["xRoom", {"window": [90, 70, 190, 160], "night": false}], ["xtree", 790, 700, 1.75, {"lit": true}], ["per", "grandma", 170, 690, 0.62, {"pose": "hold", "mood": "happy"}], ["giftBox", 500, 560, 90, 60, "#D8433A", "#FFD25E"], ["txt", 280, 370, 50, "Empty!", "#FFC93C", -6], ["hero", {"x": 380, "y": 690, "s": 0.92, "pose": "hold", "mood": "wow"}]],
+   [["xRoom", {"window": [460, 70, 190, 160], "night": false}], ["xtree", 880, 700, 1.75, {"lit": true}], ["armchair", 180, 690, 0.8, "#8A6BD8"], ["basket", 600, 690, 1.2, {"$": [["cat", 0, -20, 0.36, {"mood": "sleep"}]]}], ["per", "grandpa", 470, 690, 0.6, {"pose": "shrug", "mood": "oops"}], ["txt", 250, 360, 44, "Where is it?", "#FFFFFF", -6], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "shrug", "mood": "oops"}]],
+   [["xRoom", {"window": [600, 70, 190, 160], "night": false}], ["table", 520, 690, 420], ["openBook", 450, 568, 0.8], ["shears", 600, 560], ["per", "grandma", 820, 690, 0.62, {"pose": "hold", "mood": "happy", "flip": true}], ["per", "grandpa", 120, 690, 0.6, {"pose": "wave", "mood": "happy"}], ["thought", 380, 150, {"$": [["starFriend", 380, 150, 34, {"mood": "happy"}]]}], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+   [["xRoom", {"window": [600, 70, 190, 160], "night": false}], ["table", 500, 690, 460], ["starFriend", 470, 520, 44, {"mood": "happy"}], ["sparkles", 470, 520, 100, 8, 33], ["shears", 620, 560], ["per", "grandpa", 780, 690, 0.6, {"pose": "hold", "mood": "laugh", "flip": true}], ["cat", 120, 690, 0.5, {}], ["sparkles", 120, 600, 40, 3, 35], ["txt", 140, 440, 40, "Achoo!", "#FFFFFF", -8], ["hero", {"x": 330, "y": 690, "s": 0.92, "pose": "hold", "mood": "laugh"}]],
+   [["xRoom", {"window": [600, 70, 190, 160], "night": false}], ["per", "grandma", 720, 690, 0.64, {"pose": "hold", "mood": "happy", "flip": true}], ["starFriend", 540, 420, 50, {"mood": "happy"}], ["sparkles", 540, 420, 110, 6, 37], ["hearts", 640, 230, 2], ["hero", {"x": 400, "y": 690, "s": 0.92, "pose": "reach", "mood": "oops"}]],
+   [["xRoom", {"window": [80, 70, 190, 160], "night": false}], ["xtree", 720, 690, 0.92, {"lit": true}], ["starFriend", 720, 283, 38, {"mood": "happy"}], ["sparkles", 720, 283, 80, 6, 39], ["ladder", 480, 690, 300, 30], ["per", "grandpa", 380, 690, 0.6, {"pose": "hold", "mood": "happy"}], ["hero", {"x": 560, "y": 460, "s": 0.62, "pose": "reach", "mood": "laugh"}]],
+   [["room", {"wall": "#D9D0F2", "floor": "#B9875A", "dot": "#C5BCF5", "window": [90, 60, 360, 300], "night": true, "curtain": "#3E9E5E"}], ["skyDots", 100, 80, 440, 340, 10, 41], ["starFriend", 200, 150, 28, {"mood": "happy"}], ["sparkles", 200, 150, 60, 5, 43], ["xtree", 800, 690, 0.86, {"lit": true}], ["starFriend", 800, 310, 34, {"mood": "happy"}], ["hero", {"x": 470, "y": 690, "s": 0.9, "pose": "point", "mood": "wow", "look": {"outfit": "pyjamas"}}]],
+   [["xRoom", {"window": [600, 70, 190, 160], "night": false}], ["xtree", 880, 690, 0.8, {"lit": true}], ["starFriend", 880, 336, 32, {"mood": "happy"}], ["gifts", 740, 690, 0.45], ["basket", 520, 690, 1.6, {"$": [["cat", -14, -20, 0.32, {"mood": "sleep"}], ["starFriend", 26, -50, 16, {"mood": "sleep"}]]}], ["per", "grandma", 140, 690, 0.62, {"pose": "cheer", "mood": "laugh"}], ["txt", 520, 380, 44, "There it is!", "#FFC93C", -6], ["hero", {"x": 330, "y": 690, "s": 0.92, "pose": "point", "mood": "laugh", "look": {"outfit": "pyjamas"}}]],
+   [["xRoom", {"window": [90, 70, 230, 180]}], ["starFriend", 205, 210, 30, {"mood": "happy"}], ["xtree", 760, 690, 0.92, {"lit": true}], ["starFriend", 760, 283, 38, {"mood": "happy"}], ["gifts", 580, 690, 0.5], ["per", "grandpa", 920, 690, 0.58, {"pose": "wave", "mood": "happy", "flip": true}], ["cat", 130, 690, 0.5, {}], ["hearts", 480, 250, 3], ["hero", {"x": 400, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh", "look": {"outfit": "pyjamas"}}]]
+  ]
+ }
+}

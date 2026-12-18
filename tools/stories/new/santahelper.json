@@ -1,0 +1,36 @@
+{
+ "key": "santahelper",
+ "order": 50,
+ "title": "{name}, Santa’s Little Helper",
+ "plain": "Santa’s Little Helper",
+ "source": "A brand-new story, written for Little Hero App.",
+ "blurb": "Santa’s sleigh is stuck in the snow, and only one clever helper can get it moving.",
+ "color": "#d8433a",
+ "original": true,
+ "season": "christmas",
+ "pages": [
+  "On Christmas Eve, just as {name} was snuggling down to sleep, something went tap, tap, tap on the window. Outside stood a little elf in a pointy green hat. “Please come quickly!” he whispered. “Santa’s sleigh is stuck, and we need a clever helper.”",
+  "{name} pulled on {his} warmest boots and followed the elf across the snowy fields. There, deep in a snowdrift, sat Santa’s big red sleigh. The reindeer pulled and puffed, but the sleigh would not budge, not even a tiny bit.",
+  "“Let’s push!” said {name}. {He} and the elves pushed from behind. “Heave! Ho!” The sleigh wiggled. Then it sank even deeper into the soft snow. Santa scratched his snowy beard. “Oh dear, oh dear,” he said. “The children are waiting.”",
+  "{name} looked at the snow and had an idea. “The snow is too soft. Let’s stamp it flat and make a road!” So everybody stamped. The elves stamped, the reindeer stamped, and {name} stamped hardest of all. Stomp! Stomp! Stomp!",
+  "Soon there was a flat, hard road of snow in front of the sleigh. The reindeer pulled once more, and whoosh! Out slid the sleigh. Everyone cheered. But then the littlest elf counted the presents. “Oh no! One is missing!”",
+  "{name} spotted tiny footprints in the snow. Hop, hop, hop. {He} followed them all the way to a bush, and there sat a snowy white hare, right on top of a small red present. “It fell from the sky,” said the hare. “I was keeping it warm.”",
+  "“Thank you for looking after it,” said {name} kindly. “It belongs to a little girl who is waiting for Christmas.” The hare hopped down, and {name} gave him a crunchy carrot to say thank you. Then {he} carried the present safely back to the sleigh.",
+  "“Ho, ho, ho! What a helper!” laughed Santa. He lifted {name} into the sleigh, and up they flew, over the snowy rooftops and past the twinkling stars, all the way home. {name} waved to the sleeping houses below.",
+  "On Christmas morning, under the tree, {name} found a tiny parcel with a label: “To our best helper, love from Santa and the elves.” Inside was a little silver bell. And every time {name} rings it, {he} remembers the snowy night {he} helped Santa."
+ ],
+ "scenes": {
+  "cover": [["sky", "#2E2A63"], ["moonBig", 160, 120, 50], ["skyDots", 0, 20, 1000, 380, 26, 51], ["snowGround", 580], ["tree", 920, 600, 0.9, {"c": "#2F7F4C"}], ["sleighTeam", 380, 300, 0.55, {}], ["snowfall", 24, 53], ["gifts", 760, 690, 0.6], ["per", "elf1", 620, 690, 0.5, {"pose": "cheer", "mood": "laugh", "flip": true}], ["hero", {"x": 380, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["xBedroom", {"wx": 120}], ["bed", 820, 690, 260, 120, "#A86B3A", "#3E9E5E"], ["per", "elf1", 235, 262, 0.38, {"pose": "wave", "mood": "happy"}], ["txt", 250, 340, 34, "tap, tap!", "#FFFFFF", -6], ["hero", {"x": 540, "y": 690, "s": 0.9, "pose": "point", "mood": "wow", "flip": true, "look": {"outfit": "pyjamas"}}]],
+   [["sky", "#2E2A63"], ["moonBig", 820, 110, 44], ["skyDots", 0, 20, 1000, 360, 22, 61], ["tree", 80, 560, 0.9, {"c": "#2F7F4C"}], ["snowGround", 570], ["sleigh", 520, 690, 1.0, {"sack": true}], ["reindeer", 790, 680, 0.8, {}], ["reindeer", 930, 665, 0.7, {}], ["snowGround", 640], ["snowfall", 20, 63], ["txt", 560, 330, 50, "Stuck!", "#FFFFFF", -6], ["per", "elf1", 300, 690, 0.45, {"pose": "point", "mood": "oops"}], ["hero", {"x": 150, "y": 690, "s": 0.88, "pose": "walk", "mood": "wow"}]],
+   [["sky", "#2E2A63"], ["moonBig", 160, 110, 44], ["skyDots", 0, 20, 1000, 360, 22, 65], ["snowGround", 570], ["sleigh", 600, 700, 1.0, {"nick": true, "sack": true, "pose": "shrug", "mood": "oops"}], ["reindeer", 900, 680, 0.75, {}], ["snowGround", 650], ["per", "elf1", 420, 690, 0.52, {"pose": "reach", "mood": "puff"}], ["per", "elf2", 340, 690, 0.5, {"pose": "reach", "mood": "puff"}], ["txt", 600, 300, 52, "HEAVE! HO!", "#FFC93C", -5], ["hero", {"x": 190, "y": 690, "s": 0.9, "pose": "reach", "mood": "puff"}]],
+   [["sky", "#2E2A63"], ["moonBig", 840, 110, 44], ["skyDots", 0, 20, 1000, 360, 22, 67], ["snowGround", 570], ["sleigh", 200, 620, 0.55, {"sack": true}], ["reindeer", 800, 690, 0.8, {"flip": true}], ["per", "elf1", 620, 690, 0.45, {"pose": "cheer", "mood": "laugh"}], ["per", "elf2", 120, 690, 0.42, {"pose": "cheer", "mood": "laugh"}], ["txt", 330, 330, 46, "STOMP!", "#FFC93C", -8], ["txt", 690, 300, 46, "STOMP!", "#FFFFFF", 8], ["hero", {"x": 420, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+   [["sky", "#2E2A63"], ["moonBig", 160, 110, 44], ["skyDots", 0, 20, 1000, 360, 22, 69], ["snowGround", 600], ["sleigh", 560, 640, 0.9, {"sack": true}], ["reindeer", 820, 630, 0.7, {}], ["reindeer", 950, 615, 0.6, {}], ["per", "elf2", 640, 690, 0.52, {"pose": "shrug", "mood": "oops", "flip": true}], ["speech", 720, 230, 300, 60, "One is missing!", 660], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "hold", "mood": "wow"}]],
+   [["sky", "#2E2A63"], ["moonBig", 820, 110, 44], ["skyDots", 0, 20, 1000, 360, 22, 71], ["tree", 140, 580, 1, {"c": "#2F7F4C"}], ["snowGround", 580], ["bush", 700, 560, 1.6, "#3E8E4E"], ["giftBox", 700, 690, 130, 90, "#D8433A", "#FFD25E"], ["hare", 700, 600, 0.65, {"c": "#F4F1E4"}], ["sparkles", 700, 600, 90, 5, 73], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["sky", "#2E2A63"], ["moonBig", 160, 110, 44], ["skyDots", 0, 20, 1000, 360, 22, 75], ["snowGround", 580], ["bush", 760, 580, 1.4, "#3E8E4E"], ["hare", 650, 690, 0.65, {"c": "#F4F1E4", "flip": true}], ["carrot", 560, 560, 0.7, -60], ["giftBox", 330, 600, 80, 60, "#D8433A", "#FFD25E"], ["hearts", 600, 400, 3], ["hero", {"x": 400, "y": 690, "s": 0.9, "pose": "hold", "mood": "happy"}]],
+   [["sky", "#2E2A63"], ["moonBig", 160, 110, 50], ["skyDots", 0, 20, 1000, 500, 30, 77], ["house", 40, 690, 200, 150, {"wall": "#FFE1B0", "roof": "#7A5A8C", "lit": true}], ["house", 330, 700, 180, 130, {"wall": "#FFD9E6", "roof": "#3E9E5E", "lit": true}], ["house", 640, 690, 220, 160, {"wall": "#CDEBFF", "roof": "#D8433A", "lit": true}], ["snowfall", 18, 79], ["sleighTeam", 260, 380, 0.75, {}], ["hero", {"x": 270, "y": 330, "s": 0.42, "pose": "wave", "mood": "laugh", "look": {"outfit": "pyjamas"}}]],
+   [["xRoom", {"night": false, "window": [600, 70, 190, 160]}], ["xtree", 830, 690, 0.85, {"lit": true}], ["gifts", 640, 690, 0.5], ["giftBox", 500, 690, 110, 70, "#D8433A", "#FFD25E"], ["bell", 500, 560, 0.9], ["sparkles", 500, 520, 90, 6, 81], ["hero", {"x": 340, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh", "look": {"outfit": "pyjamas"}}]]
+  ]
+ }
+}

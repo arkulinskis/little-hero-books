@@ -8,6 +8,7 @@
    The PDF options dialog and its progress window are Python forms (Dialogs.Pdf, Dialogs.PdfProgress). */
 (function () {
   'use strict';
+  function T(s) { return window.LH && LH.t ? LH.t(s) : s; }  // words drawn on canvases, in the visitor's language
   var LH = window.LH = window.LH || {};
   var esc = function (s) { return UI.esc(s); };
   var INK = '#2B2350', SOFT = '#4A3F6B';
@@ -29,11 +30,17 @@
     setTimeout(function () { box.remove(); }, 3200);
   };
 
-  LH.title = function (story, hero) { return LH.fill(story.title, hero || LH.GENERIC); };
+  LH.title = function (story, hero) {
+    var tr = story && LH.storyText && LH.storyText(story.key);  // a library story in the visitor's language
+    return LH.fill(tr && tr.title && !story.custom ? tr.title : story.title, hero || LH.GENERIC);
+  };
+  /* Each book is drawn in 3D or as drawings, its own choice (2026-12-18; book.look3d, false = drawings). Every picture of
+     a book passes flat: LH.bookFlat(book) to LH.sceneSvg / LH.avatarSvg (lh-3d-boot.js leaves a flat one alone). */
+  LH.bookFlat = function (book) { return !!book && book.look3d === false; };
 
   LH.coverHtml = function (story, hero, o) {
     o = o || {};
-    return '<div class="lh-cover' + (o.outline ? ' out' : '') + '" style="--cv:' + esc(story.color) + '"><div class="pic">' + LH.sceneSvg(story, 'cover', hero, { clip: LH.uid('cv'), outline: o.outline }) + '</div>' +
+    return '<div class="lh-cover' + (o.outline ? ' out' : '') + '" style="--cv:' + esc(story.color) + '"><div class="pic">' + LH.sceneSvg(story, 'cover', hero, { clip: LH.uid('cv'), outline: o.outline, flat: !!o.flat }) + '</div>' +
       '<div class="ttl"><span>' + esc(LH.title(story, hero)) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</span></div></div>';
   };
 
@@ -53,11 +60,11 @@
   };
   LH.dedication = function (book) {
     var h = book.hero || LH.GENERIC;
-    return (book.dedication || '').trim() || (book.hero ? 'For ' + h.name + ', the hero of this story, with all our love.' : 'For our little hero, with all our love.');
+    return (book.dedication || '').trim() || (book.hero ? T('For {0}, the hero of this story, with all our love.').replace('{0}', h.name) : T('For our little hero, with all our love.'));
   };
   LH.madeLine = function (book) {
     var d = book.created ? new Date(book.created) : new Date();
-    return 'Made with Little Hero App on ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+    return T('Made with Little Hero App on {0}.').replace('{0}', d.toLocaleDateString(LH.speechLang ? LH.speechLang() : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
   };
   function portrait(hero, o) { return hero ? LH.bookAvatar(hero.look, o) : (o.outline ? LH.outline : LH.soften)(LH.avatarSvg(null, Object.assign({}, o, { ghost: true }))); }
 
@@ -141,24 +148,24 @@
 
   LH.pageHtml = function (book, p, n, total, mode) {
     mode = mode || {};
-    var hero = book.hero, st = book.story, clip = LH.uid('pg'), out = !!mode.outline, so = { clip: clip, outline: out, grain: !out };
+    var hero = book.hero, st = book.story, clip = LH.uid('pg'), out = !!mode.outline, flat = LH.bookFlat(book), so = { clip: clip, outline: out, grain: !out, flat: flat };
     var src = mode.painted && !out ? LH.paintSrc(book, LH.paintIndex(book, p)) : '';
     if (p.kind === 'cover') {
       return '<div class="rd-cov" style="--cv:' + esc(st.color) + '"><div class="rd-pic">' + (src ? paintedImg(src) : LH.sceneSvg(st, 'cover', hero, so)) + '</div>' +
-        '<h2>' + esc(LH.title(st, hero)) + '<small>' + (out ? 'A Little Hero colouring book' : 'A Little Hero Book') + '</small></h2></div>';
+        '<h2>' + esc(LH.title(st, hero)) + '<small>' + (out ? T('A Little Hero colouring book') : T('A Little Hero Book')) + '</small></h2></div>';
     }
     if (p.kind === 'dedication') {
       var h = hero || LH.GENERIC;
-      return '<div class="rd-ded"><div class="frame">' + (src ? paintedImg(src) : portrait(hero, { crop: 'head', mood: 'laugh', outline: out })) + '</div>' +
-        '<div class="belongs">' + (out ? 'This colouring book belongs to' : 'This book belongs to') + '</div><div class="who">' + esc(h.name) + '</div><p class="msg">' + esc(LH.dedication(book)) + '</p></div>';
+      return '<div class="rd-ded"><div class="frame">' + (src ? paintedImg(src) : portrait(hero, { crop: 'head', mood: 'laugh', outline: out, flat: flat })) + '</div>' +
+        '<div class="belongs">' + (out ? T('This colouring book belongs to') : T('This book belongs to')) + '</div><div class="who">' + esc(h.name) + '</div><p class="msg">' + esc(LH.dedication(book)) + '</p></div>';
     }
     if (p.kind === 'end') {
-      return '<div class="rd-end"><div class="fig' + (src ? ' pp' : '') + '">' + (src ? paintedImg(src) : portrait(hero, { pose: 'wave', mood: 'laugh', outline: out })) + '</div>' +
-        '<h2>The End</h2><p>' + esc(st.source) + '</p><p>' + esc(LH.madeLine(book)) + '</p></div>';
+      return '<div class="rd-end"><div class="fig' + (src ? ' pp' : '') + '">' + (src ? paintedImg(src) : portrait(hero, { pose: 'wave', mood: 'laugh', outline: out, flat: flat })) + '</div>' +
+        '<h2>' + T('The End') + '</h2><p>' + esc(st.source) + '</p><p>' + esc(LH.madeLine(book)) + '</p></div>';
     }
     if (p.kind === 'goodnight') {
       var gh = hero || LH.GENERIC;
-      return '<div class="rd-gn"><div class="rd-pic">' + LH.goodnightSvg(hero, { outline: out, grain: !out }) + '</div><h2>Goodnight, ' + esc(gh.name) + '.</h2><p>Sleep tight, little hero.</p></div>';
+      return '<div class="rd-gn"><div class="rd-pic">' + LH.goodnightSvg(hero, { outline: out, grain: !out }) + '</div><h2>' + T('Goodnight, ') + esc(gh.name) + '.</h2><p>' + T('Sleep tight, little hero.') + '</p></div>';
     }
     var words = st.text[p.i] || '', verse = words.indexOf('\n') >= 0;
     return '<div class="rd-pic">' + (src ? paintedImg(src) : LH.sceneSvg(st, p.i, hero, so)) + '</div><p class="rd-text' + (verse ? ' verse' : '') + '">' +
@@ -173,9 +180,9 @@
   LH.pageSpeech = function (book, p) {
     var h = book.hero || LH.GENERIC;
     if (p.kind === 'cover') return LH.title(book.story, book.hero);
-    if (p.kind === 'dedication') return 'This book belongs to ' + h.name + '. ' + LH.dedication(book);
+    if (p.kind === 'dedication') return T('This book belongs to ') + h.name + '. ' + LH.dedication(book);
     if (p.kind === 'end') return 'The End.';
-    if (p.kind === 'goodnight') return 'Goodnight, ' + h.name + '. Sleep tight, little hero.';
+    if (p.kind === 'goodnight') return T('Goodnight, ') + h.name + T('. Sleep tight, little hero.');
     return LH.speakable(LH.fill(book.story.text[p.i], book.hero));
   };
 
@@ -218,7 +225,7 @@
   function pageName(p) {
     if (p.kind === 'cover') return 'The cover';
     if (p.kind === 'dedication') return 'The dedication page';
-    if (p.kind === 'end') return 'The End';
+    if (p.kind === 'end') return T('The End');
     if (p.kind === 'goodnight') return 'The Goodnight page';
     return 'Page ' + (p.i + 1);
   }
@@ -388,6 +395,7 @@
       askEl.innerHTML = ask ? '<div class="rd-ask" role="group" aria-label="Bedtime reading">' + UI.icon('moon') + '<span>Bedtime? Dim the pages for a calm story.</span>' +
         '<button type="button" class="ui-btn sm primary" data-rd="night-yes">Dim the pages</button><button type="button" class="ui-btn sm ghost" data-rd="night-no">Not tonight</button></div>' : '';
     }
+        if (LH.speechLang) u.lang = LH.speechLang();  // the reading voice speaks the visitor's language
     /* ---- Just listen: reads to the end on an almost black screen; then dark, and the screen may sleep */
     function drawDark() {
       if (!darkEl) return;
@@ -905,8 +913,8 @@
     var ctx = c.getContext('2d'), st = book.story, hero = book.hero, h = hero || LH.GENERIC, name = h.name, res = Math.max(1, K);
     ctx.setTransform(K, 0, 0, K, off, off);
     var o1 = OUT, p1 = PRINT, k1 = K, restore = function () { OUT = o1; PRINT = p1; K = k1; };  // pages may be drawn side by side
-    var sceneOpts = function (w) { return { w: Math.round(w * res), clip: 'pdf', outline: OUT, grain: !OUT }; };
-    var avatar = function (o) { return portrait(hero, Object.assign({ outline: OUT }, o)); };
+    var flat = LH.bookFlat(book), sceneOpts = function (w) { return { w: Math.round(w * res), clip: 'pdf', outline: OUT, grain: !OUT, flat: flat }; };
+    var avatar = function (o) { return portrait(hero, Object.assign({ outline: OUT, flat: flat }, o)); };
     function sized(svg, w, hgt) { return svg.replace('<svg ', '<svg width="' + Math.round(w * res) + '" height="' + Math.round(hgt * res) + '" '); }
     if (p.kind === 'cover') {
       paper(ctx, st.color);
@@ -914,7 +922,7 @@
         framed(ctx, pic.img, 80, 80, 1340, 938, 64);
         card(ctx, 80, 1090, 1340, 320, 56);
         textBlock(ctx, LH.title(st, hero), null, { x: 130, y: 1106, w: 1240, h: 214 }, { font: 'Baloo 2', weight: 800, size: 104, lh: 1.02, outlined: OUT });
-        spaced(ctx, OUT ? 'A Little Hero colouring book' : 'A Little Hero Book', 750, 1372, 34, '#D9532E');
+        spaced(ctx, OUT ? T('A Little Hero colouring book') : T('A Little Hero Book'), 750, 1372, 34, '#D9532E');
         return c;
       });
     }
@@ -925,7 +933,7 @@
         ctx.save(); if (!OUT) shadow(ctx, 40, 16, .26); ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(750, 440, OUT ? 320 : 338, 0, 7); ctx.fill(); ctx.restore();
         ctx.save(); ctx.beginPath(); ctx.arc(750, 440, 320, 0, 7); ctx.clip(); ctx.drawImage(img, 430, 120, 640, 640); ctx.restore();
         if (OUT) { ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(750, 440, 320, 0, 7); ctx.stroke(); }
-        spaced(ctx, OUT ? 'This colouring book belongs to' : 'This book belongs to', 750, 880, 40, '#D9532E');
+        spaced(ctx, OUT ? T('This colouring book belongs to') : T('This book belongs to'), 750, 880, 40, '#D9532E');
         bigText(ctx, name, 750, 1020, '800 130px "Baloo 2", Arial, sans-serif', ink());
         textBlock(ctx, LH.dedication(book), null, { x: 200, y: 1080, w: 1100, h: 290 }, { size: 54 });
         return c;
@@ -945,7 +953,7 @@
       return pictureOf(book, p, opts, function () { return svgImage(sized(avatar({ pose: 'wave', mood: 'laugh' }), 520, 565)); }).then(function (pic) { restore();
         if (pic.painted) framed(ctx, pic.img, 470, 110, 560, 560, 48);  // a painted End picture is a square, framed
         else ctx.drawImage(pic.img, 490, 120, 520, 565);
-        bigText(ctx, 'The End', 750, 900, '800 170px "Baloo 2", Arial, sans-serif', '#EF5A36');
+        bigText(ctx, T('The End'), 750, 900, '800 170px "Baloo 2", Arial, sans-serif', '#EF5A36');
         textBlock(ctx, st.source, null, { x: 220, y: 980, w: 1060, h: 200 }, { size: 40, weight: 400, color: OUT ? INK : '#6D6490' });
         textBlock(ctx, LH.madeLine(book), null, { x: 220, y: 1190, w: 1060, h: 120 }, { size: 38, weight: 500, color: OUT ? INK : '#6D6490' });
         return c;
@@ -1030,13 +1038,13 @@
     try {
       if (idx === 0 || (idx >= 2 && idx < n + 2)) {
         w = 1216; h = 851;
-        svg = LH.sceneSvg(st, idx === 0 ? 'cover' : idx - 2, hero, { w: w, clip: LH.uid('pp'), outline: false, grain: false });
+        svg = LH.sceneSvg(st, idx === 0 ? 'cover' : idx - 2, hero, { w: w, clip: LH.uid('pp'), outline: false, grain: false, flat: LH.bookFlat(book) });
       } else if (idx === 1) {
         w = h = 1024;
-        svg = withSize(portrait(hero, { crop: 'head', mood: 'laugh', bg: '#FFC93C' }), w, h);
+        svg = withSize(portrait(hero, { crop: 'head', mood: 'laugh', bg: '#FFC93C', flat: LH.bookFlat(book) }), w, h);
       } else if (idx === n + 2) {
         w = h = 1024; fig = { w: 760, h: 826 };
-        svg = withSize(portrait(hero, { pose: 'wave', mood: 'laugh' }), fig.w, fig.h);
+        svg = withSize(portrait(hero, { pose: 'wave', mood: 'laugh', flat: LH.bookFlat(book) }), fig.w, fig.h);
       } else {
         return Promise.reject(new Error('That page has no picture.'));
       }
@@ -1247,7 +1255,7 @@
     var W = 1500, H = 2100, hero = book.hero || LH.GENERIC, st = book.story, wrap = (gift && gift.wrap) || 'christmas';
     var fonts = document.fonts && document.fonts.load ? Promise.all(['800 60px "Baloo 2"', '500 50px Fredoka', '600 50px Fredoka', '800 40px Nunito', '700 40px Nunito'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
     var paperSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><defs>' + paperPattern('cardp', wrap, 2.4) + '</defs><rect width="' + W + '" height="' + H + '" fill="url(#cardp)"/></svg>';
-    return Promise.all([fonts, LH.qrReady(), svgImage(paperSvg), svgImage(LH.sceneSvg(st, 'cover', book.hero, { w: 1100, clip: 'gcard', grain: true })),
+    return Promise.all([fonts, LH.qrReady(), svgImage(paperSvg), svgImage(LH.sceneSvg(st, 'cover', book.hero, { w: 1100, clip: 'gcard', grain: true, flat: LH.bookFlat(book) })),
       svgImage(LH.giftSvg(book.hero, gift, { tag: false }).replace('<svg ', '<svg width="200" height="215" '))]).then(function (r) {
       var c = document.createElement('canvas'); c.width = W; c.height = H;
       var ctx = c.getContext('2d');

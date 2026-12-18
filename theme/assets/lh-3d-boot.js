@@ -67,6 +67,7 @@
       return Promise.all(['hero', 'world', 'things'].map(function (k) { return tick(LH.l3d.loadKit(k, url('lh3d-' + k + '.glb'))); }));
     }).then(function () { clearTimeout(slow); if (pill) pill.remove(); return LH.l3d; }, function (e) {
       clearTimeout(slow); failed = 'The 3D pictures couldn’t load (' + e.message + '). Showing the drawings instead.';
+      document.documentElement.classList.add('l3-off');
       console.error('3D lab', e); count.errors++;
       if (!pill) { pill = document.createElement('div'); pill.className = 'l3-pill'; document.body.appendChild(pill); }
       pill.classList.add('bad'); pill.textContent = failed; setTimeout(function () { pill.remove(); }, 9000);
@@ -99,7 +100,11 @@
     var m = /^<svg ([^>]*)>([\s\S]*)<\/svg>$/.exec(svg);
     if (!m) return svg;
     var got = best(rec.id);
-    return '<svg ' + m[1] + ' data-l3="' + rec.id + '">' + (got ? imageText(m[1], got.url, got.w) : '<g class="l3-flat">' + m[2] + '</g>') + '</svg>';
+    // until the render is in, a soft paper placeholder stands in (2026-12-18: no flash of the drawing first); the drawing
+    // underneath shows only if 3D fails (html.l3-off, or this picture's data-l3-error)
+    var bx = box(m[1]);
+    return '<svg ' + m[1] + ' data-l3="' + rec.id + '">' + (got ? imageText(m[1], got.url, got.w) : '<g class="l3-flat">' + m[2] + '</g>' +
+      (rec.t === 's' ? '<rect class="l3-wait" x="' + bx[0] + '" y="' + bx[1] + '" width="' + bx[2] + '" height="' + bx[3] + '"/>' : '')) + '</svg>';
   }
   function box(attrs) { var m = /viewBox="([^"]+)"/.exec(attrs); return (m ? m[1] : '0 0 1000 700').split(' ').map(Number); }
   function imageText(attrs, href, w) {
@@ -218,6 +223,7 @@
       if (have) count.reused++;
       p.then(function (u) { put(el, u, w); }, function (e) {
         count.errors++; el.setAttribute('data-l3-error', e.message); console.error('3D picture', rec.key || 'avatar', rec.page, e);
+        var w8 = el.querySelector('.l3-wait'); if (w8) w8.remove();
       }).then(function () {
         if (performance.now() - t0 > 24) { t0 = performance.now(); requestAnimationFrame(function () { t0 = performance.now(); next(); }); } else next();
       });

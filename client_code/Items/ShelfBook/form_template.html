@@ -1,5 +1,5 @@
 <a href="#home" class="sh-book">
-  <anvil-component type="Little_Hero_App.Components.Cover" name="cover" bind:story="self.item['story']" bind:hero="self.item['hero']"></anvil-component>
+  <anvil-component type="Little_Hero_App.Components.Cover" name="cover" bind:story="self.item['story']" bind:hero="self.item['hero']" bind:flat="self.item.get('look3d') is False"></anvil-component>
   <span class="meta">
     <anvil-component type="Label" name="who"></anvil-component>
     <anvil-component type="Label" name="stars" prop:role='["sh-stars"]'></anvil-component>

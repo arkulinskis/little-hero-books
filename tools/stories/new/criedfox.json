@@ -1,0 +1,34 @@
+{
+ "key": "criedfox",
+ "order": 11,
+ "title": "{name} and the Boy Who Cried Fox",
+ "plain": "The Boy Who Cried Wolf",
+ "source": "Retold from Aesop’s fable “The Shepherd’s Boy and the Wolf”, better known as “The Boy Who Cried Wolf”, in the public domain, with a fox in place of the wolf.",
+ "blurb": "A big fib, a real fox, and why telling the truth always matters.",
+ "color": "#ef5a36",
+ "pages": [
+  "High on a grassy hill above the village, {name} and {his} friend Pip had a very important job. They looked after the village sheep. “If a fox ever comes,” said the Farmer, “shout as loud as you can, and we will all come running.”",
+  "The sheep munched. The clouds drifted. Pip yawned an enormous yawn. “This is so boring,” she said. Then she grinned a cheeky grin. “Watch this!” She cupped her hands and shouted, “FOX! FOX! A FOX is coming!”",
+  "Down in the village, everybody dropped what they were doing. The Farmer, the Baker and Granny Rose came puffing up the hill with brooms and pots and pans. “Where is it?” they panted.",
+  "But there was no fox at all. Pip rolled in the grass, laughing. “Tricked you!” The villagers grumbled all the way home. “That wasn’t kind, Pip,” said {name}. “They were really worried.”",
+  "The very next day, Pip did it again. “FOX! FOX!” Up the hill came the villagers, slower this time and very cross. Again there was no fox. “Pip,” said {name} quietly, “if you keep fibbing, nobody will believe you.”",
+  "On the third day, something rustled in the bushes. Out crept a real red fox with a bushy tail, tiptoeing towards the littlest lamb. “FOX!” shouted Pip. “A REAL FOX!” But down in the village, nobody came. “It’s only Pip playing tricks again,” they said.",
+  "So {name} ran down the hill as fast as {his} legs could go. “There really is a fox!” {he} called. The villagers looked at each other. {name} always told the truth. “Quick!” said the Farmer. “Everybody, come!”",
+  "Up the hill they all hurried, banging their pots and pans. Clang! Bang! Clatter! The fox was so surprised that he spun round and scampered back into the woods, and the littlest lamb was safe.",
+  "Pip hung her head. “I’m sorry,” she said. “Nobody believed me.” {name} gave her a hug. “When you tell the truth every single time, people believe you when it really matters.” And from that day on, Pip only ever cried “Fox!” when there truly was one."
+ ],
+ "scenes": {
+  "cover": [["hillside"], ["sheep", 640, 640, 1.54], ["sheep", 780, 670, 1.4], ["fox", 900, 690, 0.6, {"flip": true}], ["per", "v5", 500, 690, 0.8, {"pose": "wave", "mood": "laugh"}], ["hero", {"x": 300, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["hillside"], ["sheep", 560, 620, 1.4], ["sheep", 680, 640, 1.54], ["sheep", 460, 650, 1.26], ["per", "dad", 820, 690, 0.8, {"pose": "point", "mood": "happy", "flip": true}], ["per", "v5", 160, 690, 0.78, {"pose": "stand", "mood": "happy"}], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy"}]],
+   [["meadow", {"trees": false, "sd": 61}], ["sheep", 800, 640, 1.4], ["sheep", 900, 670, 1.26], ["per", "v5", 560, 690, 0.82, {"pose": "cheer", "mood": "laugh"}], ["txt", 600, 230, 60, "FOX! FOX!", "#FFC93C", -6], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "shrug", "mood": "oops"}]],
+   [["village", {"sd": 35}], ["per", "dad", 460, 690, 0.76, {"pose": "run", "mood": "wow", "flip": true}], ["per", "v2", 640, 695, 0.74, {"pose": "run", "mood": "oops", "flip": true}], ["per", "grandma", 820, 690, 0.72, {"pose": "walk", "mood": "wow", "flip": true}], ["speech", 640, 150, 300, 64, "Where is it?", 600], ["hero", {"x": 200, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["hillside"], ["sheep", 560, 610, 1.26], ["per", "v5", 520, 690, 0.8, {"pose": "cheer", "mood": "laugh"}], ["per", "dad", 820, 640, 0.5, {"pose": "walk", "mood": "oops"}], ["per", "grandma", 920, 650, 0.48, {"pose": "walk", "mood": "oops"}], ["txt", 520, 250, 46, "Tricked you!", "#FFFFFF", -6], ["hero", {"x": 290, "y": 690, "s": 0.9, "pose": "hips", "mood": "oops"}]],
+   [["hillside"], ["sheep", 380, 620, 1.26], ["per", "v5", 600, 690, 0.8, {"pose": "cheer", "mood": "laugh"}], ["per", "v2", 840, 690, 0.74, {"pose": "hips", "mood": "oops", "flip": true}], ["txt", 600, 230, 52, "FOX! FOX!", "#FFC93C", 6], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "point", "mood": "sad"}]],
+   [["meadow", {"sd": 63}], ["bush", 900, 640, 1.4], ["sheep", 580, 690, 1.12], ["fox", 800, 690, 0.75, {"flip": true}], ["per", "v5", 130, 690, 0.76, {"pose": "point", "mood": "wow"}], ["txt", 500, 240, 64, "FOX!", "#EF5A36", -6], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["village", {"sd": 37}], ["per", "dad", 720, 690, 0.78, {"pose": "point", "mood": "wow", "flip": true}], ["per", "grandma", 880, 690, 0.72, {"pose": "shrug", "mood": "wow", "flip": true}], ["speech", 360, 140, 420, 70, "There really is a fox!", 420], ["hero", {"x": 440, "y": 690, "s": 0.95, "pose": "run", "mood": "wow"}]],
+   [["hillside"], ["sheep", 640, 640, 1.26], ["fox", 900, 670, 0.55, {}], ["per", "dad", 140, 690, 0.76, {"pose": "cheer", "mood": "laugh"}], ["per", "v2", 280, 695, 0.72, {"pose": "cheer", "mood": "laugh"}], ["txt", 600, 220, 52, "CLANG! BANG!", "#FFC93C", -6], ["hero", {"x": 470, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["meadow", {"sd": 67}], ["sheep", 780, 650, 1.4], ["sheep", 900, 680, 1.26], ["per", "v5", 540, 690, 0.8, {"pose": "hold", "mood": "happy", "flip": true}], ["hearts", 470, 230, 3], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]]
+  ]
+ }
+}

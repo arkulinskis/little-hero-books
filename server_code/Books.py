@@ -24,7 +24,17 @@ def book_dict(r, me=None, hero=None):
             "hero": hero or Heroes.hero_dict(r["hero"], books=0),
             "dedication": r["dedication"] or "", "created": C.iso(r["created"]),
             "times_read": r["times_read"] or 0, "demo": bool(r["is_demo"]), "mine": mine,
-            "shared": bool(mine and r["share_key"]), "share_key": r["share_key"] if mine else None}
+            "shared": bool(mine and r["share_key"]), "share_key": r["share_key"] if mine else None,
+            "look3d": look3d(r)}
+
+
+def look3d(r):
+    """Is this book drawn in 3D? Each book chooses (2026-12-18); not chosen yet = 3D. Before the owner accepts the
+    Schema Mismatch (books.look3d) every book is 3D."""
+    try:
+        return r["look3d"] is not False
+    except Exception:
+        return True
 
 
 def _books(rows, me):
@@ -119,6 +129,20 @@ def update_book(book_id, dedication):
     if r is None:
         return C.fail("You can only change your own books.")
     r["dedication"] = C.text(dedication, 160, multiline=True)
+    return C.ok(book=book_dict(r, me))
+
+
+@anvil.server.callable(require_user=True)
+def set_book_look(book_id, look3d):
+    """Draw this book in 3D (True) or as drawings (False)."""
+    me = C.require_user()
+    r = _own_book(book_id, me)
+    if r is None:
+        return C.fail("You can only change your own books.")
+    try:
+        r["look3d"] = bool(look3d)
+    except Exception:
+        return C.fail("Switching a book between 3D and drawings isn't ready yet. Please try again later.")
     return C.ok(book=book_dict(r, me))
 
 

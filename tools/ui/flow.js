@@ -49,12 +49,12 @@
     ok(true, 'landing: pressing play loads the YouTube player');
 
     // ---- library as a guest
-    await page('#library', () => $$('.lb-card').length === 19, 'library');
-    ok(!/Your stories/.test($('.ui-wrap').innerText) && $('.wr-cta a[href="#write"]') && $$('.anvil-role-badge-new').filter((b) => b.offsetParent && /New story/.test(b.textContent)).length === 3,
-      'library: 19 stories, 3 marked New story, a Write your own story card');
+    await page('#library', () => $$('.lb-card').length === 69, 'library');
+    ok(!/Your stories/.test($('.ui-wrap').innerText) && $('.wr-cta a[href="#write"]') && $$('.anvil-role-badge-new').filter((b) => b.offsetParent && /New story/.test(b.textContent)).length === 8,
+      'library: 69 stories, 8 marked New story (the 3 Christmas ones say Christmas), a Write your own story card');
     ok($$('.lb-pick').length >= 2, 'library: starring chips');
     $$('.lb-star button.lb-pick').pop().click();
-    await until(() => $$('.lb-card').length === 19, 'library redraw');
+    await until(() => $$('.lb-card').length === 69, 'library redraw');
     ok(true, 'library: picking the blank book redraws the covers');
 
     // ---- studio as a guest
@@ -96,7 +96,7 @@
     ok(true, 'make book: the dialog makes it and opens the reader');
 
     // ---- reader
-    ok($('.rd-tools .anvil-role-ic-download') && $('.rd-tools .anvil-role-ic-link'), 'reader: our buttons sit in its toolbar');
+    ok($('.bk-acts .anvil-role-ic-download') && $('.bk-acts .anvil-role-ic-link') && $$('.bk-act-h').length >= 4, 'book: the actions sit in grouped cards under the reader (2026-12-18)');
     for (let i = 0; i < 12; i++) { const n = $('.rd-nav.next'); if (n && !n.disabled) n.click(); await sleep(60); }
     await until(() => $('.rd-end'), 'last page');
     ok(true, 'reader: turned to The End');
@@ -109,13 +109,14 @@
       /Exit full screen/.test($('.rd-exit').textContent) && document.activeElement === $('.rd-exit') &&
       /Exit full screen/.test($('.rd-full-btn').textContent) && $('.rd-full-btn').getAttribute('aria-pressed') === 'true',
       'full screen: the book fills the screen, "Exit full screen" button top right (focused)');
-    ok($('.rd-tools .anvil-role-ic-download').offsetParent === null && $('.rd-book').offsetWidth > 300,
-      'full screen: the page buttons (PDF, family link...) step aside');
+    const dlBox = $('.bk-acts .anvil-role-ic-download').getBoundingClientRect();
+    ok($('.rd-book').offsetWidth > 300 && document.elementFromPoint(dlBox.left + dlBox.width / 2, dlBox.top + dlBox.height / 2) !== $('.bk-acts .anvil-role-ic-download button'),
+      'full screen: the book covers the action cards (PDF, family link...)');
     $('.rd-nav.prev').click();
     await until(() => rdr().at() === rdr().count - 2, 'page turn in full screen');
     await click('.rd-exit');
     await until(() => !rdr().full() && !$('.rd.rd-full') && !document.documentElement.classList.contains('rd-full-on') && $('.rd-exit').offsetWidth === 0, 'exit full screen');
-    ok(getComputedStyle($('.rd')).position !== 'fixed' && $('.rd-tools .anvil-role-ic-download').offsetParent !== null,
+    ok(getComputedStyle($('.rd')).position !== 'fixed' && $('.bk-acts .anvil-role-ic-download').offsetParent !== null,
       'full screen: Exit full screen brings the page back');
     await click('[data-rd=full]');
     await until(() => rdr().full(), 'full screen again');
@@ -132,7 +133,7 @@
     ok(/Family link: on/.test($('.anvil-role-ic-link').textContent), 'family link: made, and the button says it is on');
 
     // ---- Email it (the local App Server may have no mail server: then the friendly error shows instead of "Sent")
-    await click('.rd-tools .anvil-role-ic-mail button', 'Email it');
+    await click('.bk-acts .anvil-role-ic-mail button', 'Email it');
     await until(() => $('.em-dlg'), 'email dialog');
     ok($('.em-dlg input').value.length > 0, 'email it: the From box starts with your name');
     await click('.em-dlg .anvil-role-btn-primary button', 'Send');
@@ -158,7 +159,7 @@
     ok(true, 'dedication: saved and shown on page 2');
 
     // ---- painted edition: the dialog (sending is tested end to end by paint.js with a real Image Enhancer)
-    await click('.rd-tools .anvil-role-ic-palette button');
+    await click('.bk-acts .anvil-role-ic-palette button');
     await until(() => $$('.pt-style').length === 6, 'paint dialog styles');
     const start = byText('.anvil-modal-content .anvil-role-btn-primary button', 'Paint my book');
     const closed = /isn.t open yet/.test($('.anvil-role-pt-queue-text').textContent);
@@ -239,9 +240,9 @@
     ok($('[data-rd=rec]').textContent.trim() === 'Record my voice', 'record: Done recording closes the panel');
 
     // ---- reload: the recordings come from the server and Read to me plays them
-    await page('#library', () => $$('.lb-card').length === 19, 'library');
-    ok(!/Your stories/.test($('.ui-wrap').innerText) && $('.wr-cta a[href="#write"]') && $$('.anvil-role-badge-new').filter((b) => b.offsetParent && /New story/.test(b.textContent)).length === 3,
-      'library: 19 stories, 3 marked New story, a Write your own story card');
+    await page('#library', () => $$('.lb-card').length === 69, 'library');
+    ok(!/Your stories/.test($('.ui-wrap').innerText) && $('.wr-cta a[href="#write"]') && $$('.anvil-role-badge-new').filter((b) => b.offsetParent && /New story/.test(b.textContent)).length === 8,
+      'library: 69 stories, 8 marked New story (the 3 Christmas ones say Christmas), a Write your own story card');
     await page(bookHash, () => $('.rd-book') && rdr(), 'book reloaded');
     ok(Object.keys(rdr().voice()).sort().join() === '2,3' && $$('.rd-dots button.vo').length === 2, 'reload: the recorded pages are back');
     $$('.rd-dots button')[2].click();
@@ -290,8 +291,8 @@
     ok(true, 'profile: name saved');
 
     // ---- write a story: start from a library story, change it, save, preview, make a book, delete
-    await page('#write', () => $$('.wr-start').length === 19, 'write hub');
-    ok(!$('.wr-start').closest('[style*="display: none"]') && /A blank page/.test(document.body.innerText), 'write: the hub offers a blank page and 19 stories to start from');
+    await page('#write', () => $$('.wr-start').length === 69, 'write hub');
+    ok(!$('.wr-start').closest('[style*="display: none"]') && /A blank page/.test(document.body.innerText), 'write: the hub offers a blank page and 69 stories to start from');
     $$('.wr-start button')[0].click();
     await until(() => window.UI_READY && /^#write\/new\/bears$/.test(location.hash) && $$('.wr-page').length === 9, 'editor with 9 pages', 30000);
     ok(/Starting from/.test($('.anvil-role-bk-intro').textContent) && $$('.wr-page svg').length === 9, 'write: starting from The Three Bears copies its 9 pages and pictures');
@@ -332,7 +333,7 @@
     await click('.mk-dialog .anvil-role-btn-primary button', 'Make my book');
     await until(() => /^#book\//.test(location.hash) && window.UI_READY && $('.rd-book'), 'book from the written story', 30000);
     ok(/Brave Bears/.test(document.body.innerText), 'write: Make it a book puts it on the shelf and opens it');
-    await page('#library', () => $$('.lb-card').length === 20, 'library with your story');
+    await page('#library', () => $$('.lb-card').length === 70, 'library with your story');
     ok(/Your stories/.test($('.ui-wrap').innerText) && $$('.anvil-role-badge-new').some((b) => b.offsetParent && /Your story/.test(b.textContent)), 'library: Your stories shows the written story');
     await page(storyHash, () => $$('.wr-page').length === 9, 'editor again');
     ok(/\{He\}/.test($$('.wr-page textarea')[0].value) && $('.wr-meta input').value === '{name} and the Brave Bears', 'write: reopening keeps the words and title');
@@ -340,7 +341,7 @@
     const del = await until(() => $$('.anvil-modal button, .modal button').find((b) => b.textContent.trim() === 'Delete' && b.offsetParent), 'delete confirm');
     ok(/1 book made from it/.test(document.body.innerText), 'write: Delete warns about the book made from it');
     del.click();
-    await until(() => location.hash === '#write' && window.UI_READY && $$('.wr-start').length === 19 && !/Your stories/.test($('.ui-wrap').innerText), 'deleted', 30000);
+    await until(() => location.hash === '#write' && window.UI_READY && $$('.wr-start').length === 69 && !/Your stories/.test($('.ui-wrap').innerText), 'deleted', 30000);
     ok(true, 'write: Delete removes the story (and its book)');
 
     // ---- back to the book: shelf shows it, then remove it

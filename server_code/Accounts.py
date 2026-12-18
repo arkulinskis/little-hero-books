@@ -20,8 +20,12 @@ def me_dict(user):
 
 
 @anvil.server.callable
-def get_me():
-    """The signed-in user (or None). Called when the app starts and after signing in."""
+def get_me(lang=None):
+    """The signed-in user (or None). Called when the app starts and after signing in. lang: the visitor's language
+    (lh-i18n.js), kept for this session so stories come back in it (Stories.meta / full)."""
+    if lang:
+        from . import Stories
+        Stories.set_lang(lang)
     user = anvil.users.get_user()
     if user is None:
         return None

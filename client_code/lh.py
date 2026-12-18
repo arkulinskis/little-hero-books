@@ -39,8 +39,13 @@ def pic_name(ref, stories):
     return s["plain"] + (", cover" if page == "cover" else ", page %d" % (int(page or 0) + 1))
 
 
-def cover_html(story, hero, sub=None, outline=False):
-    return LH.coverHtml(story, hero, {"sub": sub, "outline": outline})
+def has_pictures(story_key):
+    """Does this library story have its pictures in this browser (lh-scenes.js or lh-stories-more.js)?"""
+    return bool(LH.hasStoryPictures(story_key))
+
+
+def cover_html(story, hero, sub=None, outline=False, flat=False):
+    return LH.coverHtml(story, hero, {"sub": sub, "outline": outline, "flat": bool(flat)})
 
 
 def title(story, hero):

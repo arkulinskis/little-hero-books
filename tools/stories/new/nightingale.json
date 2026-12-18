@@ -1,0 +1,689 @@
+{
+ "key": "nightingale",
+ "order": 36,
+ "title": "{name} and the Nightingale",
+ "plain": "The Nightingale",
+ "source": "Retold from “The Nightingale” by Hans Christian Andersen (1843), in the public domain.",
+ "blurb": "A shiny golden bird, or a small real one with the sweetest song? The Emperor learns which is best.",
+ "color": "#8a6bd8",
+ "pages": [
+  "Long ago, {name} lived in the Emperor’s palace, where Grandma was the cook. Beyond the palace gardens was a wood by the sea, and in the wood lived a little bird whose song was the most beautiful in the world. Every evening, {name} went to listen.",
+  "One day the Emperor read about the nightingale in a book. “The finest thing in my whole empire,” he said, “and I have never heard it? Fetch it at once!” But nobody at court knew where to look. “I know!” said {name}.",
+  "So {name} led the whole court into the wood. “Moo!” went a cow. “That’s it!” cried the Chancellor. “Not quite,” giggled {name}. “Ribbit!” went a frog. “That’s it!” “Not quite!” Then, from a branch, came the sweetest song they had ever heard.",
+  "“Will you sing for the Emperor?” asked {name}. The nightingale sang that very evening. The Emperor listened, and a happy tear rolled down his cheek. “Your tear is my reward,” said the little bird.",
+  "Then one day a parcel arrived: a clockwork bird made of gold and covered in jewels. When it was wound up, it sang one tune, over and over. Everyone admired the shiny bird so much that nobody noticed the real nightingale fly quietly home to the wood.",
+  "The clockwork bird sang its tune a thousand times, until one day: whirr, clunk, BOING! A spring popped, and it would not sing at all. The clockmaker mended it, but he said it could only play once a year.",
+  "That winter, the Emperor fell ill. He lay in his great bed, pale and quiet, and he missed the music more than anything. {name} wrapped up warm and ran all the way to the wood. “Little nightingale, please come. The Emperor needs your song.”",
+  "The nightingale flew to the Emperor’s window and sang, sweet and clear. As it sang, the Emperor’s cheeks grew pink again. He sat up in bed, and then he smiled. “Thank you,” he whispered, “both of you.”",
+  "“Stay in my palace forever,” said the Emperor. “I can’t live in a palace,” said the nightingale, “but I will come every evening and sing by your window.” So every evening {name} opened the window wide, and the little bird sang for everyone who wanted to listen."
+ ],
+ "scenes": {
+  "cover": [
+   [
+    "nightGarden",
+    {
+     "house": false,
+     "sd": 7
+    }
+   ],
+   [
+    "oak",
+    660,
+    640,
+    1.05
+   ],
+   [
+    "chick",
+    600,
+    360,
+    1.2
+   ],
+   [
+    "txt",
+    520,
+    300,
+    40,
+    "♪",
+    "#FFF3B0"
+   ],
+   [
+    "txt",
+    470,
+    250,
+    34,
+    "♫",
+    "#FFF3B0"
+   ],
+   [
+    "sparkles",
+    600,
+    330,
+    90,
+    6,
+    9
+   ],
+   [
+    "per",
+    "emperor",
+    880,
+    690,
+    0.72,
+    {
+     "pose": "hold",
+     "mood": "happy",
+     "flip": true
+    }
+   ],
+   [
+    "hero",
+    {
+     "x": 330,
+     "y": 690,
+     "s": 0.95,
+     "pose": "wave",
+     "mood": "laugh"
+    }
+   ]
+  ],
+  "pages": [
+   [
+    [
+     "sky",
+     "#FFC08A"
+    ],
+    [
+     "sun",
+     820,
+     380,
+     60
+    ],
+    [
+     "waterFront",
+     460
+    ],
+    [
+     "ground",
+     560,
+     "#7CCB6E"
+    ],
+    [
+     "castle",
+     140,
+     560,
+     0.45,
+     {
+      "roof": "#C8372D"
+     }
+    ],
+    [
+     "oak",
+     680,
+     620,
+     0.95
+    ],
+    [
+     "chick",
+     640,
+     360,
+     1.05
+    ],
+    [
+     "txt",
+     560,
+     310,
+     40,
+     "♪",
+     "#FFFFFF"
+    ],
+    [
+     "txt",
+     520,
+     260,
+     34,
+     "♫",
+     "#FFFFFF"
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "sit",
+      "mood": "calm"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "per",
+     "emperor",
+     560,
+     690,
+     0.8,
+     {
+      "pose": "point",
+      "mood": "wow",
+      "flip": true
+     }
+    ],
+    [
+     "per",
+     "minister",
+     820,
+     690,
+     0.76,
+     {
+      "pose": "shrug",
+      "mood": "oops",
+      "flip": true
+     }
+    ],
+    [
+     "openBook",
+     470,
+     560,
+     1.1
+    ],
+    [
+     "hero",
+     {
+      "x": 280,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "meadow",
+     {
+      "sd": 81,
+      "trees": false
+     }
+    ],
+    [
+     "oak",
+     820,
+     640,
+     1.0
+    ],
+    [
+     "chick",
+     770,
+     360,
+     1.05
+    ],
+    [
+     "txt",
+     690,
+     300,
+     36,
+     "♪",
+     "#FFFFFF"
+    ],
+    [
+     "cow",
+     400,
+     610,
+     0.5
+    ],
+    [
+     "txt",
+     470,
+     400,
+     40,
+     "MOO!",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "frog",
+     700,
+     690,
+     0.5
+    ],
+    [
+     "per",
+     "minister",
+     140,
+     690,
+     0.72,
+     {
+      "pose": "point",
+      "mood": "wow"
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 580,
+      "y": 700,
+      "s": 0.84,
+      "pose": "shrug",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "chair",
+     760,
+     690,
+     1.3,
+     "#E9B53B"
+    ],
+    [
+     "per",
+     "emperor",
+     760,
+     690,
+     0.78,
+     {
+      "pose": "sit",
+      "mood": "happy",
+      "flip": true
+     }
+    ],
+    [
+     "table",
+     520,
+     690,
+     160
+    ],
+    [
+     "chick",
+     520,
+     560,
+     1.12
+    ],
+    [
+     "txt",
+     470,
+     470,
+     40,
+     "♪",
+     "#FFFFFF"
+    ],
+    [
+     "txt",
+     560,
+     430,
+     34,
+     "♫",
+     "#FFFFFF"
+    ],
+    [
+     "hearts",
+     700,
+     250,
+     2
+    ],
+    [
+     "hero",
+     {
+      "x": 270,
+      "y": 690,
+      "s": 0.9,
+      "pose": "hold",
+      "mood": "happy"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "table",
+     560,
+     690,
+     260
+    ],
+    [
+     "hen",
+     560,
+     560,
+     0.8,
+     {
+      "c": "#E9B53B"
+     }
+    ],
+    [
+     "sparkles",
+     560,
+     480,
+     110,
+     9,
+     5
+    ],
+    [
+     "txt",
+     640,
+     380,
+     36,
+     "♪",
+     "#FFC93C"
+    ],
+    [
+     "per",
+     "emperor",
+     820,
+     690,
+     0.76,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "per",
+     "minister",
+     940,
+     690,
+     0.7,
+     {
+      "pose": "cheer",
+      "mood": "wow",
+      "flip": true
+     }
+    ],
+    [
+     "chick",
+     120,
+     230,
+     0.9
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.9,
+      "pose": "point",
+      "mood": "oops"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "table",
+     560,
+     690,
+     260
+    ],
+    [
+     "hen",
+     560,
+     560,
+     0.8,
+     {
+      "c": "#E9B53B"
+     }
+    ],
+    [
+     "txt",
+     560,
+     300,
+     64,
+     "BOING!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "txt",
+     700,
+     420,
+     36,
+     "clunk",
+     "#FFFFFF",
+     8
+    ],
+    [
+     "per",
+     "minister",
+     820,
+     690,
+     0.76,
+     {
+      "pose": "shrug",
+      "mood": "oops",
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.9,
+      "pose": "shrug",
+      "mood": "wow"
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#DCE9F5"
+    ],
+    [
+     "cloud",
+     140,
+     110,
+     1
+    ],
+    [
+     "hills",
+     "#E9F1FA",
+     "#F4F8FF"
+    ],
+    [
+     "castle",
+     820,
+     560,
+     0.5,
+     {
+      "roof": "#C8372D"
+     }
+    ],
+    [
+     "oak",
+     200,
+     620,
+     0.9,
+     {
+      "c": "#7CA88A"
+     }
+    ],
+    [
+     "chick",
+     230,
+     370,
+     0.9
+    ],
+    [
+     "snowfall",
+     40,
+     31
+    ],
+    [
+     "hero",
+     {
+      "x": 500,
+      "y": 690,
+      "s": 0.9,
+      "pose": "run",
+      "mood": "happy",
+      "flip": true,
+      "look": {
+       "hat": "beanie"
+      }
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#F1E6FF",
+      "floor": "#E9C46A",
+      "dot": "#D9C6FF",
+      "window": [
+       620,
+       70,
+       220,
+       190
+      ],
+      "night": true,
+      "curtain": "#8A6BD8"
+     }
+    ],
+    [
+     "bed",
+     330,
+     690,
+     380,
+     130,
+     "#A86B3A",
+     "#C8372D"
+    ],
+    [
+     "chick",
+     730,
+     250,
+     0.9
+    ],
+    [
+     "txt",
+     640,
+     330,
+     40,
+     "♪",
+     "#FFF3B0"
+    ],
+    [
+     "txt",
+     590,
+     290,
+     34,
+     "♫",
+     "#FFF3B0"
+    ],
+    [
+     "per",
+     "emperor",
+     260,
+     600,
+     0.6,
+     {
+      "pose": "cheer",
+      "mood": "happy"
+     }
+    ],
+    [
+     "hearts",
+     420,
+     240,
+     2
+    ],
+    [
+     "hero",
+     {
+      "x": 760,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#F1E6FF",
+      "floor": "#E9C46A",
+      "dot": "#D9C6FF",
+      "window": [
+       360,
+       70,
+       300,
+       220
+      ],
+      "night": true,
+      "curtain": "#8A6BD8"
+     }
+    ],
+    [
+     "chick",
+     600,
+     300,
+     1.05
+    ],
+    [
+     "txt",
+     470,
+     220,
+     40,
+     "♪",
+     "#FFF3B0"
+    ],
+    [
+     "txt",
+     540,
+     170,
+     34,
+     "♫",
+     "#FFF3B0"
+    ],
+    [
+     "per",
+     "emperor",
+     800,
+     690,
+     0.78,
+     {
+      "pose": "wave",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "per",
+     "grandma",
+     120,
+     690,
+     0.7,
+     {
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 330,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "laugh"
+     }
+    ]
+   ]
+  ]
+ }
+}

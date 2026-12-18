@@ -1,8 +1,9 @@
 # Little Hero App
 
 Personalised picture books for little ones. A parent designs a cartoon look-alike of their child (face, skin tone,
-hair, eyes, clothes, hats, glasses, plus name and pronouns), then picks from nineteen short stories (fifteen public-domain
-fairy tales and fables, three brand-new ones; 300-500 words, and The Night Before Christmas, the 1823 poem as first printed) for ages 3-6, or writes their own. Every illustration has a space where the child goes; the app draws the child into it, and
+hair, eyes, clothes, hats, glasses, plus name and pronouns), then picks from sixty-nine short stories (public-domain
+fairy tales, fables and folk tales, brand-new ones; 300-500 words, and The Night Before Christmas, the 1823 poem as first printed) for ages 3-6, or writes their own.
+The site and the stories come in English, French, Spanish, Italian, Russian and Latvian (2026-12-18). Every illustration has a space where the child goes; the app draws the child into it, and
 the finished 12-page book can be read on screen (page turns, "Read to me", "Colour me in") or downloaded as a square
 8 x 8 in PDF, a print-ready PDF with bleed for photo-book printers, or a colour-me-in outline book.
 Theme: happy, joyous kindergarten ("Crayon Classroom"); the books themselves have a softer storybook finish. Built on [Anvil](https://anvil.works).
@@ -28,7 +29,10 @@ Keep this list current: it is the first thing read before every change.
   21 hats and head coverings (incl. hijab, patka, kippah; a story's crown sits on top of them), 16 glasses. Live preview with poses (Hello, Wave, Hooray, Skip), "Surprise me", Undo, the child's name and pronouns
   (she / he / they), and "Try it in a story" (the current hero on a story cover). Guests keep a draft in the browser;
   pressing Save as a guest goes to sign-up and saves the hero automatically afterwards.
-- **Story library** (`#library`): 19 stories. 15 classics (Three Bears, Enormous Turnip, Magic Porridge Pot, Emperor's New
+- **Story library** (`#library`): 69 stories. The 50 added on 2026-12-18 (Aesop, Grimm, Andersen, folk and nursery tales,
+  Christmas and new ones) are data: `tools/stories/new/<key>.json` (text + picture recipes from the drawing kit, see
+  `tools/stories/KIT.md`), built by `tools/stories/build.py` into `server_code/StoriesMore.py` + `theme/assets/lh-stories-more.js`,
+  checked by `node tools/stories/check.cjs`. Translations: `tools/i18n/` (extract.py, build.py). The first 19: 15 classics (Three Bears, Enormous Turnip, Magic Porridge Pot, Emperor's New
   Clothes, Beanstalk, Little Red Hen, Elves and the Shoemaker, Princess and the Pea, Gingerbread Man, Ugly Duckling, Three
   Billy Goats Gruff, Tortoise and the Hare = "the Great Race", and since 2026-11-17 The Lion and the Mouse, Stone Soup,
   The Town Mouse and the Country Mouse) and 3 brand-new ones marked "New story" (The Lost Little Star, The Puddle

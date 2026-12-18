@@ -141,15 +141,21 @@
   LH.GENERIC = { name: 'Little Hero', pronoun: 'they', look: null, generic: true };
   LH.fill = function (text, hero) {
     hero = hero || LH.GENERIC;
-    var p = LH.PRONOUNS[hero.pronoun] || LH.PRONOUNS.they;
-    return String(text).replace(/\{(\w+)\}/g, function (m, k) { return k === 'name' ? hero.name : (p[k] != null ? p[k] : m); });
+    var p = LH.PRONOUNS[hero.pronoun] || LH.PRONOUNS.they, name = hero.generic && LH.t ? LH.t(hero.name) : hero.name;
+    // translated stories (2026-12-18) agree with the child: {g:boy form|girl form|they form}, ~ = the child's name
+    var gi = hero.pronoun === 'he' ? 0 : hero.pronoun === 'she' ? 1 : 2;
+    text = String(text).replace(/\{g:([^{}]*)\}/g, function (m, alts) {
+      var a = alts.split('|'), pick = a[gi] != null && a[gi] !== '' ? a[gi] : a[0];
+      return pick.replace(/~/g, name);
+    });
+    return text.replace(/\{(\w+)\}/g, function (m, k) { return k === 'name' ? name : (p[k] != null ? p[k] : m); });
   };
   /* HTML version: escaped, with the name highlighted. */
   LH.fillHtml = function (text, hero) {
     hero = hero || LH.GENERIC;
     var mark = '\u0001';
     var s = UI.esc(LH.fill(String(text).split('{name}').join(mark), hero));
-    return s.split(mark).join('<b class="lh-name">' + UI.esc(hero.name) + '</b>');
+    return s.split(mark).join('<b class="lh-name">' + UI.esc(hero.generic && LH.t ? LH.t(hero.name) : hero.name) + '</b>');
   };
 
   /* ------------------------------------------------------------------ drawing helpers */

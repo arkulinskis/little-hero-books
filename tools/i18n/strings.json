@@ -1,0 +1,7080 @@
+[
+ {
+  "en": "%g cm",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\__init__.py"
+  ]
+ },
+ {
+  "en": "%g in",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\__init__.py"
+  ]
+ },
+ {
+  "en": "(as it should appear in the stories)",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "(one line for the library card)",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "(optional, printed on the first page)",
+  "where": [
+   "client_code\\Dialogs\\MakeBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "(up to 5 email addresses)",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "+ her / him",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "+ her / his",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "+ name",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "+ she / he",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": ", cover",
+  "where": [
+   "client_code\\lh.py"
+  ]
+ },
+ {
+  "en": ", no account needed.",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": ", page {0}",
+  "where": [
+   "client_code\\lh.py"
+  ]
+ },
+ {
+  "en": ", so try signing in.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py",
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": ". Sleep tight, little hero.",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": ".anvil-role-avatar, .ui-menu .ui-seg",
+  "where": [
+   "client_code\\Layouts\\Shell\\__init__.py"
+  ]
+ },
+ {
+  "en": "16:9, for TVs and YouTube",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "1:1, for chats and posts",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "24 Dec",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "25 Dec",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "30 hairstyles, 20 skin tones, 16 face shapes, hijab, patka and kippah, 15 kinds of glasses, capes and crowns. “Surprise me” for wild ideas.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "3D cartoon",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "3D pictures",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "8 × 8 in pages that fit on Letter or A4 paper. A smaller file.",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "9:16, for phones, Reels and Shorts",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "?autoplay=1&rel=0&playsinline=1\" title=\"Little Hero App video\" allow=\"autoplay; encrypted-media; picture-in-picture; fullscreen\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "A 5 × 7 inch card with the cover, who it’s from, the day and a QR code that opens the present. Print it and put it under the tree.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "A blank page",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "A book for you",
+  "where": [
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "A boy and his friends",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "A Christmas gift that can’t arrive late",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "A free account",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "A free account, then a hero in about a minute.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "A hero studio",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "A Little Hero Book",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "A Little Hero cartoon",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "A Little Hero colouring book",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "a minute or two",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "A moment",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "A new story",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "A note",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "A picnic on the moon, and a very hungry star.",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "A picture",
+  "where": [
+   "client_code\\lh.py"
+  ]
+ },
+ {
+  "en": "A picture couldn't be sent. Check your connection and try again.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "A present for {0}",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "A present for {0} from {1}",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "A present from {0}!",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "A preview with your studio draft.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "A preview with {0}. Add it to your shelf to keep it.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "A private shelf",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "A real PDF book",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "A recorded voice",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "A sample cover painted in {0} style",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "A shelf that grows",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "A short video tour of what Little Hero App does and how it works.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "A story needs at least one page.",
+  "where": [
+   "server_code\\UserStories.py"
+  ]
+ },
+ {
+  "en": "About",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "About five minutes, start to finish.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "About Little Hero App",
+  "where": [
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "about {0} hours",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "about {0} minutes",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Account created. Check your email for a confirmation link, then sign in.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "Active",
+  "where": [
+   "client_code\\Items\\UserRow\\form_template.html"
+  ]
+ },
+ {
+  "en": "Add a hero",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Add a page",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Add the App Secret image_enhancer_key first (Anvil editor: App Secrets).",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Add the book to your shelf to gift, email or share it.",
+  "where": [
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Add the book to your shelf to paint it.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "Add to my shelf",
+  "where": [
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Add to shelf",
+  "where": [
+   "client_code\\Items\\StoryCard\\form_template.html"
+  ]
+ },
+ {
+  "en": "Admin",
+  "where": [
+   "client_code\\Items\\UserRow\\form_template.html",
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Afro",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Afro puff",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 1",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 10",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 11",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 12",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 2",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 3",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 4",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 5",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 6",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py",
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 7",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 8",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Age 9",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Ages 3–6",
+  "where": [
+   "client_code\\Items\\StoryCard\\form_template.html"
+  ]
+ },
+ {
+  "en": "All changes saved",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "All stories",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html",
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "All the",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Almond",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Amara",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "An account with that email already exists. Try signing in.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "An example book: {0} with your child in it.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "An example hero. Make your own in the studio!",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "An open AI image model paints the pictures on our own computer: your pages aren't sent to an outside AI company. Each painting is a little different from the drawing. If one comes out odd, paint it fresh, or switch back to the drawings in the reader.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Angled",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "AnvilWrappedError",
+  "where": [
+   "client_code\\session_guard.py"
+  ]
+ },
+ {
+  "en": "Any time",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Appearance",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Apple cheeks",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "AppOfflineError",
+  "where": [
+   "client_code\\session_guard.py"
+  ]
+ },
+ {
+  "en": "Apr",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "April",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Arched",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Astronaut",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "At least 8 characters",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Aug",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "August",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Auntie",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Auto",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Automatic",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Automatic direction",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Automatic:",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Aviator",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Baby fuzz",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Back to automatic",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Back to automatic.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Back to my shelf",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Back to sign in",
+  "where": [
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Back to the book",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Back to the drawings",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Back to the drawings. The painted pictures stay saved.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Back to the drawings?",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Bantu knots",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Beaming",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Beanie",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Beauty spot",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bedtime",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Bedtime reading",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html",
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Bedtime? Dim the pages for a calm story.",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Beret",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Big",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Big grin",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Big owl",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bike helmet",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Binding the pages…",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Birthday",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Birthmark",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Blank book",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Bleed",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Bob",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bold",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bold ink lines and bright, flat colours.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Book",
+  "where": [
+   "client_code\\Items\\HeroCard\\form_template.html",
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "Book size",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Books can only be opened by the family who made them",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Books made by our example families. Have a peek!",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Bow",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bowl cut",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Braces",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Braids",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Brave",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bright frames",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bright road",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Browline",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Browse the stories",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Bubbles",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Build a cartoon look-alike of your little one, from curls to freckles. Then watch them step into {count} stories (or one you write yourself), read them as books or cartoons, and keep each one as a PDF.",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Bunny ears",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bunny teeth",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Bushy",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Button",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Buzz cut",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "By the very last line, {name}’s eyes were closing. Outside, the snow fell softly, and far away, high above the rooftops, something jingled.",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Camera",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Can I give it as a gift?",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Can I try it before signing up?",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Can I write my own story?",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Cancel",
+  "where": [
+   "client_code\\Dialogs\\Dedication\\form_template.html",
+   "client_code\\Dialogs\\EmailBook\\form_template.html",
+   "client_code\\Dialogs\\MakeBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Cap",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Captions",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Cardigan",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Cartoon",
+  "where": [
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "Cartoon ·",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Cartoons",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Cartoon\\form_template.html",
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Cartoons can only be watched by the family who made them",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Cat ears",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Cat eye",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Change cover picture",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Change picture",
+  "where": [
+   "client_code\\Items\\WritePage\\form_template.html"
+  ]
+ },
+ {
+  "en": "Change the words, swap pictures, add pages or take some out. The library copy stays as it is.",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Change this one",
+  "where": [
+   "client_code\\Items\\StartTile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Change this story",
+  "where": [
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Changes save by themselves.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Cheeks & freckles",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Cheeky tongue",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Cheer",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Cheese!",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Choose what happens in each scene, add a speech bubble, or drag your hero to walk a new path.",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Christmas",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html",
+   "client_code\\Items\\StoryCard\\__init__.py"
+  ]
+ },
+ {
+  "en": "Christmas stories to read tonight",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Christmas stories, starring your child",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Chubby",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Circle",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Classic bedtime stories,",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Classic bedtime stories, <em>starring your child</em>",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Classic fairy tales and fables retold short (about 300 words) for ages 3 to 6, plus three brand-new stories of our own. Every picture is drawn so your child can step right in.",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html"
+  ]
+ },
+ {
+  "en": "Classic stories, starring your child.",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Classic tales from Aesop, the Grimms, Andersen and folk tales from around the world, retold short and kind, plus brand-new ones and Christmas stories. Or write your own: start blank or change any story.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Clay",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Close",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html",
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Clothes",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Clown",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Colour me in",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html",
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Colour-me-in book",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Comic book",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Coming home",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Confetti",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Contact developer:",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Continue with Google",
+  "where": [
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Copied!",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\__init__.py",
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Copy",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\form_template.html",
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Cornrows",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Could not save. Please try again later.",
+  "where": [
+   "server_code\\legal_server.py"
+  ]
+ },
+ {
+  "en": "Cover",
+  "where": [
+   "client_code\\Dialogs\\PickPicture\\__init__.py"
+  ]
+ },
+ {
+  "en": "Cover colour",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Cover picture",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "cover picture failed: %r",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "Cover, dedication page, the story and “The End”, made right in your browser. Print-ready with bleed for photo-book printers.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Cowboy hat",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Crayons",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Create account",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py",
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Create your account",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Crown",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Curly",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Curve",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Cut",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Dad",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Dance",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Dark",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Dec",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "December",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Dedication",
+  "where": [
+   "client_code\\Dialogs\\Dedication\\form_template.html",
+   "client_code\\Dialogs\\MakeBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Delete",
+  "where": [
+   "client_code\\Items\\FeedbackRow\\__init__.py",
+   "client_code\\Items\\FeedbackRow\\form_template.html",
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Delete all",
+  "where": [
+   "client_code\\Components\\Reader\\__init__.py"
+  ]
+ },
+ {
+  "en": "Delete all recordings",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Delete all your recordings?",
+  "where": [
+   "client_code\\Components\\Reader\\__init__.py"
+  ]
+ },
+ {
+  "en": "Delete saved styles",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Delete the saved styles?",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Delete them",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Delete this message?",
+  "where": [
+   "client_code\\Items\\FeedbackRow\\__init__.py"
+  ]
+ },
+ {
+  "en": "Delete this story?",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Delete “{0}”?{1} This can't be undone.",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Design a cartoon look-alike of your child in the studio. It takes about a minute.",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Design a cartoon look-alike of your child, then pick a story: every book plays as a cartoon.",
+  "where": [
+   "client_code\\Pages\\Cartoons\\__init__.py"
+  ]
+ },
+ {
+  "en": "Design a little cartoon look-alike in a minute, then pick from nearly seventy stories or write your own. Free.",
+  "where": [
+   "client_code\\Components\\MakeYours\\form_template.html"
+  ]
+ },
+ {
+  "en": "Design your child’s hero with a free account",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Design your hero",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Details",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Diamond",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Dim the pages",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Dim, warm pages, a slower reading voice and a Goodnight page at the end. Just listen reads the whole book with the screen dark.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Dimples",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Dino suit",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Direct it",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Direct the cartoon",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Directed by you",
+  "where": [
+   "client_code\\Items\\ToonCard\\__init__.py",
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Do I need to upload a photo of my child?",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Done",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\form_template.html",
+   "client_code\\Dialogs\\PdfProgress\\form_template.html",
+   "client_code\\Dialogs\\ToonVideo\\form_template.html"
+  ]
+ },
+ {
+  "en": "Dot",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Dots",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Download a PDF",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Download PDF",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Read\\form_template.html",
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "Drag to turn",
+  "where": [
+   "lh-3d-boot.js"
+  ]
+ },
+ {
+  "en": "Drawing",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Drawing the cover",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Drawing your colouring book…",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Drawings",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Dreamy",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Dress",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Dungarees",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "e.g. Mila",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "e.g. Sam Rivera",
+  "where": [
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Each book on your shelf is a cartoon already, made from its own pages.",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Each classic tale is over a hundred years old and free for everyone: Robert Southey, the Brothers Grimm, Hans Christian Andersen, Joseph Jacobs, Aesop, St. Nicholas Magazine and folk tales from England, Norway, Russia and all over Europe. We retold them gently for little ones: the bears make friends, the giant is lonely rather than scary, the troll only needed a picnic, nobody eats the Gingerbread Man, and everybody shares the bread. The Lost Little Star, the Puddle Parade and the Hiccupy Dragon are brand-new stories, written for Little Hero App.",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html"
+  ]
+ },
+ {
+  "en": "Each page is {0} square ({1} plus the bleed), {2} × {3} pixels. {4} pages: the cover, then {5} inside pages (an even number, as printers like). Pick the same size and bleed your printer asks for.",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\__init__.py"
+  ]
+ },
+ {
+  "en": "Each person gets their own email with the cover and a link to read the book (the family link). We use the addresses once, to send, and don’t keep them.",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Edit",
+  "where": [
+   "client_code\\Items\\HeroCard\\form_template.html",
+   "client_code\\Items\\StoryCard\\form_template.html",
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "Edit dedication",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Effect",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Egg",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Email",
+  "where": [
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Email it",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html",
+   "client_code\\Dialogs\\Gift\\form_template.html",
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Email me a reset link",
+  "where": [
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Escape",
+  "where": [
+   "client_code\\Layouts\\Shell\\__init__.py"
+  ]
+ },
+ {
+  "en": "Every book also comes as an outline colouring book: colour the pages on screen, or print them for the crayons.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Every book becomes a cartoon. Your little hero walks, hops, waves and talks right inside the story’s pictures, with music, captions and a narrator.",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Every book here stars your little one. Tap a book to read it together, or download it as a PDF to print.",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Every page you recorded in this book is deleted. Family members hear the reading voice of their device instead.",
+  "where": [
+   "client_code\\Components\\Reader\\__init__.py"
+  ]
+ },
+ {
+  "en": "Every picture from the library. Your hero steps into whichever one you choose.",
+  "where": [
+   "client_code\\Dialogs\\PickPicture\\form_template.html"
+  ]
+ },
+ {
+  "en": "Every scene goes back to the automatic direction, with the first music and the wide shape.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Every story, one little hero",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html"
+  ]
+ },
+ {
+  "en": "Everything is drawn right here in your browser. Nothing is uploaded.",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\form_template.html"
+  ]
+ },
+ {
+  "en": "Example book",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Example cartoons",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Exception",
+  "where": [
+   "client_code\\session_guard.py"
+  ]
+ },
+ {
+  "en": "Exit full screen",
+  "where": [
+   "lh-book.js",
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Eye colour",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Eyebrows",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Eyes",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Eyes & mouth",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Face",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Face paint & little marks",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Face shape",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Faces, hair, skin tones, glasses, hats and outfits: about a minute, and every story stars them. Your hero is kept safe in your account, never shared.",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Fade",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Fairy-tale painting",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Family link",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\form_template.html",
+   "client_code\\Pages\\Book\\__init__.py",
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Family link: on",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Family links",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Favourite colour",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Feb",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "February",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "First, make your hero",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Flick",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Flower",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Flower paint",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Follow",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Follow your device, or pick one.",
+  "where": [
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Football kit",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "For our little hero, with all our love.",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "For {0}, the hero of this story, with all our love.",
+  "where": [
+   "client_code\\Dialogs\\MakeBook\\__init__.py",
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "For {name}, our sunshine. Love, Mum & Dad",
+  "where": [
+   "client_code\\Dialogs\\MakeBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "For {name}, the bravest little hero we know.",
+  "where": [
+   "client_code\\Dialogs\\MakeBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "Forgot your password?",
+  "where": [
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Freckles",
+  "where": [
+   "client_code\\Items\\OptionGroup\\form_template.html"
+  ]
+ },
+ {
+  "en": "Free",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Free account needed to save, keep a bookshelf and download PDFs.",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Free, no card needed. Your child stars in every story.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "From",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html",
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "From giggles to bedtime in three steps",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "From the story",
+  "where": [
+   "client_code\\Dialogs\\PickPicture\\form_template.html"
+  ]
+ },
+ {
+  "en": "From {0}, with love. {1}",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "Full colour, just like on screen",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Full screen",
+  "where": [
+   "lh-book.js",
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Gap tooth",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Gentle",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Gentle retellings",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Get started",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "GGIkFuY4_pc",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "Gift from {0} · open any time",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Gift from {0} · opens {1}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Gift it",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html",
+   "client_code\\Pages\\Book\\__init__.py",
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Gift wrapping arrives with the next update of Little Hero App. Until then, the family link works as usual.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Gift: wrapped",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Giggle",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Give your hero a name first.",
+  "where": [
+   "server_code\\Heroes.py"
+  ]
+ },
+ {
+  "en": "Give your story a title.",
+  "where": [
+   "server_code\\UserStories.py"
+  ]
+ },
+ {
+  "en": "Glasses",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Glitter",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Goldilocks, the Gingerbread Man, the Ugly Duckling… every picture has a space waiting for your child.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Goodnight,",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Google sign-in was cancelled.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "Grandma",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Grandma & Grandpa",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "grandma@example.com, uncle.tom@example.com",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Grandpa",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Grass",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Grown-up? Peek inside",
+  "where": [
+   "client_code\\Pages\\Read\\form_template.html"
+  ]
+ },
+ {
+  "en": "Hair",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Hair clips",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Hair colour",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Hairstyle",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Happy birthday, {name}! Love from Grandma & Grandpa",
+  "where": [
+   "client_code\\Dialogs\\MakeBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "Hats & glasses",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "he / him",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html",
+   "client_code\\lh.py"
+  ]
+ },
+ {
+  "en": "Heart",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Heart eyes",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Heart paint",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Hearts",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Hello",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Hello! Story time?",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Hello, {0}! Story time?",
+  "where": [
+   "client_code\\Pages\\Shelf\\__init__.py"
+  ]
+ },
+ {
+  "en": "Here it comes…",
+  "where": [
+   "client_code\\Components\\GiftBox\\__init__.py"
+  ]
+ },
+ {
+  "en": "Hero studio",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Studio\\form_template.html",
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "Heroes and books are yours alone, unless you make a family link for one book.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Hide",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Hijab",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Hoodie",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Hooray",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Hop",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "How old?",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "How the pictures are drawn",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "If that email has an account, a reset link is on its way.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "Image Enhancer answered, but it didn't accept the key. Make a new key on its Apps & keys page.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "In the story, call them",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "In the text they look like",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Ink",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "input, textarea, select",
+  "where": [
+   "client_code\\session_guard.py"
+  ]
+ },
+ {
+  "en": "Into this scene",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Is it free?",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "is ready for adventures!",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "is updated!",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "It opens on {0}.",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "It's free and takes a few seconds.",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "It’s gift-wrapped, so they get the wrapped present.",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "It’s ready: tap the bow to unwrap it!",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "Jan",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "January",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Jul",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "July",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Jump into a story",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html",
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Jumper",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Jun",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "June",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Juniper",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "Just a peek: the present stays wrapped for {0}. Check the name and the pictures, then wrap it back up.",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "Just listen",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Just looking?",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "just now",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Keep it",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Keep my changes",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Keep them",
+  "where": [
+   "client_code\\Components\\Reader\\__init__.py",
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Kippah",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Kitty",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Kofi",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "Language",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Lashes",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Leaf",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Leaves",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Leo",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "lets you design your child’s hero, keep a bookshelf, download PDFs and make cartoons.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Let’s make your first hero!",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Library",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Light",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Light washes of colour on textured paper.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Link made. Copy it and send it to the family!",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\__init__.py"
+  ]
+ },
+ {
+  "en": "Little Hero",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py",
+   "client_code\\lh.py"
+  ]
+ },
+ {
+  "en": "Little Hero App",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "Little Hero App home",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Little line",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Little modelling-clay figures in a handmade set.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Little round",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Little touches, big smiles",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Locs",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Long",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Long + fringe",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Long curls",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Look",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Made for families, kind by design",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Made from our example families’ books. Press play!",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Made in five minutes, wrapped in a link, unwrapped on Christmas morning. Your little one taps the bow, the paper falls away, and there they are, the hero of The Night Before Christmas. Print the gift card for under the tree.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Made with Little Hero App on {0}.",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Made with Little Hero App · littleheroapp.com",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Main",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make a book",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make a family link",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make a free account and {0} is saved to your shelf.",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Make a free account to keep books on your shelf.",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Make a free account to write your own stories.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "Make a hero first, then pick a story.",
+  "where": [
+   "client_code\\Pages\\Shelf\\__init__.py"
+  ]
+ },
+ {
+  "en": "Make a hero who looks like your child",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py",
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make a video",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\form_template.html",
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make it a book",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make it yours",
+  "where": [
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make my book",
+  "where": [
+   "client_code\\Dialogs\\MakeBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make my PDF",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make one like this",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make one starring your child",
+  "where": [
+   "client_code\\Components\\MakeYours\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make the cartoon",
+  "where": [
+   "client_code\\Items\\ToonNew\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make the Christmas book",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make this book",
+  "where": [
+   "client_code\\Items\\NextStory\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make your child the hero",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make your child's hero",
+  "where": [
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make your hero first",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Make your own copy",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Make yours",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html"
+  ]
+ },
+ {
+  "en": "Making the card…",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Mar",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "March",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "May",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "missing page",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Mohawk",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Monolid",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Moon",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Moon paint",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Move down",
+  "where": [
+   "client_code\\Items\\WritePage\\form_template.html"
+  ]
+ },
+ {
+  "en": "Move this page earlier",
+  "where": [
+   "client_code\\Items\\WritePage\\form_template.html"
+  ]
+ },
+ {
+  "en": "Move this page later",
+  "where": [
+   "client_code\\Items\\WritePage\\form_template.html"
+  ]
+ },
+ {
+  "en": "Move up",
+  "where": [
+   "client_code\\Items\\WritePage\\form_template.html"
+  ]
+ },
+ {
+  "en": "Mum",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Mum & Dad",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Music",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "client_code\\Pages\\Cartoon\\form_template.html",
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Narrator",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "New",
+  "where": [
+   "client_code\\Items\\FeedbackRow\\form_template.html"
+  ]
+ },
+ {
+  "en": "New cartoons for {0}",
+  "where": [
+   "client_code\\Pages\\Cartoons\\__init__.py"
+  ]
+ },
+ {
+  "en": "New hero",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html",
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "New story",
+  "where": [
+   "client_code\\Items\\StoryCard\\__init__.py"
+  ]
+ },
+ {
+  "en": "Next adventures for {0}",
+  "where": [
+   "client_code\\Pages\\Shelf\\__init__.py"
+  ]
+ },
+ {
+  "en": "Next page",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Next scene",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Next story",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Night",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "No account needed: open one and press Read to me. Sign up free to put your own child in it.",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "No books yet",
+  "where": [
+   "client_code\\Items\\HeroCard\\__init__.py",
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "No cartoons yet",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "No hair yet",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "no hero",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "No music",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "No narrator (captions only)",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "No photos needed",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "No photos, ever",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "No scary wolves. The stories celebrate sharing, honesty, helping and saying sorry.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "No, never. You build the cartoon by picking features, so no photo of your child ever leaves your device.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "None",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "lh-avatar.js",
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Nose",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Nostrils",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Not now",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\form_template.html",
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "not saved",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Not saved yet",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Not saved yet: check your connection.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Not tonight",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Not yet!",
+  "where": [
+   "client_code\\Components\\GiftBox\\__init__.py"
+  ]
+ },
+ {
+  "en": "Nov",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "November",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Now hold {0} on the picture and drag.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Oct",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "October",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Off",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "On",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "On their head",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "only shows in Bedtime reading, so it has no recording.",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Only the book's own drawings can be painted. Please reload the page and try again.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Only you can see your stories. Make one a book to read it aloud, print it or share it with family.",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Only you, when you’re signed in. If you make a family link for a book, people with that link can see that one book. You can turn the link off any time.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Ooh!",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Open it",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\form_template.html"
+  ]
+ },
+ {
+  "en": "Open my bookshelf",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Open on",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Open the hero studio",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Open the present",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Open the present first: the cartoon is inside it.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Open the studio",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Opens in {0} sleeps!",
+  "where": [
+   "client_code\\Components\\GiftBox\\__init__.py"
+  ]
+ },
+ {
+  "en": "Opens tomorrow! Just one more sleep.",
+  "where": [
+   "client_code\\Components\\GiftBox\\__init__.py"
+  ]
+ },
+ {
+  "en": "Or change a story from the library",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Orange",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Our painting studio repaints every picture of this book, from the cover to The End, in the style you choose. The words stay just as they are, and {0} stays {1}: the painter is asked to keep faces, hair and clothes as you drew them.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Outfit",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Outlines for crayons, plus a page to draw on",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Oval",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "page is",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Page {0}",
+  "where": [
+   "client_code\\Dialogs\\PickPicture\\__init__.py",
+   "client_code\\Items\\WritePage\\__init__.py"
+  ]
+ },
+ {
+  "en": "Page {0} didn't look like {1}, so it's being painted again.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "pages are",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pages painted",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pages sent",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Paint fresh",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Paint it again",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Paint it fresh",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Paint my book",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py",
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Paint this book",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py",
+   "client_code\\Pages\\Book\\__init__.py",
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Painted",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py",
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Painted edition",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Painted: {0}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Painting",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Painting page {0} again. The new picture appears here in a minute or two.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Painting the cover",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py",
+   "client_code\\Dialogs\\PdfProgress\\form_template.html"
+  ]
+ },
+ {
+  "en": "Painting your book in {0} style",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pan left",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pan right",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Parent company:",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Party gown",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Party hat",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Party stars",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Password",
+  "where": [
+   "client_code\\Pages\\Auth\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Path",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Path recorded! Press Play this scene to watch it.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Patka",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Pear",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Personalised picture books",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Petite",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Photo-book printer",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick a book",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick a crayon, then tap the picture",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Pick a date",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick a day between today and next year, or Any time.",
+  "where": [
+   "server_code\\Gifts.py"
+  ]
+ },
+ {
+  "en": "Pick a face, hair, eyes and clothes until the little cartoon looks just like your child. Then every story stars them.",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick a face, hair, eyes and clothes. Everything changes live, and every story you make will star this little one.",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick a picture",
+  "where": [
+   "client_code\\Dialogs\\PickPicture\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick a story",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html",
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick a story below and {0} stars in a cartoon of it.",
+  "where": [
+   "client_code\\Pages\\Cartoons\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pick a story from the library and {0} becomes the hero.",
+  "where": [
+   "client_code\\Pages\\Shelf\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pick a style",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick one of the painting styles.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Pick one of the wrapping papers.",
+  "where": [
+   "server_code\\Gifts.py"
+  ]
+ },
+ {
+  "en": "Pick one of your heroes above, or make a new one.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pick one of your own heroes for the book.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "Pick she, he or they for the story.",
+  "where": [
+   "server_code\\Heroes.py"
+  ]
+ },
+ {
+  "en": "Pick skin tone, face, hair, eyes, a favourite outfit and maybe a crown. Add their name and pronouns.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick the day it opens",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pick who the present is from.",
+  "where": [
+   "server_code\\Gifts.py"
+  ]
+ },
+ {
+  "en": "Picture book",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "picture is",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "pictures are",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pictures show",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pigtails",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Pink",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pink lips",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Pirate hat",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Pixie",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Plaster",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Play",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Play it full screen, or download a video for the family chat (wide, reel or square).",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Play the cartoon",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Play the Little Hero App video (1:14)",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Play this scene",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Please choose a password of at least 8 characters.",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Please choose a stronger password.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "Please confirm your email first. Check your inbox for the link.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "Please enter a valid email address.",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Please enter your password.",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Please sign in first.",
+  "where": [
+   "server_code\\legal_server.py"
+  ]
+ },
+ {
+  "en": "Please tell us your name.",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py",
+   "client_code\\Pages\\Profile\\__init__.py"
+  ]
+ },
+ {
+  "en": "please try again.",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Please try again.",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "Please use at least 2 characters for your name.",
+  "where": [
+   "server_code\\Accounts.py"
+  ]
+ },
+ {
+  "en": "Please write a little more (at least 5 characters).",
+  "where": [
+   "server_code\\Feedback.py"
+  ]
+ },
+ {
+  "en": "Plum",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pointy",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Pointy chin",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Ponytail",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Pose",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pout",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Prepsto",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "Press and drag",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Press Record, then hold {0} on the picture and drag: the scene plays while you hold, and {1} follows your finger. Let go to stop.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Preview",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Previous page",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Previous scene",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Previous story",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Print it at home, or read it together on a tablet.",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Print it on plain paper (it fits Letter and A4), then get the crayons out!",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Print-ready PDF",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Print-ready: 300 dpi pages with the extra bleed edge that printers trim off.",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Printed on the first page, under {0}’s portrait.",
+  "where": [
+   "client_code\\Dialogs\\Dedication\\__init__.py"
+  ]
+ },
+ {
+  "en": "Printing your book…",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Privacy & Terms",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Privacy & Terms, and your data",
+  "where": [
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Private note (only admins see it)",
+  "where": [
+   "client_code\\Items\\FeedbackRow\\form_template.html"
+  ]
+ },
+ {
+  "en": "Pronouns",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Puffs",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Pug",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Put it on your shelf to paint it, watch it as a cartoon and share it with family.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "Pyjamas",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Questions parents ask",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Quiff",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Rain",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Rainbow",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Raincoat",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Read",
+  "where": [
+   "client_code\\Items\\FeatureStory\\__init__.py",
+   "client_code\\Items\\FeedbackRow\\form_template.html",
+   "client_code\\Items\\StoryCard\\form_template.html"
+  ]
+ },
+ {
+  "en": "Read \"{0}\" with this hero",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Read a Christmas story",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Read a story now",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html",
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Read any story with an example hero",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Read now",
+  "where": [
+   "client_code\\Items\\FeatureStory\\form_template.html"
+  ]
+ },
+ {
+  "en": "Read the book",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Read to me",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html",
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Read {0}",
+  "where": [
+   "client_code\\Items\\ShelfBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "Read, print, share",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Reading is open to everyone.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Reads:",
+  "where": [
+   "client_code\\Items\\WritePage\\__init__.py"
+  ]
+ },
+ {
+  "en": "Ready to unwrap any time",
+  "where": [
+   "client_code\\Components\\GiftBox\\__init__.py"
+  ]
+ },
+ {
+  "en": "Ready to unwrap on the day",
+  "where": [
+   "client_code\\Components\\GiftBox\\__init__.py"
+  ]
+ },
+ {
+  "en": "Record a new path",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Record a path",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Record my voice",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Record your voice",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Recording your cartoon…",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "Recording… {0}%%. Keep this tab open and in front.",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "Reel",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "reel (9:16)",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "Remove",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py",
+   "client_code\\Pages\\Studio\\__init__.py",
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Remove from shelf",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Remove hero",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Remove page",
+  "where": [
+   "client_code\\Items\\WritePage\\form_template.html"
+  ]
+ },
+ {
+  "en": "Remove page {0} and its words?",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Remove the path",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Remove the wrapping",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Remove this book from your shelf?",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Remove this page",
+  "where": [
+   "client_code\\Items\\WritePage\\form_template.html"
+  ]
+ },
+ {
+  "en": "Remove this page?",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Remove {0}?",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Removed",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py",
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Removed, with {0}",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Repaint this page",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py",
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Repainting…",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Reset your password",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Rich, glowing colours, like an old book of fairy tales.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Rosy cheeks",
+  "where": [
+   "client_code\\Items\\OptionGroup\\form_template.html"
+  ]
+ },
+ {
+  "en": "Round",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Round, soft and glossy, like an animated film.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Rubber",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Run",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sailor top",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Samples: Juniper on the cover of The Three Bears, painted by our studio. Your book keeps your own hero and pictures.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Santa",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sasha",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "Save",
+  "where": [
+   "client_code\\Dialogs\\Dedication\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html",
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Save changes",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py",
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Save my hero",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py",
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Save the gift card",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py",
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Save this hero",
+  "where": [
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Save your hero first, then add this book to your shelf.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "Saved",
+  "where": [
+   "client_code\\Dialogs\\Dedication\\__init__.py",
+   "client_code\\Dialogs\\Paint\\__init__.py",
+   "client_code\\Items\\FeedbackRow\\__init__.py"
+  ]
+ },
+ {
+  "en": "Saved from before: switching to {0} takes a moment, with no painting or waiting.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Saved styles deleted",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Saving…",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Scene",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Scene {0} of {1}",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Scenes",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "School blazer",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Screen or home printer",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "See all {0} stories",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "See every story",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "See Little Hero App",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html",
+   "client_code\\Pages\\Read\\form_template.html"
+  ]
+ },
+ {
+  "en": "See Little Hero App in about a minute",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "See the cartoons",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Send",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py",
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Send grandparents, aunts and uncles a link to {0}. They can read it and download the PDF without an account. They see {1}’s name and cartoon, never your email.",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\__init__.py"
+  ]
+ },
+ {
+  "en": "Send the link",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Send to",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Send {0} again",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Send {0} to grandparents, friends and family. They read it in any browser, no account needed, and see {1}’s name and cartoon, never your email (unless you tick the box).",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sending picture {0} of {1} to the studio…",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sending…",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sent to {0}!",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sep",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "September",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "SessionExpiredError",
+  "where": [
+   "client_code\\session_guard.py"
+  ]
+ },
+ {
+  "en": "Shaggy",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Shape of the cartoon",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Share one book with grandparents. They can read and print it without an account.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Share the link",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Share with family",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Shared! You can make another one any time.",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "she / her",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html",
+   "client_code\\lh.py"
+  ]
+ },
+ {
+  "en": "Shelf",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "Short",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Show",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py",
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Show my email address so they can write back",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Show the drawing of this picture",
+  "where": [
+   "lh-3d-boot.js"
+  ]
+ },
+ {
+  "en": "Show the drawings",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Shown to other people",
+  "where": [
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Siblings, cousins, best friends: up to 12 heroes, with reading stars for every bedtime.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Side look",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Side part",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Side pony",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Sign in",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Auth\\__init__.py",
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Sign in to continue to Little Hero App.",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py",
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Sign out",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Sign up free",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Sign up free and make your own copy",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sign up free to download",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Sign up free to make a video of this cartoon",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sign up to design a hero",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Signed out. See you soon!",
+  "where": [
+   "client_code\\Layouts\\Shell\\__init__.py",
+   "client_code\\Pages\\Profile\\__init__.py"
+  ]
+ },
+ {
+  "en": "Skin tone",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Skin tone {0}",
+  "where": [
+   "client_code\\Items\\OptionGroup\\__init__.py"
+  ]
+ },
+ {
+  "en": "Skip",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Skirt",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Sky",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sleep",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sleep tight, little hero.",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Small and grand wonder",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Smile",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py",
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Smiley",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Smirk",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Snow",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Snowy nights, a sleigh that needs a helper, a reindeer who lost his jingle. Read a Christmas story right now, no account needed, then make your child the hero of every page.",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "Snub",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Soft",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Soft gouache paint, like a classic bedtime picture book.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Soft square",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Someone who loves {0} shared this book and recorded themselves reading it. Press Read to me to hear their voice, page by page.",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "Someone who loves {0} shared this book with you. Read it together, or download it to print.",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "Something to say (optional)",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Something {0} says (optional)",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sound",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Sound effects",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Space buns",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Sparkles",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sparkly",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Speech bubble",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Spiky",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Spin",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sporty",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Square",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html",
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "square (1:1)",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "Stand still",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Star band",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Star paint",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Starring",
+  "where": [
+   "client_code\\Dialogs\\MakeBook\\form_template.html",
+   "client_code\\Pages\\Library\\form_template.html"
+  ]
+ },
+ {
+  "en": "starring your child",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Starring {0}",
+  "where": [
+   "client_code\\Items\\ToonCard\\__init__.py"
+  ]
+ },
+ {
+  "en": "Starry",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Starry night",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Stars",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Stars in {0}",
+  "where": [
+   "client_code\\Items\\HeroCard\\__init__.py"
+  ]
+ },
+ {
+  "en": "Start",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\form_template.html"
+  ]
+ },
+ {
+  "en": "Start fresh",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Start from a blank page, or take a story from the library and make it yours. Pick a picture for every page: your hero steps into each one.",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Start from a blank page, or take any story here and change the words, pictures and pages.",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html"
+  ]
+ },
+ {
+  "en": "Start over",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "Start the studio",
+  "where": [
+   "client_code\\Components\\MakeYours\\form_template.html"
+  ]
+ },
+ {
+  "en": "Start this cartoon over?",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Start writing",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Starting from {0}. Make it yours!",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Starting from “{0}”. Change anything you like: the library copy stays as it is.",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Still",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Stop",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Stop reading",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Stories",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "stories to explore",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "stories, one little hero",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "stories, or write your own",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Story",
+  "where": [
+   "client_code\\router.py",
+   "lh-3d-boot.js"
+  ]
+ },
+ {
+  "en": "Story deleted.",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Story library",
+  "where": [
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "story times",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Storybook",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Straight",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Stripes",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Strong jaw",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Studio",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Submit feedback",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Sun hat",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Sunglasses",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Sunshine",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Super cape",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Surprise me",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Surprised",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Sway",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sweet dreams, {name}. We love you to the moon and back.",
+  "where": [
+   "client_code\\Dialogs\\MakeBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "Sweet dreams. Tap to wake the screen.",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Swim goggles",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Switch to {0}",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Switched to the saved {0} pictures: no waiting!",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Switching a book between 3D and drawings isn't ready yet. Please try again later.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "Swoop",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "T-shirt",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Talk",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Tall",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Tap a face to change who stars in the whole library.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Tap a word to add it where you are typing. It turns into the name and words of whoever stars in the book.",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Tap the bow!",
+  "where": [
+   "client_code\\Components\\GiftBox\\__init__.py"
+  ]
+ },
+ {
+  "en": "Tapered",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Tee + shorts",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Thanks! You've sent a lot of messages this hour. Please try again a bit later.",
+  "where": [
+   "server_code\\Feedback.py"
+  ]
+ },
+ {
+  "en": "That account no longer exists.",
+  "where": [
+   "server_code\\Admin.py"
+  ]
+ },
+ {
+  "en": "That book can't be opened any more.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "That book isn't on your shelf.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "That book was already on your shelf. Here it is!",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "That book was already on your shelf: here is its cartoon!",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "That cartoon can't be opened any more.",
+  "where": [
+   "server_code\\Cartoons.py"
+  ]
+ },
+ {
+  "en": "That cartoon isn't on your shelf.",
+  "where": [
+   "server_code\\Cartoons.py"
+  ]
+ },
+ {
+  "en": "That didn't work.",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "That didn’t work.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "That didn’t work. Check your connection and try again.",
+  "where": [
+   "client_code\\Components\\Reader\\__init__.py",
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "That direction couldn't be saved. Please try again.",
+  "where": [
+   "server_code\\Cartoons.py"
+  ]
+ },
+ {
+  "en": "That doesn't look like a web address. Paste the Image Enhancer app's address.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "That email and password don't match.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "That hero isn't on your shelf.",
+  "where": [
+   "server_code\\Heroes.py"
+  ]
+ },
+ {
+  "en": "That isn't a sound recording.",
+  "where": [
+   "server_code\\Voice.py"
+  ]
+ },
+ {
+  "en": "That look didn't come through. Please try again.",
+  "where": [
+   "server_code\\Heroes.py"
+  ]
+ },
+ {
+  "en": "That message no longer exists.",
+  "where": [
+   "server_code\\Feedback.py"
+  ]
+ },
+ {
+  "en": "That page couldn't be sent. Check your connection and try again.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "That page is for admins only.",
+  "where": [
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "That page isn't in this book.",
+  "where": [
+   "server_code\\Painting.py",
+   "server_code\\Voice.py"
+  ]
+ },
+ {
+  "en": "That picture is the wrong size. Please try again.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "That story isn't in the library.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "That story isn't one of yours.",
+  "where": [
+   "server_code\\UserStories.py"
+  ]
+ },
+ {
+  "en": "That's a lot of new heroes in one hour. Please try again later.",
+  "where": [
+   "server_code\\Heroes.py"
+  ]
+ },
+ {
+  "en": "That's a lot of new stories in one hour. Try again a little later.",
+  "where": [
+   "server_code\\UserStories.py"
+  ]
+ },
+ {
+  "en": "That's a lot of painting for one day. Please try again tomorrow.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "The app reads each page aloud and turns the pages by itself. Lovely for wind-down time.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "The blank book: every picture has a space where your hero goes.",
+  "where": [
+   "client_code\\Pages\\Story\\__init__.py"
+  ]
+ },
+ {
+  "en": "The book shows its drawings again. The painted pictures stay saved, so you can switch back to them any time.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The card couldn’t be made: {0}",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "The cartoon isn't ready yet.",
+  "where": [
+   "client_code\\Components\\Toon\\__init__.py"
+  ]
+ },
+ {
+  "en": "The cartoon plays once from the start and is recorded as a {0} {1} video ({2}). Keep this tab open and in front while it records.",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "The child's skin colour came out different from the drawing, even after painting it again. Open the page (marked below the book) and press Repaint this page.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "The cover picture couldn't be attached. Please try again.",
+  "where": [
+   "server_code\\EmailBook.py"
+  ]
+ },
+ {
+  "en": "The device’s reading voice",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "The drawing",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "The email couldn't be sent just now. Please try again in a minute.",
+  "where": [
+   "server_code\\EmailBook.py"
+  ]
+ },
+ {
+  "en": "The End",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "lh-book.js",
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "The End.",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "The example shelf",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "The gift card is in your downloads. Print it and put it under the tree!",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "The Goodnight page",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "the hero of every page",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "The library",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html"
+  ]
+ },
+ {
+  "en": "The link is off. The old link no longer works.",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\__init__.py"
+  ]
+ },
+ {
+  "en": "The narrator is this device’s reading voice. Record your voice in the book and the cartoon uses it.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "The painted edition",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The painting studio can't be reached right now. Your pages wait and go as soon as it answers.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The painting studio isn't open yet. Please come back soon.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The painting studio isn't ready yet. Please try again later.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "The painting studio isn't switched on yet.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "The painting studio isn't switched on yet. Please try again later.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "The PDF could not be made: {0}",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "The picture didn't arrive. Please try again.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "The pictures couldn't be sent. Please try again.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The pictures from the painting studio instead of the drawings.",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "The pictures of this book were painted in {0} style. Pick another style to paint it again: the pictures you have now stay until the new ones are ready, and every style you've used is saved, so switching back is instant.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The pictures saved from earlier paintings are deleted. The painting on your book now stays. Going back to another style means painting it again.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The recording couldn’t be saved. Check your connection and try again.",
+  "where": [
+   "client_code\\Components\\Reader\\__init__.py"
+  ]
+ },
+ {
+  "en": "The recording didn't arrive. Please try again.",
+  "where": [
+   "server_code\\Voice.py"
+  ]
+ },
+ {
+  "en": "The recording was empty. Check your microphone and try again.",
+  "where": [
+   "server_code\\Voice.py"
+  ]
+ },
+ {
+  "en": "The rest are on their way.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The rest should be ready in {0}. You can close the book: painting carries on.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The stories",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "The studio is taking a short break. Your pages wait in line and get painted after it.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The studio's computer is resting right now. Your pages wait in line and get painted when it's back on.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The studio's computer is resting right now: the rest get painted when it's back on.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "The title",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "The title and The End play by themselves. Pick a scene (the numbers under the cartoon, or the arrows here) to direct it.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "The video couldn’t be made",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "The video is made right here in your browser while the cartoon plays once. Nothing is uploaded.",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\form_template.html"
+  ]
+ },
+ {
+  "en": "The video loads from YouTube when you press play.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "The whole cartoon",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "The wrapping is off. The family link opens the book.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "The {0} made from it will be removed too.",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Their books are removed from your shelf too. PDFs you already downloaded stay yours.",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "These documents have changed. Please reload the page.",
+  "where": [
+   "server_code\\legal_server.py"
+  ]
+ },
+ {
+  "en": "they / them",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html",
+   "client_code\\lh.py"
+  ]
+ },
+ {
+  "en": "They can also hear the pages you recorded, in your voice.",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\__init__.py"
+  ]
+ },
+ {
+  "en": "Thick",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Thin",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "This account is disabled.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "This book",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "This book belongs to",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "This book can't be opened any more, so it can't be emailed.",
+  "where": [
+   "server_code\\EmailBook.py"
+  ]
+ },
+ {
+  "en": "This book can't be painted.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "This book is private",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "This browser can’t make videos: try Chrome, Edge or Safari on a computer.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "This cartoon is private",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "client_code\\Pages\\Cartoon\\form_template.html"
+  ]
+ },
+ {
+  "en": "This Christmas, the hero of the story is <em>your child</em>",
+  "where": [
+   "client_code\\themes.py"
+  ]
+ },
+ {
+  "en": "This colouring book belongs to",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "This family link doesn’t work",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "client_code\\Pages\\Read\\form_template.html"
+  ]
+ },
+ {
+  "en": "this hero",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "This is the style on your book now. Paint it fresh for new pictures in the same style.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "This link doesn't work any more. Ask for a new one.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "This link doesn't work. Ask for a new one.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "This one is still wrapped",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "This picture may not look like {0}: the skin colour came out different from the drawing. Press Repaint this page, or switch Painted off to show the drawing.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Tiara",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Tiger stripes",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Tiny",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Tiny smile",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Tip: press Record my voice in the reader, and they hear you read it.",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\__init__.py"
+  ]
+ },
+ {
+  "en": "Title",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html",
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "To",
+  "where": [
+   "lh-book.js"
+  ]
+ },
+ {
+  "en": "Tomato",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Tonight’s story could star them",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Too many wrong attempts. Wait a while, or reset your password.",
+  "where": [
+   "client_code\\auth.py"
+  ]
+ },
+ {
+  "en": "Toothy",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Top bun",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Toulouse",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Tracksuit",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Triangle",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Try again",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "Try it in a story",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Try the missing pages again",
+  "where": [
+   "client_code\\Dialogs\\Paint\\form_template.html"
+  ]
+ },
+ {
+  "en": "Turn pages together on any screen, press “Read to me”, or download a square PDF for the fridge, Grandma, a photo-book printer or the crayon box.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Turn the link off",
+  "where": [
+   "client_code\\Dialogs\\FamilyLink\\form_template.html"
+  ]
+ },
+ {
+  "en": "Tutu",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Twelve square pages: a cover with your child, a “This book belongs to” page with your dedication, nine illustrated story pages and a happy “The End”. It prints nicely at home. For a photo-book printer, choose the print-ready version: 300 dpi pages in 8 × 8 in, 8.5 × 8.5 in or 20 × 20 cm, with the extra 3 mm bleed edge printers ask for. There is a colour-me-in outline version too.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Type at least one email address.",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py",
+   "server_code\\EmailBook.py"
+  ]
+ },
+ {
+  "en": "Type your child’s name first, so the stories can use it.",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py"
+  ]
+ },
+ {
+  "en": "Type your name, so they know who it's from.",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py",
+   "server_code\\EmailBook.py"
+  ]
+ },
+ {
+  "en": "Uncle",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Undo",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Unknown status.",
+  "where": [
+   "server_code\\Feedback.py"
+  ]
+ },
+ {
+  "en": "Unpacking the 3D world…",
+  "where": [
+   "lh-3d-boot.js"
+  ]
+ },
+ {
+  "en": "Unsaved changes",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Unwrap an example",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Unwrapped on {0}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Unwrapped on {0}. Send the link again any time.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Up to 12. Each child (or cousin, or grandchild) gets their own.",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Upload it to your photo-book printer as a square {0} book. The printer trims off the bleed edge, so nothing important sits near it.",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Use the painted pictures",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Video made",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\form_template.html"
+  ]
+ },
+ {
+  "en": "Videos carry the music, sound effects and recorded voices (a device’s reading voice can’t be recorded).",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Waiting to reach the painting studio. It will be sent again in a moment.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Walk",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Watch",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Watch & keep",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Watch a cartoon",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Watch as a cartoon",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html",
+   "client_code\\Pages\\Read\\form_template.html",
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "Watch on YouTube ↗",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Watch or share",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Watch the cartoon",
+  "where": [
+   "client_code\\Items\\ToonCard\\__init__.py"
+  ]
+ },
+ {
+  "en": "Watercolour",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "Wave",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py",
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Wavy",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "We made this for Mila. Read it together at bedtime!",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "We made this for {0}. Read it together at bedtime!",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "We'll email you a link to choose a new one.",
+  "where": [
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "We'll email you a link to choose a new password.",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Welcome",
+  "where": [
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "Welcome back",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py",
+   "client_code\\Pages\\Auth\\form_template.html"
+  ]
+ },
+ {
+  "en": "Welcome back!",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "Welcome to Little Hero App!",
+  "where": [
+   "client_code\\Pages\\Auth\\__init__.py"
+  ]
+ },
+ {
+  "en": "What does the PDF look like?",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "What happens on this page?",
+  "where": [
+   "client_code\\Items\\WritePage\\form_template.html"
+  ]
+ },
+ {
+  "en": "What it is about",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "What you can do with this book",
+  "where": [
+   "client_code\\Pages\\Book\\form_template.html"
+  ]
+ },
+ {
+  "en": "What you can do with this story",
+  "where": [
+   "client_code\\Pages\\Story\\form_template.html"
+  ]
+ },
+ {
+  "en": "What {0} does",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Where do the stories come from?",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html",
+   "client_code\\Pages\\Library\\form_template.html"
+  ]
+ },
+ {
+  "en": "Where in the cartoon",
+  "where": [
+   "lh-toon.js"
+  ]
+ },
+ {
+  "en": "Where will you print it?",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Which book?",
+  "where": [
+   "client_code\\Dialogs\\Pdf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Whiskers",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Who can see my child’s name and cartoon?",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Wide",
+  "where": [
+   "client_code\\Pages\\Cartoon\\form_template.html",
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "wide (16:9)",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "Wiggly",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Wink",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Wipe",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Wizard hat",
+  "where": [
+   "lh-avatar.js"
+  ]
+ },
+ {
+  "en": "Wrap a book as a present from Grandma, Grandpa or Santa. The link shows the present and counts the sleeps; on the day, your child taps the bow to unwrap it.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Wrap it",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py",
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Wrap it again",
+  "where": [
+   "client_code\\Pages\\Read\\form_template.html"
+  ]
+ },
+ {
+  "en": "Wrap it back up",
+  "where": [
+   "client_code\\Pages\\Read\\form_template.html"
+  ]
+ },
+ {
+  "en": "Wrap {0} as a present. Until the day you pick, the family link shows a wrapped present with a “To {1}” tag and counts the sleeps; on the day, {2} taps the bow and the paper falls away.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Wrapped! Copy the link or save the gift card.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Wrapped! Send this link. It can be opened straight away.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Wrapped! Send this link. It opens on {0}.",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "Wrapping paper",
+  "where": [
+   "client_code\\Dialogs\\Gift\\form_template.html"
+  ]
+ },
+ {
+  "en": "Write",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Write a story",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\Pages\\Library\\form_template.html",
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "Write your own story",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html",
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "xMaxYMid slice",
+  "where": [
+   "client_code\\Components\\Scene\\__init__.py"
+  ]
+ },
+ {
+  "en": "xMidYMid slice",
+  "where": [
+   "client_code\\Components\\Scene\\__init__.py"
+  ]
+ },
+ {
+  "en": "Yes! Every story can be read, listened to and watched as a cartoon with an example hero, no account needed. A free account lets you design your own child’s hero, keep a bookshelf, download PDFs, record your voice and have books painted.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Yes, and it can’t arrive late. On your book’s page press Gift it, pick the wrapping paper, who it’s from and the day it opens (Christmas Eve, Christmas Day, any day, or straight away). The book’s family link then shows a wrapped present that counts the sleeps, and on the day your child taps the bow to unwrap it. Save the gift card with its QR code to print and put under the tree. Grown-ups can peek inside first to check the spelling and the likeness.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Yes, carry on",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Yes. Designing heroes, making books and downloading the PDFs are all free.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Yes. Open “Write” to start from a blank page, or take any story from the library and change the words, the pictures and the number of pages. Your hero steps into every picture you choose, and your stories stay private to you. Make one into a book to read it aloud, print it or share it with family.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "You",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "You can make it again any time from the library.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "You can only change your own books.",
+  "where": [
+   "server_code\\Books.py",
+   "server_code\\Gifts.py",
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "You can only change your own heroes.",
+  "where": [
+   "server_code\\Heroes.py"
+  ]
+ },
+ {
+  "en": "You can only change your own stories.",
+  "where": [
+   "server_code\\UserStories.py"
+  ]
+ },
+ {
+  "en": "You can only check your own books.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "You can only direct cartoons of your own books.",
+  "where": [
+   "server_code\\Cartoons.py"
+  ]
+ },
+ {
+  "en": "You can only email your own books.",
+  "where": [
+   "server_code\\EmailBook.py"
+  ]
+ },
+ {
+  "en": "You can only paint your own books.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "You can only record your own books.",
+  "where": [
+   "server_code\\Voice.py"
+  ]
+ },
+ {
+  "en": "You can only remove your own books.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "You can only remove your own heroes.",
+  "where": [
+   "server_code\\Heroes.py"
+  ]
+ },
+ {
+  "en": "You can only remove your own stories.",
+  "where": [
+   "server_code\\UserStories.py"
+  ]
+ },
+ {
+  "en": "You can only see your own books.",
+  "where": [
+   "server_code\\Painting.py"
+  ]
+ },
+ {
+  "en": "You can only share your own books.",
+  "where": [
+   "server_code\\Books.py"
+  ]
+ },
+ {
+  "en": "You can only wrap your own books.",
+  "where": [
+   "server_code\\Gifts.py"
+  ]
+ },
+ {
+  "en": "You can't disable your own account.",
+  "where": [
+   "server_code\\Admin.py"
+  ]
+ },
+ {
+  "en": "You can't remove your own admin rights.",
+  "where": [
+   "server_code\\Admin.py"
+  ]
+ },
+ {
+  "en": "You changed this story earlier and didn't save it. Pick up where you left off?",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "You've sent a lot of books today. Please try again tomorrow.",
+  "where": [
+   "server_code\\EmailBook.py"
+  ]
+ },
+ {
+  "en": "Your account",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your book is on its way to the painting studio!",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your book is ready!",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py",
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Your books",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your bookshelf",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html",
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "Your cartoon is ready! It’s on your shelf as a book too.",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Your cartoon video is ready!",
+  "where": [
+   "client_code\\Dialogs\\ToonVideo\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your cartoons",
+  "where": [
+   "client_code\\Pages\\Cartoons\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your child is a cartoon you build from choices. Nothing to upload, nothing to leak.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your child’s name",
+  "where": [
+   "client_code\\Pages\\Studio\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your colouring book is ready!",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your draft",
+  "where": [
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "Your family",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "your family",
+  "where": [
+   "client_code\\Pages\\Read\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your hero",
+  "where": [
+   "client_code\\Pages\\Studio\\__init__.py",
+   "client_code\\Pages\\Studio\\form_template.html",
+   "client_code\\books.py"
+  ]
+ },
+ {
+  "en": "your hero",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py",
+   "client_code\\Dialogs\\Gift\\__init__.py",
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your heroes",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your hero’s name in the story",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your name",
+  "where": [
+   "client_code\\Pages\\Auth\\form_template.html",
+   "client_code\\Pages\\Profile\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your name, as they know you",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your own idea, starting from “Once upon a time”.",
+  "where": [
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your profile",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html",
+   "client_code\\router.py"
+  ]
+ },
+ {
+  "en": "Your recorded voice",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your recorded voice, then the device voice",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your stories",
+  "where": [
+   "client_code\\Pages\\Library\\form_template.html",
+   "client_code\\Pages\\Write\\form_template.html"
+  ]
+ },
+ {
+  "en": "Your story",
+  "where": [
+   "client_code\\Items\\StoryCard\\__init__.py",
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your story is saved.",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "Your voice on {0}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "Zoom in",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Zoom out",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "Zzz",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} ago",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} being painted again because the child didn't look like the drawing.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} book",
+  "where": [
+   "client_code\\Items\\HeroCard\\__init__.py",
+   "client_code\\Pages\\Studio\\__init__.py",
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} books",
+  "where": [
+   "client_code\\Items\\HeroCard\\__init__.py",
+   "client_code\\Pages\\Studio\\__init__.py",
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} cartoon",
+  "where": [
+   "client_code\\Pages\\Cartoons\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} cartoons",
+  "where": [
+   "client_code\\Pages\\Cartoons\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} couldn't be painted",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} day",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} days",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} gift card.png",
+  "where": [
+   "client_code\\Dialogs\\Gift\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} hairstyles, {1} skin tones, {2} face shapes, hijab, patka and kippah, {3} kinds of glasses, capes and crowns. “Surprise me” for wild ideas.",
+  "where": [
+   "client_code\\Pages\\Landing\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} hears your recorded voice where you recorded a page, and the device’s reading voice elsewhere.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} hour",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} hours",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} isn’t in this picture, so the camera tells this scene.",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} may not look like {1}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} min",
+  "where": [
+   "client_code\\Items\\StoryCard\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} minute",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} minutes",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} missing page",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} missing pages",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} month",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} months",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} of {1} pages",
+  "where": [
+   "client_code\\Pages\\Write\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} of {1} pages are painted. Open Details to send the others again.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} of {1} pages are saved from before; the other {2} get painted.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} of {1} pages painted.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} of {1} pages painted{2}. You can close the book: painting carries on, and new pictures appear here as they arrive.{3}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} of {1} saved",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} page",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} page is",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} page {1} of {2}",
+  "where": [
+   "client_code\\Dialogs\\PdfProgress\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} pages",
+  "where": [
+   "client_code\\Items\\StoryCard\\__init__.py",
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} pages are",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} people",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} person",
+  "where": [
+   "client_code\\Dialogs\\EmailBook\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} picture",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} picture is",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} pictures",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} pictures are",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} sent to the studio, {1} couldn't be sent: {2}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} story pages",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} time",
+  "where": [
+   "client_code\\Items\\ShelfBook\\__init__.py",
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} times",
+  "where": [
+   "client_code\\Items\\ShelfBook\\__init__.py",
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} to gift, email or share it.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} to paint it.",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} waiting ahead of yours.",
+  "where": [
+   "client_code\\Dialogs\\Paint\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} walks the path you recorded ({1}).",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "{0} week",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} weeks",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} year",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "{0} years",
+  "where": [
+   "client_code\\state.py"
+  ]
+ },
+ {
+  "en": "© Little Hero App",
+  "where": [
+   "client_code\\Layouts\\Shell\\form_template.html"
+  ]
+ },
+ {
+  "en": "© {0} Little Hero App",
+  "where": [
+   "client_code\\Layouts\\Shell\\__init__.py"
+  ]
+ },
+ {
+  "en": "· automatic",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "· directed by you",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "· member since",
+  "where": [
+   "client_code\\Pages\\Profile\\__init__.py"
+  ]
+ },
+ {
+  "en": "· plays by itself",
+  "where": [
+   "client_code\\Pages\\Cartoon\\__init__.py"
+  ]
+ },
+ {
+  "en": "· ready in {0}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ },
+ {
+  "en": "★ = one story time, read to the last page",
+  "where": [
+   "client_code\\Pages\\Shelf\\form_template.html"
+  ]
+ },
+ {
+  "en": "★ Read {0}",
+  "where": [
+   "client_code\\Pages\\Book\\__init__.py"
+  ]
+ }
+]

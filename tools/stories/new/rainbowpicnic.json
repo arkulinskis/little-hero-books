@@ -1,0 +1,35 @@
+{
+ "key": "rainbowpicnic",
+ "order": 55,
+ "title": "{name}’s Rainbow Picnic",
+ "plain": "The Rainbow Picnic",
+ "source": "A brand-new story, written for Little Hero App.",
+ "blurb": "Every friend brings one colour. But who will bring the purple?",
+ "color": "#8a6bd8",
+ "original": true,
+ "pages": [
+  "One sunny morning, {name} made six invitations, each one a different colour: red, orange, yellow, green, blue and purple. On every card {he} wrote: “Come to my Rainbow Picnic! Please bring something the same colour as your card.”",
+  "On the day of the picnic, {name} spread a big blanket under the old oak tree. The first guest to arrive was Hen, carrying a wobbly red jelly. “Red!” said {name}, and {he} put it right at the start of the row.",
+  "Next came Hare with a bunch of crunchy orange carrots, and Duck with a big wedge of yellow cheese. “Orange and yellow!” said {name}, and {he} laid them down next to the jelly. The row was getting brighter and brighter.",
+  "Frog hopped up with a crisp green cabbage, and Mouse pushed along a bright blue teapot full of peppermint tea. “Green and blue!” cheered {name}. Now there was only one colour still missing. Purple!",
+  "At last little Hedgehog came shuffling along, very slowly, with empty paws. “I’m sorry,” he whispered. “I looked everywhere, but I couldn’t find anything purple. I’m too small to reach the good things.” He gave a little sniff.",
+  "{name} knelt down beside him. “Being small can be very useful,” {he} said. “Let’s look together, down low, where only you can see.” So Hedgehog sniffed under the bramble bush, and there, hiding in the shade, were the juiciest purple blackberries.",
+  "Hedgehog carried the berries proudly to the end of the row. Red, orange, yellow, green, blue and purple! “A rainbow picnic!” everybody shouted. Hedgehog was so happy that all his prickles stood up straight.",
+  "Just then, a little cloud drifted over and sprinkled them with a sunny shower. When it passed, a real rainbow stretched across the sky, with exactly the same colours as their picnic. “It came to join us!” laughed {name}.",
+  "They ate every carrot, crumb and blackberry, and drank all the peppermint tea. Then Hedgehog curled up next to {name}. “A rainbow needs every colour,” said {name}, “even the littlest one.” And Hedgehog smiled the biggest smile of all."
+ ],
+ "scenes": {
+  "cover": [["meadow", {"sd": 301}], ["rainbow", 560, 520, 400], ["hen", 420, 600, 0.55, {}], ["hare", 820, 610, 0.55, {}], ["blanket", 320, 590, 600, 90, "#FFF1DE"], ["jelly", 400, 660, 0.55], ["carrot", 450, 630, 0.6, -90], ["cheese", 580, 660, 0.6], ["cabbage", 670, 665, 0.8], ["teapot", 760, 668, 0.5], ["berries", 860, 640, 1.8], ["hedgehog", 900, 690, 1.1, true], ["hero", {"x": 190, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["meadow", {"sd": 303}], ["flower", 860, 660, "#EF5A36", 1.4], ["flower", 900, 640, "#4EA8F5", 1.2], ["hen", 570, 690, 0.65, {"flip": true}], ["hare", 700, 690, 0.6, {"flip": true}], ["frog", 830, 690, 0.5, {"flip": true}], ["speech", 600, 240, 320, 64, "Rainbow Picnic!", 480], ["sparkles", 470, 470, 70, 6, 305], ["hero", {"x": 330, "y": 690, "s": 0.92, "pose": "wave", "mood": "laugh"}]],
+   [["meadow", {"sd": 307, "trees": false}], ["oak", 800, 600, 1], ["blanket", 300, 590, 520, 90, "#FFF1DE"], ["picnic", 400, 660, 0.7], ["hen", 640, 680, 0.6, {"flip": true}], ["jelly", 520, 665, 0.6], ["hero", {"x": 200, "y": 690, "s": 0.92, "pose": "point", "mood": "happy"}]],
+   [["meadow", {"sd": 309, "trees": false}], ["oak", 840, 600, 0.95], ["hare", 650, 600, 0.55, {"flip": true}], ["duck", 780, 610, 0.65, {"flip": true}], ["blanket", 300, 590, 560, 90, "#FFF1DE"], ["jelly", 400, 665, 0.55], ["carrot", 450, 635, 0.6, -90], ["carrot", 455, 655, 0.6, -90], ["cheese", 600, 665, 0.6], ["hero", {"x": 200, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+   [["meadow", {"sd": 311, "trees": false}], ["oak", 860, 600, 0.95], ["frog", 700, 600, 0.45, {"flip": true}], ["mouse", 800, 690, 0.6, {"flip": true}], ["blanket", 300, 590, 520, 90, "#FFF1DE"], ["jelly", 380, 665, 0.5], ["carrot", 420, 640, 0.55, -90], ["cheese", 530, 665, 0.5], ["cabbage", 610, 668, 0.75], ["teapot", 700, 668, 0.45], ["txt", 770, 520, 60, "?", "#8A6BD8", 8], ["hero", {"x": 190, "y": 690, "s": 0.92, "pose": "hold", "mood": "wow"}]],
+   [["meadow", {"sd": 313}], ["bush", 820, 600, 1.4, "#3E8E4E"], ["hedgehog", 600, 690, 1.4, true], ["txt", 600, 540, 34, "sniff…", "#FFFFFF", -6], ["hero", {"x": 360, "y": 690, "s": 0.92, "pose": "hold", "mood": "sad"}]],
+   [["meadow", {"sd": 315, "trees": false}], ["bush", 680, 650, 2.4, "#3E8E4E"], ["berries", 600, 610, 2], ["berries", 690, 590, 2], ["berries", 760, 620, 2], ["hedgehog", 650, 690, 1.3, true], ["sparkles", 690, 600, 90, 5, 317], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "point", "mood": "laugh"}]],
+   [["meadow", {"sd": 319, "trees": false}], ["oak", 880, 600, 0.95], ["hen", 420, 600, 0.5, {}], ["hare", 560, 600, 0.5, {}], ["duck", 690, 605, 0.55, {"flip": true}], ["blanket", 300, 590, 620, 90, "#FFF1DE"], ["jelly", 370, 665, 0.5], ["carrot", 420, 640, 0.55, -90], ["cheese", 530, 665, 0.5], ["cabbage", 620, 668, 0.75], ["teapot", 710, 668, 0.45], ["berries", 800, 645, 1.8], ["hedgehog", 860, 690, 1.1, true], ["txt", 600, 260, 46, "A rainbow picnic!", "#FFC93C", -5], ["sparkles", 600, 260, 220, 8, 321], ["hero", {"x": 190, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+   [["meadow", {"sd": 323, "trees": false}], ["rainbow", 560, 560, 440], ["cloud", 120, 150, 0.9, "#E3E8F2"], ["rain", 14, 325], ["hen", 560, 690, 0.55, {"flip": true}], ["frog", 680, 690, 0.45, {"flip": true}], ["hedgehog", 790, 690, 1, true], ["mouse", 880, 690, 0.5, {"flip": true}], ["hero", {"x": 330, "y": 690, "s": 0.92, "pose": "point", "mood": "laugh"}]],
+   [["meadow", {"sd": 327, "trees": false}], ["rainbow", 500, 520, 330], ["oak", 880, 600, 0.95], ["blanket", 200, 590, 640, 90, "#FFF1DE"], ["picnic", 640, 660, 0.6], ["teapot", 560, 668, 0.45], ["mug", 500, 660, 0.6], ["hedgehog", 430, 690, 1.1, true], ["hearts", 440, 300, 3], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "hold", "mood": "laugh"}]]
+  ]
+ }
+}

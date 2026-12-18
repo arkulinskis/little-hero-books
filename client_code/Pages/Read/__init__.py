@@ -25,7 +25,7 @@ class Read(ReadTemplate):
         b, hero = r["book"], r["book"]["hero"]
         self._story, self._hero, self._gift, self._mounted = r["story"], hero, b.get("gift"), False
         self.book = books.as_book(r["story"], hero, dedication=b["dedication"], created=b["created"], voice=b.get("voice") or {},
-                                  paint=b.get("paint") or {})
+                                  paint=b.get("paint") or {}, look3d=b.get("look3d") is not False)
         self.cta.hero = hero
         self.toon_link.url = router.href("cartoon", "link", self._key)
         self.gift_box.add_event_handler("unwrapped", self._unwrapped)

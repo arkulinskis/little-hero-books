@@ -1,0 +1,34 @@
+{
+ "key": "diddle",
+ "order": 45,
+ "title": "{name} and the Cow Who Jumped Over the Moon",
+ "plain": "Hey Diddle Diddle",
+ "source": "Retold and expanded from the nursery rhyme “Hey Diddle Diddle” (printed in the 1760s), in the public domain.",
+ "blurb": "A fiddling cat, a laughing dog, a runaway dish and a cow with a very big plan.",
+ "color": "#6a5acd",
+ "pages": [
+  "One bright moonlit night, {name} could not fall asleep. From the garden came a funny little tune: diddle-dee, diddle-dum! {name} tiptoed to the window, and what do you think {he} saw?",
+  "The cat was sitting on the garden fence, playing a fiddle! “Hey diddle diddle!” sang Cat. “Come out and play! Tonight is a very special night.” {name} waved, and Cat waved back with her bow.",
+  "{name} pulled on {his} boots and ran outside. There stood the cow in the middle of the field, stretching her legs. “Tonight,” said Cow, “I am going to jump over the moon!”",
+  "“That’s much too high!” said {name}. “Not if you help me count,” said Cow. So {name} counted: “One… two… THREE!” Cow ran, Cow leaped, and up, up, up she went.",
+  "Over the moon sailed Cow, with her tail streaming behind her like a ribbon. “Moo-hoo-hoo!” she cheered. The moon smiled. {name} clapped and cheered until {his} hands tingled.",
+  "The little dog laughed and laughed to see such fun. He laughed so hard that he rolled over and kicked his paws in the air. {name} laughed too, because laughing is catching, you know. Even the moon began to giggle.",
+  "Then, clatter, clatter! Out of the kitchen ran the dish, hand in hand with the spoon. “Where are you going?” called {name}. “To the moonlight dance!” said Dish. “Come along!” said Spoon.",
+  "{name} followed them down to the pond, where the frogs croaked a song and the stars twinkled. Cat played the fiddle, Cow came floating down, and everybody danced in a big happy circle, round and round and round again.",
+  "When the sky turned pink, they all tiptoed home. Cow went back to her field, Dish and Spoon hopped onto the kitchen shelf, and {name} snuggled into bed. In the morning, the dish gave {him} a tiny wink."
+ ],
+ "scenes": {
+  "cover": [["nightGarden", {"house": false, "sd": 131, "moonX": 2000}], ["moonBig", 520, 260, 90], ["cow", 560, 180, 0.5, {}], ["cat", 150, 690, 0.8, {}], ["txt", 150, 470, 44, "♪", "#FFE9A8", -8], ["dog", 840, 690, 0.9, {"flip": true}], ["bowl", 680, 690, 1.3, "#FFFFFF", {"spoon": true}], ["hero", {"x": 380, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["room", {"wall": "#DCEBFF", "floor": "#C9A27A", "dot": "#B8D3F5", "window": [540, 70, 220, 190], "night": true, "curtain": "#FFC93C", "seed": 13}], ["bed", 250, 680, 340, 150, "#6A5ACD"], ["txt", 700, 330, 40, "♪ ♫", "#FFE9A8", -8], ["hero", {"x": 600, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["nightGarden", {"sd": 133}], ["fence", 600, 300, 1000], ["cat", 640, 530, 0.85, {"flip": true}], ["txt", 560, 380, 44, "♪ ♫", "#FFE9A8", -8], ["speech", 700, 150, 380, 64, "Hey diddle diddle!", 640], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "wave", "mood": "laugh"}]],
+   [["nightGarden", {"house": false, "sd": 135}], ["fence", 540, -10, 340], ["cow", 640, 680, 0.8, {"flip": true}], ["boots", 120, 690, 0.7], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "run", "mood": "wow"}]],
+   [["nightGarden", {"house": false, "sd": 137, "moonX": 760}], ["cow", 600, 520, 0.7, {}], ["txt", 600, 250, 60, "THREE!", "#FFC93C", -6], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["sky", "#2E2A63"], ["stars", 40, 600, 139], ["hills", "#3E6E5A", "#4E8A62"], ["moonBig", 520, 330, 110], ["cow", 560, 210, 0.6, {}], ["streak", 150, 400, 420, 220], ["hero", {"x": 250, "y": 690, "s": 0.88, "pose": "cheer", "mood": "laugh"}]],
+   [["nightGarden", {"house": false, "sd": 141, "moonX": 2000}], ["moonBig", 760, 180, 70], ["cow", 820, 120, 0.3, {}], ["dog", 600, 690, 1.05, {"tongue": true, "flip": true}], ["txt", 560, 420, 52, "HA HA HA!", "#FFFFFF", -6], ["hero", {"x": 310, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]],
+   [["nightGarden", {"sd": 143}], ["bowl", 640, 680, 2.2, "#FFFFFF", {"spoon": true}], ["streak", 900, 690, 720, 600], ["txt", 640, 470, 44, "clatter!", "#FFFFFF", 6], ["speech", 640, 150, 380, 64, "Come along!", 640], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["nightGarden", {"house": false, "flowers": false, "sd": 145}], ["pond", 520, 560, 400, 50, {}], ["frog", 140, 690, 0.7, {}], ["frog", 880, 690, 0.7, {"flip": true, "drum": true}], ["cat", 740, 690, 0.75, {"flip": true}], ["cow", 640, 330, 0.45, {"flip": true}], ["bowl", 580, 690, 1.3, "#FFFFFF", {"spoon": true}], ["txt", 760, 470, 40, "♪ ♫", "#FFE9A8", 8], ["hero", {"x": 400, "y": 690, "s": 0.88, "pose": "cheer", "mood": "laugh"}]],
+   [["room", {"wall": "#FFE7D1", "floor": "#C9A27A", "dot": "#FFC9A8", "window": [100, 70, 180, 150], "curtain": "#FFC93C", "seed": 15}], ["sun", 190, 145, 28], ["bed", 640, 680, 360, 150, "#6A5ACD"], ["table", 230, 690, 200], ["bowl", 230, 572, 1, "#FFFFFF", {"spoon": true}], ["sparkles", 230, 520, 50, 3, 147], ["zzz", 720, 400], ["hero", {"x": 810, "y": 525, "s": 0.8, "pose": "stand", "mood": "sleep", "rot": -90}]]
+  ]
+ }
+}

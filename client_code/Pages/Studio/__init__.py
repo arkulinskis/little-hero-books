@@ -37,6 +37,12 @@ class Studio(StudioTemplate):
         self.look = lh.default_look()
         self.tab, self.pose, self.story_at = "face", "wave", 0
         self._undo = []
+        # 2026-12-18 (the user's rule): designing a hero needs an account; visitors see the studio greyed with a sign-up card
+        locked = not state.me()
+        self.gate.visible = locked
+        self.dom_nodes["wrap"].classList.toggle("st-locked", locked)
+        if locked:
+            router.remember_after("#studio/new")
         self._start(list(args))
         self._draw_frame()
         self._refresh()
@@ -81,7 +87,7 @@ class Studio(StudioTemplate):
 
     # ---------------------------------------------------------------- redraw
     def _hero(self):
-        return {"name": self.name.strip() or "Your hero", "pronoun": self.pronoun, "look": self.look}
+        return {"name": self.name.strip() or state.t("Your hero"), "pronoun": self.pronoun, "look": self.look}
 
     def _refresh(self, groups=True):
         look = self.look
@@ -217,5 +223,5 @@ class Studio(StudioTemplate):
         if r:
             state.store_set("draft", None)
             n = r.get("removed_books") or 0
-            state.toast("Removed" + (", with " + state.plural(n, "book") if n else ""), "ok")
+            state.toast(("Removed, with %s" % state.plural(n, "book")) if n else "Removed", "ok")
             router.go("home")

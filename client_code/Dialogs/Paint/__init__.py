@@ -18,6 +18,11 @@ def minutes(secs):
     return "about %s hours" % (("%.1f" % hours).rstrip("0").rstrip(".") if hours < 10 else str(int(round(hours))))
 
 
+
+def _in3d(book):
+    """Is this book painted from its 3D pictures (3D works in this browser and the book is set to 3D)?"""
+    return state.lab_on() and book.get("look3d") is not False
+
 class Paint(PaintTemplate):
     """"Paint this book": a sample of each style (the same drawing painted six ways: a big preview of the chosen one with
     the drawing in the corner, and a card per style), then every page's picture is drawn as a PNG in the browser
@@ -33,7 +38,7 @@ class Paint(PaintTemplate):
         self.book = book
         self.styles_panel.add_event_handler("x-style", self._pick)
         self.send_part.visible = False
-        r = anvil.server.call("paint_info", book["id"], state.lab_on())
+        r = anvil.server.call("paint_info", book["id"], _in3d(book))
         if not r.get("ok"):  # not your book any more: an explanation instead of styles
             r.update(styles=[], ready=False, queue=None, pages=0, state=None, saved={})
         self.info = r
@@ -191,7 +196,7 @@ class Paint(PaintTemplate):
         """Use the saved pictures of this style first (unless fresh), then paint only the pages still missing."""
         pages, reused = list(range(self.info["pages"])), 0
         if not fresh and self._saved_pages():
-            r = state.call("paint_saved", self.book["id"], self.chosen, state.lab_on())
+            r = state.call("paint_saved", self.book["id"], self.chosen, _in3d(self.book))
             if not r:
                 return
             reused, pages = len(r["used"]), list(r["missing"])
@@ -211,7 +216,7 @@ class Paint(PaintTemplate):
             try:
                 blob = lh.paint_picture(self.book, idx)
                 r = anvil.server.call_s("paint_page", self.book["id"], idx, self.chosen, anvil.js.to_media(blob), fresh,
-                                        state.lab_on(), where=lh.hero_where(self.book, idx))
+                                        _in3d(self.book), where=lh.hero_where(self.book, idx))
             except Exception:
                 r = {"ok": False, "error": "A picture couldn't be sent. Check your connection and try again."}
             if r.get("ok") and r.get("status") != "failed":

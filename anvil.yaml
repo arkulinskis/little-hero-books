@@ -88,6 +88,11 @@ db_schema:
         width: 200
       name: is_demo
       type: bool
+    - admin_ui:
+        order: 9
+        width: 200
+      name: look3d
+      type: bool
     indexes: []
     server: full
     title: Books
@@ -654,7 +659,7 @@ metadata:
 name: Little Hero App
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=4d019cdfa7"></script>
+    <script src="_/theme/legal-kit.js?v=0eb3375525"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/littleherobooks.json and run seo.py, not here) -->
     <link rel="canonical" href="https://littleheroapp.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -712,8 +717,10 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="qgsqghg" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=fbad1459bf">
-    <link rel="stylesheet" href="_/theme/app.css?v=4a091e09c9">
+    <link rel="stylesheet" href="_/theme/app.css?v=8893b78ea4">
     <script src="_/theme/lh-kit.js?v=cc635acbd9"></script>
+    <script>window.LH_I18N_V = {"fr":"e70c8f56c2","es":"08feaf1637","it":"c938352d91","ru":"93fc2f3ced","lv":"63cf13ee43"};</script>
+    <script src="_/theme/lh-i18n.js?v=76ab29ae58"></script>
     <script src="_/theme/ark-music.js?v=6d0ae6dcf6"></script>
     <script src="_/theme/lh-avatar.js?v=ed63926a32"></script>
     <script src="_/theme/lh-scenes.js?v=2c021f16bc"></script>
@@ -722,7 +729,7 @@ native_deps:
     <!-- 3D lab (admins only): loaded by lh-3d-boot.js the first time a 3D picture is drawn -->
     <script>window.LH3D_FILES = {
       'three-lh.js': '_/theme/three-lh.js?v=ebe34463a8',
-      'lh-3d.js': '_/theme/lh-3d.js?v=c32e59b02b',
+      'lh-3d.js': '_/theme/lh-3d.js?v=98a5e785a9',
       'lh-3d-hero.js': '_/theme/lh-3d-hero.js?v=ec7e7ed878',
       'lh-3d-world.js': '_/theme/lh-3d-world.js?v=c97e202938',
       'lh-3d-things.js': '_/theme/lh-3d-things.js?v=a78e14d1c1',
@@ -732,7 +739,7 @@ native_deps:
       'lh3d-world.glb': '_/theme/lh3d-world.glb?v=da1501c975',
       'lh3d-things.glb': '_/theme/lh3d-things.glb?v=359e0626f6'
     };</script>
-    <script src="_/theme/lh-3d-boot.js?v=aef40e7350"></script>
+    <script src="_/theme/lh-3d-boot.js?v=0d002f01a9"></script>
 package_name: Little_Hero_App
 runtime_options:
   client_version: '3'

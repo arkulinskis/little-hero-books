@@ -1,0 +1,34 @@
+{
+ "key": "owlcat",
+ "order": 46,
+ "title": "{name} Sails with the Owl and the Pussy-cat",
+ "plain": "The Owl and the Pussy-cat",
+ "source": "Retold from “The Owl and the Pussy-cat” by Edward Lear (1871), in the public domain.",
+ "blurb": "A pea-green boat, a song under the stars and a dance by the light of the moon.",
+ "color": "#4caf8a",
+ "pages": [
+  "One starry evening, {name} found a beautiful pea-green boat bobbing by the shore. In it sat an Owl and a Pussy-cat. “Hop aboard!” said Owl. “We are going to sea, and we need a good captain.”",
+  "They took some honey, and plenty of money wrapped up in a five-pound note. {name} pushed the boat off the sand, jumped in and took the oars. Splish, splash! Away they sailed over the silvery sea.",
+  "Owl looked up to the stars above and sang to a small guitar: “O lovely Pussy! O Pussy, my love, what a beautiful Pussy you are!” {name} hummed along, and the little waves danced to the tune.",
+  "Pussy purred. “You elegant fowl! How charmingly sweet you sing! Oh, let us be married!” Then she frowned. “But what shall we do for a ring?” {name} looked in every pocket. No ring anywhere!",
+  "So they sailed away, for a year and a day, to the land where the Bong-tree grows. {name} steered past seagulls and islands as round as buns, until at last the boat bumped onto a sandy shore.",
+  "And there in a wood a Piggy-wig stood, with a ring at the end of his nose. “Dear Pig,” said {name} politely, “will you sell us your ring for one shilling?” “I will,” said the Piggy, with a happy little snort.",
+  "The very next day they were married by the Turkey who lives on the hill. {name} carried the ring, and the Piggy-wig threw flower petals. Owl hooted and Pussy purred with joy.",
+  "They dined on mince, and slices of quince, which they ate with a runcible spoon. {name} had three helpings, and so did the Turkey.",
+  "And hand in hand, on the edge of the sand, they all danced by the light of the moon, the moon, the moon. {name} danced the longest of all, and then sailed home in the pea-green boat, singing all the way."
+ ],
+ "scenes": {
+  "cover": [["sky", "#2E2A63"], ["stars", 36, 380, 151], ["waterFront", 470], ["moonBig", 500, 230, 100], ["flagPole", 665, 570, "#FFC93C"], ["bowl", 560, 610, 2.7, "#7BC86C"], ["owl", 580, 532, 0.95, {}], ["cat", 665, 532, 0.75, {"flip": true}], ["waves", 0, 1000, 620, 690, 6, 153], ["hero", {"x": 475, "y": 528, "s": 0.72, "pose": "wave", "mood": "laugh"}]],
+  "pages": [
+   [["sky", "#2E2A63"], ["stars", 36, 380, 155], ["moon", 820, 110, 44], ["waterFront", 480], ["ground", 640, "#F2D9A6"], ["flagPole", 805, 560, "#FFC93C"], ["bowl", 700, 620, 2.4, "#7BC86C"], ["owl", 700, 545, 0.9, {}], ["cat", 790, 545, 0.7, {"flip": true}], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "wave", "mood": "wow"}]],
+   [["sky", "#2E2A63"], ["stars", 36, 380, 157], ["moon", 820, 110, 44], ["waterFront", 470], ["flagPole", 665, 570, "#FFC93C"], ["bowl", 560, 610, 2.7, "#7BC86C"], ["owl", 580, 532, 0.95, {}], ["cat", 665, 532, 0.75, {"flip": true}], ["waves", 0, 1000, 620, 690, 6, 159], ["goldBag", 470, 530, 0.7], ["txt", 860, 560, 40, "splash!", "#FFFFFF", 6], ["hero", {"x": 475, "y": 528, "s": 0.72, "pose": "hold", "mood": "laugh"}]],
+   [["sky", "#2E2A63"], ["stars", 36, 380, 161], ["moon", 820, 110, 44], ["waterFront", 470], ["flagPole", 665, 570, "#FFC93C"], ["bowl", 560, 610, 2.7, "#7BC86C"], ["owl", 580, 532, 0.95, {"flip": true}], ["cat", 665, 532, 0.75, {"flip": true}], ["waves", 0, 1000, 620, 690, 6, 163], ["txt", 600, 300, 46, "♪ ♫ ♪", "#FFE9A8", -6], ["hero", {"x": 475, "y": 528, "s": 0.72, "pose": "hold", "mood": "happy"}]],
+   [["sky", "#2E2A63"], ["stars", 36, 380, 165], ["moon", 820, 110, 44], ["waterFront", 470], ["flagPole", 665, 570, "#FFC93C"], ["bowl", 560, 610, 2.7, "#7BC86C"], ["owl", 580, 532, 0.95, {}], ["cat", 665, 532, 0.75, {"flip": true}], ["waves", 0, 1000, 620, 690, 6, 167], ["hearts", 640, 330, 2], ["thought", 300, 180, {"$": [["medal", 300, 225, 0.8]]}], ["hero", {"x": 475, "y": 528, "s": 0.72, "pose": "shrug", "mood": "oops"}]],
+   [["sky", "#BDE5FF"], ["sun", 860, 100, 44], ["cloud", 160, 90, 0.8], ["waterFront", 470], ["bird", 200, 200, 1.6], ["bird", 330, 150, 1.2], ["rocks", 860, 500, 2], ["acacia", 900, 470, 0.6], ["flagPole", 665, 570, "#FFC93C"], ["bowl", 560, 610, 2.7, "#7BC86C"], ["owl", 580, 532, 0.95, {}], ["cat", 665, 532, 0.75, {"flip": true}], ["waves", 0, 1000, 620, 690, 6, 171], ["hero", {"x": 475, "y": 528, "s": 0.72, "pose": "point", "mood": "wow"}]],
+   [["savanna", {}], ["acacia", 800, 640, 1.1], ["bear", 620, 690, 0.75, {"fur": "#FFB3C7"}], ["medal", 690, 560, 0.45], ["sparkles", 690, 540, 50, 4, 173], ["owl", 880, 690, 1.25, {"flip": true}], ["cat", 470, 690, 0.95, {}], ["hero", {"x": 270, "y": 690, "s": 0.9, "pose": "hold", "mood": "happy"}]],
+   [["meadow", {"sd": 175, "trees": false}], ["turkey", 600, 610, 0.9, {}], ["owl", 760, 690, 1.25, {"flip": true}], ["cat", 470, 690, 0.95, {}], ["bear", 900, 690, 0.65, {"fur": "#FFB3C7", "flip": true}], ["flowers", 6, 560, 640, 9], ["medal", 340, 570, 0.45], ["hearts", 600, 200, 3], ["hero", {"x": 270, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]],
+   [["sky", "#FFD9B0"], ["sun", 860, 110, 44], ["waterFront", 470], ["ground", 600, "#F2D9A6"], ["turkey", 880, 640, 0.7, {"flip": true}], ["owl", 720, 650, 1.25, {}], ["cat", 600, 660, 0.95, {"flip": true}], ["picnic", 430, 690, 1.3], ["bowl", 400, 690, 1.1, "#FFC93C", {"spoon": true}], ["hero", {"x": 220, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["sky", "#2E2A63"], ["stars", 36, 380, 177], ["waterFront", 420], ["moonBig", 500, 200, 100], ["ground", 600, "#F2D9A6"], ["owl", 560, 690, 1.25, {}], ["cat", 690, 690, 0.95, {"flip": true}], ["turkey", 870, 690, 0.7, {"flip": true}], ["bear", 140, 690, 0.65, {"fur": "#FFB3C7"}], ["hearts", 620, 400, 2], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

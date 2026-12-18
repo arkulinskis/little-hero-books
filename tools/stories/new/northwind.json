@@ -1,0 +1,34 @@
+{
+ "key": "northwind",
+ "order": 12,
+ "title": "{name}, the Wind and the Sun",
+ "plain": "The North Wind and the Sun",
+ "source": "Retold from Aesop’s fable “The North Wind and the Sun”, in the public domain.",
+ "blurb": "A blustery boast, a sunny smile, and the gentlest way to win.",
+ "color": "#ffb020",
+ "pages": [
+  "One chilly spring morning, {name} buttoned up {his} cosy yellow coat and set off down the lane. Up in the sky, the North Wind and the Sun were having a very loud argument.",
+  "“I am the strongest!” roared the North Wind, puffing out his big cloudy cheeks. “No, I am,” said the Sun with a warm smile. They argued and argued, until even the clouds got dizzy.",
+  "{name} looked up and laughed. “Why don’t you have a contest?” {he} called. “Whoever can get my coat off is the strongest!” “Easy!” whooshed the North Wind. “Watch me!”",
+  "The North Wind took a deep breath and blew. WHOOOSH! The leaves whirled off the trees. The birds tumbled across the sky. {name}’s hair stood straight up like a feather duster. But {he} only hugged {his} coat tighter.",
+  "The North Wind blew harder and harder, until his cheeks were purple. WHOOOOOSH! {name} held on to {his} buttons and giggled. “Brrr! It’s far too cold to take my coat off now!” At last the Wind ran out of puff.",
+  "“My turn,” said the Sun gently. She peeped out from behind a cloud and smiled her warmest smile. The air grew soft and cosy. The birds began to sing, and the flowers opened their petals.",
+  "{name} undid the top button. Then the next one. The Sun shone a little brighter and a little warmer. “Phew,” said {name}, wiping {his} forehead. “It’s much too hot for a coat!” And off it came.",
+  "“The Sun wins!” cheered {name}, hanging {his} coat on the fence. The North Wind looked a little grumpy. “Being kind and gentle,” smiled the Sun, “works much better than pushing and shoving.”",
+  "“But you are the very best at one thing, North Wind,” said {name}, and {he} pulled a kite out of {his} pocket. The Wind laughed and blew a gentle breeze, and the kite flew up, up, up, almost all the way to the Sun."
+ ],
+ "scenes": {
+  "cover": [["sky"], ["sun", 820, 140, 60], ["cloud", 80, 170, 1.6, "#E3E8F2"], ["txt", 300, 150, 44, "WHOOSH!", "#FFFFFF", -8], ["hills"], ["leaves", 10, 41], ["flowers", 8, 610, 690, 81], ["hero", {"x": 500, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh", "look": {"outfit": "raincoat", "outfitColor": "sun"}}]],
+  "pages": [
+   [["lane", {"rain": false, "sd": 45}], ["sun", 880, 110, 40], ["cloud", 120, 170, 1.4, "#E3E8F2"], ["tree", 860, 560, 1], ["hero", {"x": 450, "y": 690, "s": 0.9, "pose": "walk", "mood": "happy", "look": {"outfit": "raincoat", "outfitColor": "sun"}}]],
+   [["sky"], ["sun", 800, 150, 60], ["cloud", 60, 180, 1.8, "#D8DEEB"], ["speech", 290, 330, 330, 64, "I am the strongest!", 200], ["speech", 740, 300, 220, 64, "No, I am!", 780], ["hills"], ["grassTufts", 14, 560, 690, 47], ["hero", {"x": 520, "y": 690, "s": 0.85, "pose": "stand", "mood": "wow", "look": {"outfit": "raincoat", "outfitColor": "sun"}}]],
+   [["sky"], ["sun", 820, 140, 56], ["cloud", 60, 170, 1.6, "#D8DEEB"], ["hills"], ["flowers", 6, 610, 690, 49], ["speech", 360, 360, 300, 64, "A contest!", 420], ["hero", {"x": 470, "y": 690, "s": 0.9, "pose": "point", "mood": "laugh", "look": {"outfit": "raincoat", "outfitColor": "sun"}}]],
+   [["sky", "#CBD5E6"], ["cloud", 40, 160, 1.9, "#D8DEEB"], ["txt", 470, 160, 64, "WHOOOSH!", "#FFFFFF", -8], ["hills", "#6FB377", "#7DBF74"], ["tree", 860, 560, 1], ["leaves", 18, 53], ["bird", 620, 260, 1], ["bird", 720, 320, 0.8], ["hero", {"x": 460, "y": 690, "s": 0.9, "pose": "hold", "mood": "oops", "look": {"outfit": "raincoat", "outfitColor": "sun"}}]],
+   [["sky", "#CBD5E6"], ["cloud", 40, 160, 2.1, "#C9C3D9"], ["txt", 520, 190, 70, "WHOOOOOSH!", "#FFFFFF", -6], ["hills", "#6FB377", "#7DBF74"], ["leaves", 22, 57], ["txt", 760, 360, 40, "Brrr!", "#9FD3FF", 6], ["hero", {"x": 520, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh", "look": {"outfit": "raincoat", "outfitColor": "sun"}}]],
+   [["sky"], ["cloud", 640, 210, 1.1], ["sun", 760, 150, 64], ["hills"], ["flowers", 14, 600, 690, 59], ["bird", 260, 200, 1], ["bird", 330, 240, 0.8], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy", "look": {"outfit": "raincoat", "outfitColor": "sun"}}]],
+   [["sky", "#FFE7B5"], ["sun", 780, 150, 70], ["hills"], ["flowers", 12, 600, 690, 63], ["txt", 300, 260, 48, "Phew!", "#FFFFFF", -6], ["raincoat", 640, 690, 0.9], ["hero", {"x": 430, "y": 690, "s": 0.9, "pose": "shrug", "mood": "laugh"}]],
+   [["sky", "#FFE7B5"], ["sun", 800, 140, 64], ["cloud", 60, 170, 1.3, "#D8DEEB"], ["hills"], ["fence", 640, 560, 1000], ["raincoat", 760, 600, 0.75], ["flowers", 10, 610, 690, 65], ["txt", 300, 250, 52, "The Sun wins!", "#FFC93C", -6], ["hero", {"x": 400, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["sky"], ["sun", 820, 130, 56], ["cloud", 60, 180, 1.2, "#E3E8F2"], ["hills"], ["flowers", 10, 610, 690, 69], ["kite", 640, 220, 0.8, 14, {}], ["hearts", 300, 200, 2], ["hero", {"x": 440, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

@@ -12,8 +12,8 @@ class ShelfBook(ShelfBookTemplate):
         super().__init__(**properties)
         b = self.item
         state.set_attr(self, "href", router.href("book", b["id"]))
-        self.who.text = (b["hero"]["name"] + "’s book") if b.get("show_owner") else state.short_date(b.get("created"))
+        self.who.text = ("%s’s book" % b["hero"]["name"]) if b.get("show_owner") else state.short_date(b.get("created"))
         n = min(5, b.get("times_read") or 0)
         self.stars.text = "★" * n if n else "new"
-        self.stars.tooltip = "Read " + state.plural(b.get("times_read") or 0, "time")
+        self.stars.tooltip = "Read %s" % state.plural(b.get("times_read") or 0, "time")
         self.stars.role = "sh-stars" if n else ["sh-stars", "faint"]

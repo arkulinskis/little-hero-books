@@ -1,0 +1,770 @@
+{
+ "key": "puss",
+ "order": 33,
+ "title": "{name} and Puss in Boots",
+ "plain": "Puss in Boots",
+ "source": "Retold from “The Master Cat, or Puss in Boots” by Charles Perrault (1697), in the public domain.",
+ "blurb": "A cat in red boots has a very clever plan, and it starts with a basket of berries.",
+ "color": "#e8742a",
+ "pages": [
+  "When Grandpa the miller grew too old to work, he gave the windmill to {name}’s big brother, the donkey to {his} big sister, and to {name}… the cat. “A cat?” said {name}. “What can a cat do?” The cat sat up, licked his paw and said, “Plenty. Just find me a pair of boots.”",
+  "So {name} found the cat a pair of shiny red boots. Puss pulled them on, stamped his feet, stomp, stomp, and twirled his whiskers. “Splendid,” he said. “Now we are going to see the king.”",
+  "Puss filled a basket with the reddest berries in the wood and marched into the palace. “A present for Your Majesty,” he said with a bow, “from my master, the Marquis of Carabas!” {name} giggled. “Who is that?” “You,” whispered Puss.",
+  "One sunny day, Puss heard that the king was driving along the river. “Quick, go for a paddle!” he told {name}. Then he shouted, “Help! The Marquis of Carabas has fallen in the river and his clothes are soaking wet!” The king hurried over with a towel.",
+  "Soon {name} was dressed in fine velvet clothes from the king’s own wardrobe. Meanwhile Puss raced ahead to the farmers in the fields. “When the king asks,” he puffed, “say these fields belong to the Marquis of Carabas!” “What fine fields!” said the king, and the farmers nodded and winked.",
+  "But the fields really belonged to a grumpy ogre who lived in a castle on the hill. Puss and {name} knocked on the door. “We hear you can turn into anything,” said Puss. “Even a lion?” “Easy!” boomed the ogre. And ROAR! There stood a great big lion.",
+  "Puss’s whiskers wobbled, but {name} stood right beside him. “Very good,” said {name}. “But I bet you can’t turn into something tiny. Like a mouse.” “Easy!” squeaked the ogre, and POP! There was a little grey mouse.",
+  "Puss pounced! The mouse ran round the table, under the chairs, out of the door and far, far away over the hills. And it never came back to bother anybody ever again.",
+  "When the king’s carriage arrived, Puss bowed low at the gate. “Welcome to the castle of the Marquis of Carabas!” There was a grand party with music and cake. {name} gave Puss a velvet cushion of his own, and from then on, Puss only chased mice for fun."
+ ],
+ "scenes": {
+  "cover": [
+   [
+    "sky"
+   ],
+   [
+    "sun",
+    860,
+    100,
+    44
+   ],
+   [
+    "cloud",
+    140,
+    90,
+    0.8
+   ],
+   [
+    "hills"
+   ],
+   [
+    "castle",
+    760,
+    540,
+    0.6
+   ],
+   [
+    "flowers",
+    10,
+    600,
+    690,
+    71
+   ],
+   [
+    "cat",
+    600,
+    690,
+    1.1,
+    {
+     "c": "#F0A04B"
+    }
+   ],
+   [
+    "boots",
+    598,
+    690,
+    0.94
+   ],
+   [
+    "sparkles",
+    600,
+    420,
+    100,
+    6,
+    3
+   ],
+   [
+    "hero",
+    {
+     "x": 340,
+     "y": 690,
+     "s": 0.95,
+     "pose": "cheer",
+     "mood": "laugh"
+    }
+   ]
+  ],
+  "pages": [
+   [
+    [
+     "sky"
+    ],
+    [
+     "sun",
+     140,
+     100,
+     44
+    ],
+    [
+     "cloud",
+     500,
+     80,
+     0.8
+    ],
+    [
+     "hills",
+     "#7CCB6E",
+     "#8ED37A",
+     -10
+    ],
+    [
+     "windmill",
+     800,
+     560,
+     0.95
+    ],
+    [
+     "grassTufts",
+     16,
+     580,
+     690,
+     5
+    ],
+    [
+     "per",
+     "grandpa",
+     160,
+     690,
+     0.74,
+     {
+      "pose": "point",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "cat",
+     620,
+     690,
+     1.0,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     560,
+     330,
+     40,
+     "Plenty!",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 400,
+      "y": 690,
+      "s": 0.9,
+      "pose": "shrug",
+      "mood": "wow"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#FFF0DA",
+      "floor": "#C98B4E",
+      "window": [
+       120,
+       80,
+       170,
+       140
+      ],
+      "curtain": "#3DBE8B"
+     }
+    ],
+    [
+     "mirror",
+     820,
+     690,
+     1.1
+    ],
+    [
+     "cat",
+     620,
+     690,
+     1.1,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "boots",
+     618,
+     690,
+     0.94
+    ],
+    [
+     "txt",
+     620,
+     310,
+     46,
+     "STOMP!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "sparkles",
+     620,
+     520,
+     110,
+     6,
+     9
+    ],
+    [
+     "hero",
+     {
+      "x": 330,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "per",
+     "king",
+     760,
+     690,
+     0.8,
+     {
+      "pose": "hold",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "cat",
+     560,
+     690,
+     0.94
+    ],
+    [
+     "boots",
+     558,
+     690,
+     0.8
+    ],
+    [
+     "basket",
+     630,
+     640,
+     0.8,
+     {
+      "$": [
+       [
+        "berries",
+        -10,
+        -40,
+        2.4
+       ],
+       [
+        "berries",
+        18,
+        -36,
+        2.2
+       ]
+      ]
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.88,
+      "pose": "point",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "sky"
+    ],
+    [
+     "sun",
+     860,
+     100,
+     44
+    ],
+    [
+     "hills",
+     "#7CCB6E",
+     "#8ED37A",
+     -80
+    ],
+    [
+     "riverBand",
+     440,
+     620
+    ],
+    [
+     "ground",
+     640,
+     "#8ED37A"
+    ],
+    [
+     "reeds",
+     80,
+     640,
+     0.8
+    ],
+    [
+     "per",
+     "king",
+     780,
+     690,
+     0.76,
+     {
+      "pose": "hold",
+      "mood": "wow",
+      "flip": true
+     }
+    ],
+    [
+     "blanket",
+     650,
+     560,
+     90,
+     70,
+     "#FFC93C"
+    ],
+    [
+     "cat",
+     600,
+     690,
+     0.81,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "boots",
+     599,
+     690,
+     0.69
+    ],
+    [
+     "txt",
+     560,
+     240,
+     50,
+     "HELP!",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "splash",
+     330,
+     600,
+     1.2
+    ],
+    [
+     "hero",
+     {
+      "x": 330,
+      "y": 620,
+      "s": 0.86,
+      "pose": "wave",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "sky"
+    ],
+    [
+     "sun",
+     150,
+     100,
+     44
+    ],
+    [
+     "ground",
+     440,
+     "#E8C670"
+    ],
+    [
+     "wheatField",
+     -10,
+     1010,
+     520,
+     1,
+     13
+    ],
+    [
+     "per",
+     "grandpa",
+     600,
+     690,
+     0.66,
+     {
+      "pose": "wave",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "per",
+     "v4",
+     740,
+     690,
+     0.66,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "cat",
+     890,
+     690,
+     0.75,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "boots",
+     889,
+     690,
+     0.64
+    ],
+    [
+     "per",
+     "king",
+     140,
+     690,
+     0.74,
+     {
+      "pose": "point",
+      "mood": "wow"
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "hips",
+      "mood": "laugh",
+      "look": {
+       "outfit": "robe",
+       "outfitColor": "berry"
+      }
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#CFD8EA"
+    ],
+    [
+     "cloud",
+     80,
+     110,
+     1,
+     "#E3E8F2"
+    ],
+    [
+     "hills",
+     "#7CCB6E",
+     "#8ED37A",
+     -30
+    ],
+    [
+     "castle",
+     250,
+     560,
+     0.7,
+     {
+      "c": "#A9A2C0"
+     }
+    ],
+    [
+     "lion",
+     680,
+     690,
+     0.9
+    ],
+    [
+     "txt",
+     680,
+     200,
+     70,
+     "ROAR!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "cat",
+     450,
+     690,
+     0.75
+    ],
+    [
+     "boots",
+     449,
+     690,
+     0.64
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.88,
+      "pose": "shrug",
+      "mood": "wow",
+      "look": {
+       "outfit": "robe",
+       "outfitColor": "berry"
+      }
+     }
+    ]
+   ],
+   [
+    [
+     "hall",
+     {
+      "wall": "#E8E2FF"
+     }
+    ],
+    [
+     "table",
+     700,
+     690,
+     360
+    ],
+    [
+     "mouse",
+     700,
+     560,
+     0.9
+    ],
+    [
+     "txt",
+     700,
+     300,
+     66,
+     "POP!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "sparkles",
+     700,
+     470,
+     110,
+     7,
+     13
+    ],
+    [
+     "cat",
+     520,
+     690,
+     0.83
+    ],
+    [
+     "boots",
+     519,
+     690,
+     0.71
+    ],
+    [
+     "hero",
+     {
+      "x": 280,
+      "y": 690,
+      "s": 0.9,
+      "pose": "point",
+      "mood": "laugh",
+      "look": {
+       "outfit": "robe",
+       "outfitColor": "berry"
+      }
+     }
+    ]
+   ],
+   [
+    [
+     "sky"
+    ],
+    [
+     "sun",
+     860,
+     100,
+     44
+    ],
+    [
+     "cloud",
+     200,
+     80,
+     0.8
+    ],
+    [
+     "hills"
+    ],
+    [
+     "castle",
+     160,
+     560,
+     0.55
+    ],
+    [
+     "grassTufts",
+     16,
+     580,
+     690,
+     9
+    ],
+    [
+     "mouse",
+     860,
+     600,
+     0.7
+    ],
+    [
+     "cat",
+     640,
+     690,
+     1.0,
+     {
+      "flip": false
+     }
+    ],
+    [
+     "boots",
+     638,
+     690,
+     0.85
+    ],
+    [
+     "txt",
+     860,
+     480,
+     34,
+     "squeak!",
+     "#FFFFFF",
+     6
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh",
+      "look": {
+       "outfit": "robe",
+       "outfitColor": "berry"
+      }
+     }
+    ]
+   ],
+   [
+    [
+     "hall",
+     {
+      "wall": "#FFE1EC"
+     }
+    ],
+    [
+     "bunting",
+     60,
+     -20,
+     1020
+    ],
+    [
+     "table",
+     500,
+     690,
+     420
+    ],
+    [
+     "cake",
+     500,
+     560,
+     1
+    ],
+    [
+     "per",
+     "king",
+     760,
+     690,
+     0.74,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "per",
+     "queen",
+     900,
+     690,
+     0.72,
+     {
+      "pose": "wave",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "cat",
+     560,
+     690,
+     0.88
+    ],
+    [
+     "boots",
+     558,
+     690,
+     0.75
+    ],
+    [
+     "txt",
+     600,
+     300,
+     40,
+     "♪",
+     "#FFFFFF"
+    ],
+    [
+     "hearts",
+     500,
+     180,
+     3
+    ],
+    [
+     "hero",
+     {
+      "x": 280,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh",
+      "look": {
+       "outfit": "robe",
+       "outfitColor": "berry"
+      }
+     }
+    ]
+   ]
+  ]
+ }
+}

@@ -101,6 +101,15 @@ def confetti():
     window.LH.confetti()
 
 
+def t(text):
+    """Words in the visitor's language, for text that ends up inside data (a hero's default name, titles) rather than
+    on the page, where lh-i18n.js translates by itself."""
+    try:
+        return window.LH.t(text)
+    except Exception:
+        return text
+
+
 def plural(n, one, many=None):
     return "%d %s" % (n, one if n == 1 else (many or one + "s"))
 
@@ -132,6 +141,11 @@ def month_year(iso):
     return "%s %s" % (MONTHS_LONG[int(m) - 1], y)
 
 
+# The unit counts ago() builds with plural(), spelled out for the translation extractor (tools/i18n/extract.py)
+AGO_UNITS = ("{0} minute", "{0} minutes", "{0} hour", "{0} hours", "{0} day", "{0} days", "{0} week", "{0} weeks",
+             "{0} month", "{0} months", "{0} year", "{0} years")
+
+
 def ago(iso):
     """'3 days ago' from an ISO time, using the browser clock."""
     if not iso:
@@ -142,7 +156,7 @@ def ago(iso):
     n = secs / 60
     for size, unit in [(60, "minute"), (24, "hour"), (7, "day"), (4.35, "week"), (12, "month"), (10 ** 9, "year")]:
         if n < size:
-            return plural(int(n), unit) + " ago"
+            return "%s ago" % plural(int(n), unit)
         n = n / size
     return ""
 

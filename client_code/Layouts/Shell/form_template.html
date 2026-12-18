@@ -22,6 +22,8 @@ properties:
         <a href="#cartoons" anvil:name="nav_cartoons"><i class="ic ic-film"></i><span>Cartoons</span></a>
       </nav>
       <div class="ui-header-right">
+        <label class="lang-pick" translate="no"><span class="sr-only">Language</span><i class="ic ic-globe" aria-hidden="true"></i>
+          <select anvil:dom-node="lang_select" anvil:on-dom:change="self.lang_change" aria-label="Language"></select></label>
         <div class="ui-row" anvil:name="guest_actions">
           <a class="ui-btn ghost" href="#auth">Sign in</a>
           <a class="ui-btn primary" href="#auth/signup">Get started</a>
@@ -72,6 +74,7 @@ properties:
         <a href="https://prepsto.com/#f/qgsqghg" target="_blank" rel="noopener" data-prepsto-open>Submit feedback</a>
         <button type="button" data-lk-open="overview">Privacy &amp; Terms</button>
       </div>
+      <div class="ui-footer-langs" translate="no" anvil:dom-node="lang_links" aria-label="Language"></div>
       <div class="ui-footer-legal">
         <anvil-component type="Label" name="copyright_label" prop:text="© Little Hero App" prop:role='["fine-print"]'></anvil-component>
       </div>

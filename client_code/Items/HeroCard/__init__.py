@@ -13,7 +13,7 @@ class HeroCard(HeroCardTemplate):
         h = self.item
         self.face_ring.style["--hb"] = h.get("colour") or "#ffc93c"
         n = h.get("books") or 0
-        self.books_label.text = ("Stars in " + state.plural(n, "book")) if n else "No books yet"
+        self.books_label.text = ("Stars in %s" % state.plural(n, "book")) if n else "No books yet"
         state.set_attr(self.edit_link, "href", router.href("studio", h["id"]))
 
     @handle("book_button", "click")

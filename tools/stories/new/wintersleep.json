@@ -1,0 +1,35 @@
+{
+ "key": "wintersleep",
+ "order": 53,
+ "title": "{name} and the Bear Who Couldn’t Sleep",
+ "plain": "The Bear Who Couldn’t Sleep",
+ "source": "A brand-new story, written for Little Hero App.",
+ "blurb": "All the bears are asleep for the winter, except one wide-awake little cub.",
+ "color": "#5a6bc8",
+ "original": true,
+ "pages": [
+  "When the first snow fell, {name} went for a walk in the quiet woods. Everyone was getting ready for their long winter sleep. The hedgehog snored in his pile of leaves. But outside a cosy cave sat a little bear with wide open eyes.",
+  "“I’m Bramble,” said the little bear with a big yawn. “Mama is fast asleep. Bears sleep the whole winter long. But I’ve tried and tried, and my eyes just won’t stay shut.” {name} sat down beside him. “I will help you,” {he} said.",
+  "From a branch above, a wise old owl blinked. “Hoo-hoo! Have you tried counting sheep?” So {name} and Bramble counted. One woolly sheep, two woolly sheep, all the way to forty-seven woolly sheep. Bramble was still wide awake. But {name} gave a great big yawn!",
+  "“Maybe a warm drink,” said {name}. {He} poured Bramble a mug of warm milk with a spoonful of honey. Bramble slurped it all up, slurp, slurp, slurp, and licked his lips. “Delicious!” he said. “But I’m still not sleepy.”",
+  "Next, {name} made Bramble a cosy bed of soft moss and crunchy leaves, with a blanket on top. {He} tucked him in snugly. Bramble wriggled and giggled. “The leaves are too tickly!” he said, and popped right back up again.",
+  "“A bedtime story!” said {name}. {He} told Bramble a story about a brave little bear who climbed a mountain. But every time {name} stopped, Bramble asked, “And then what happened?” He asked twenty times. He was more awake than ever.",
+  "{name} thought about what helped {him} fall asleep at home. Then {he} remembered. {He} sat close to Bramble, held his paw, and sang softly and slowly, “Hush, little bear, the snow is deep. Close your eyes and go to sleep.” The owl hummed along. Hoo, hoo, hoo.",
+  "Bramble’s eyes grew slow and heavy. He gave one enormous yawn, curled up next to his mama, and began to snore. Snnnore. Snnnore. {name} tiptoed out of the cave as the snowflakes drifted down like little white feathers.",
+  "All winter long, Bramble slept and dreamed. And on the first warm day of spring, the very first thing he did was run to find {name}. “I heard your song in my dreams all winter,” he said. “Will you sing it again next year?” And {name} said yes."
+ ],
+ "scenes": {
+  "cover": [["sky", "#2E2A63"], ["moonBig", 160, 110, 46], ["skyDots", 0, 20, 1000, 360, 24, 101], ["snowGround", 560], ["cave", 780, 640, 220, 160], ["tree", 300, 580, 1.1, {"c": "#2F7F4C"}], ["owl", 300, 400, 0.7, {}], ["snowfall", 22, 103], ["bear", 620, 690, 0.55, {"mood": "sleep"}], ["blanket", 540, 620, 160, 70, "#8A6BD8"], ["zzz", 680, 420], ["hero", {"x": 440, "y": 690, "s": 0.9, "pose": "hold", "mood": "calm"}]],
+  "pages": [
+   [["sky", "#463E8C"], ["moonBig", 160, 110, 40], ["skyDots", 0, 20, 1000, 360, 20, 105], ["snowGround", 560], ["tree", 520, 570, 1, {"c": "#2F7F4C"}], ["cave", 800, 640, 210, 150], ["hay", 460, 690, 0.8], ["hedgehog", 520, 690, 0.6, false], ["txt", 540, 600, 28, "z", "#FFFFFF"], ["snowfall", 20, 107], ["bear", 800, 690, 0.5, {"mood": "wow"}], ["hero", {"x": 230, "y": 690, "s": 0.9, "pose": "walk", "mood": "wow"}]],
+   [["sky", "#463E8C"], ["moonBig", 160, 110, 40], ["skyDots", 0, 20, 1000, 360, 20, 109], ["snowGround", 560], ["cave", 800, 650, 240, 190], ["bear", 800, 650, 0.5, {"mood": "sleep"}], ["zzz", 840, 420], ["snowfall", 14, 111], ["bear", 590, 690, 0.6, {"mood": "wow"}], ["txt", 560, 330, 40, "yaaawn!", "#FFFFFF", -6], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "hold", "mood": "happy"}]],
+   [["sky", "#463E8C"], ["moonBig", 860, 100, 40], ["skyDots", 0, 20, 1000, 360, 20, 113], ["snowGround", 560], ["tree", 140, 600, 1.2, {"c": "#2F7F4C"}], ["owl", 140, 390, 0.75, {}], ["thought", 560, 150, {"$": [["sheep", 480, 186, 0.5], ["sheep", 560, 170, 0.5], ["sheep", 640, 186, 0.5]]}], ["txt", 830, 330, 54, "47!", "#FFC93C", 8], ["bear", 690, 690, 0.6, {"mood": "happy"}], ["hero", {"x": 420, "y": 690, "s": 0.9, "pose": "stand", "mood": "wow"}]],
+   [["sky", "#463E8C"], ["moonBig", 160, 110, 40], ["skyDots", 0, 20, 1000, 360, 20, 115], ["snowGround", 560], ["cave", 850, 640, 200, 150], ["bear", 620, 690, 0.6, {"hold": true}], ["mug", 620, 640, 0.9], ["txt", 640, 300, 40, "slurp!", "#FFFFFF", -6], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]],
+   [["sky", "#463E8C"], ["moonBig", 860, 100, 40], ["skyDots", 0, 20, 1000, 360, 20, 117], ["snowGround", 560], ["cave", 160, 640, 200, 150], ["bear", 640, 690, 0.6, {"mood": "laugh"}], ["blanket", 530, 600, 220, 90, "#8A6BD8"], ["leaves", 14, 119], ["txt", 660, 300, 40, "Too tickly!", "#FFC93C", -6], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]],
+   [["sky", "#463E8C"], ["moonBig", 160, 110, 40], ["skyDots", 0, 20, 1000, 360, 20, 121], ["snowGround", 560], ["tree", 900, 590, 1, {"c": "#2F7F4C"}], ["owl", 900, 380, 0.65, {"wink": true}], ["bear", 640, 690, 0.6, {"mood": "wow"}], ["speech", 620, 210, 330, 64, "And then what?", 640], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy"}]],
+   [["sky", "#2E2A63"], ["moonBig", 820, 110, 46], ["skyDots", 0, 20, 1000, 360, 26, 123], ["snowGround", 560], ["tree", 130, 600, 1.2, {"c": "#2F7F4C"}], ["owl", 130, 390, 0.75, {}], ["bear", 600, 690, 0.6, {"mood": "sleep"}], ["txt", 520, 220, 36, "Hush, little bear…", "#FFFFFF", -4], ["txt", 200, 250, 30, "hoo, hoo", "#FFE9A8", 6], ["hearts", 520, 300, 2], ["hero", {"x": 430, "y": 690, "s": 0.9, "pose": "hold", "mood": "calm"}]],
+   [["sky", "#2E2A63"], ["moonBig", 160, 110, 46], ["skyDots", 0, 20, 1000, 360, 26, 125], ["snowGround", 560], ["cave", 680, 670, 330, 220], ["bear", 620, 670, 0.55, {"mood": "sleep"}], ["bear", 760, 670, 0.4, {"mood": "sleep"}], ["zzz", 740, 360], ["snowfall", 26, 127], ["hero", {"x": 250, "y": 690, "s": 0.88, "pose": "walk", "mood": "calm", "flip": true}]],
+   [["meadow", {"sd": 129}], ["flower", 120, 660, "#FF8FB8", 1.4], ["flower", 880, 670, "#FFC93C", 1.4], ["bear", 640, 690, 0.65, {"wave": true, "mood": "happy"}], ["hearts", 500, 250, 3], ["hero", {"x": 360, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

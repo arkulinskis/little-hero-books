@@ -1,0 +1,34 @@
+{
+ "key": "frogprince",
+ "order": 21,
+ "title": "{name} and the Frog Prince",
+ "plain": "The Frog Prince",
+ "source": "Retold from “The Frog King, or Iron Henry” by the Brothers Grimm (1812), in the public domain.",
+ "blurb": "A golden ball, a deep old well, and a promise worth keeping.",
+ "color": "#3fae6a",
+ "pages": [
+  "Long ago, in a palace with a big green garden, lived a little {royal} called {name}. {His} favourite toy was a shiny golden ball. Every afternoon {he} played with it beside the old stone well under the lime tree.",
+  "One day {name} threw the ball high, high up into the sky. It came down, bounced once on the edge of the well, and PLOP! It fell into the deep, dark water. {name} peered over the edge. The ball was gone.",
+  "“Oh no,” said {name}, and a tear rolled down {his} cheek. “Why so sad?” croaked a little voice. A green frog was sitting on the rim of the well, blinking his big round eyes.",
+  "“I can fetch your ball,” said the frog. “But will you be my friend? Let me eat from your plate, sleep on your pillow and play with you every day.” “Yes, yes, I promise!” said {name}. Down dived the frog, and up he came with the golden ball.",
+  "{name} was so happy that {he} ran all the way back to the palace, bouncing the ball as {he} went. Far behind, a tiny voice called, “Wait for me! My legs are very short!” But {name} did not hear.",
+  "That evening, at dinner, there was a knock at the door. Plip, plop, plip, plop. “Little {royal}, open up! Do you remember your promise?” {name} went pink. The King put down his spoon. “A promise is a promise,” he said gently.",
+  "So {name} opened the door and lifted the frog up beside {his} plate. The frog was cold and a bit damp, but he had lovely manners. They shared peas and pudding, and the frog told funny stories about life at the bottom of the well.",
+  "At bedtime, {name} made a little nest for the frog on the corner of {his} pillow. “Thank you for keeping your promise,” whispered the frog. “Goodnight, my friend,” said {name}, and {he} gave him a gentle pat on the head.",
+  "In the morning there was no frog on the pillow. There stood a smiling young prince! “A spell made me a frog,” he said, “until somebody kept a promise to me. And you did!” From that day on, they played ball together every afternoon, and they always kept their promises."
+ ],
+ "scenes": {
+  "cover": [["meadow", {"sd": 71, "trees": false}], ["tree", 860, 560, 1.2, {"c": "#6CC46A"}], ["well", 620, 660, 1.2], ["frog", 640, 556, 0.6, {}], ["moonBig", 460, 300, 26], ["sparkles", 460, 300, 70, 5, 7], ["hero", {"x": 290, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh", "look": {"hat": "crown"}}]],
+  "pages": [
+   [["sky"], ["sun", 120, 100, 42], ["cloud", 420, 90, 0.8], ["hills", "#7CCB6E", "#8ED37A", 0], ["castle", 820, 520, 0.6], ["tree", 560, 600, 1.3, {"c": "#6CC46A"}], ["well", 720, 670, 1], ["flowers", 10, 600, 690, 73], ["moonBig", 360, 250, 24], ["sparkles", 360, 250, 60, 4, 3], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "reach", "mood": "happy", "look": {"hat": "crown"}}]],
+   [["meadow", {"sd": 75, "trees": false}], ["tree", 860, 560, 1.2, {"c": "#6CC46A"}], ["well", 580, 670, 1.2], ["splash", 580, 560, 0.8], ["txt", 620, 300, 64, "PLOP!", "#FFC93C", -8], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "point", "mood": "wow", "look": {"hat": "crown"}}]],
+   [["meadow", {"sd": 77, "trees": false}], ["tree", 140, 560, 1.2, {"c": "#6CC46A"}], ["well", 640, 670, 1.2], ["frog", 680, 566, 0.7, {"flip": true}], ["txt", 820, 300, 40, "croak?", "#FFFFFF", 6], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "stand", "mood": "sad", "look": {"hat": "crown"}}]],
+   [["meadow", {"sd": 79, "trees": false}], ["tree", 880, 560, 1.2, {"c": "#6CC46A"}], ["well", 640, 670, 1.2], ["frog", 640, 566, 0.7, {"flip": true}], ["moonBig", 560, 470, 22], ["sparkles", 560, 470, 60, 5, 11], ["speech", 330, 150, 330, 60, "I promise!", 330], ["hero", {"x": 320, "y": 690, "s": 0.9, "pose": "cheer", "mood": "wow", "look": {"hat": "crown"}}]],
+   [["sky"], ["sun", 860, 100, 42], ["cloud", 300, 90, 0.8], ["hills", "#7CCB6E", "#8ED37A", -20], ["castle", 800, 540, 0.75], ["flowers", 8, 610, 690, 83],["frog", 120, 690, 0.45, {}], ["txt", 170, 480, 34, "Wait for me!", "#FFFFFF", -4], ["moonBig", 610, 370, 24], ["hero", {"x": 520, "y": 690, "s": 0.9, "pose": "run", "mood": "laugh", "look": {"hat": "crown"}}]],
+   [["hall", {"night": true}], ["table", 600, 690, 520], ["bowl", 520, 572, 0.8, "#EF5A36", {"steam": true}], ["bowl", 680, 572, 0.8, "#4EA8F5", {}], ["per", "king", 850, 690, 0.72, {"pose": "point", "mood": "happy", "flip": true}], ["frog", 110, 690, 0.55, {}], ["txt", 250, 300, 40, "KNOCK, KNOCK!", "#FFC93C", -6], ["hero", {"x": 360, "y": 690, "s": 0.88, "pose": "shrug", "mood": "oops", "look": {"hat": "crown"}}]],
+   [["hall", {"night": true}], ["table", 540, 690, 600], ["bowl", 420, 572, 0.8, "#3DBE8B", {}], ["bowl", 650, 572, 0.8, "#EF5A36", {"steam": true}], ["frog", 540, 572, 0.45, {}], ["per", "king", 880, 690, 0.7, {"pose": "hold", "mood": "laugh", "flip": true}], ["hero", {"x": 220, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh", "look": {"hat": "crown"}}]],
+   [["room", {"wall": "#DCD6FF", "floor": "#B9875A", "dot": "#C5BCF5", "window": [680, 70, 180, 150], "night": true, "curtain": "#3DBE8B"}], ["bed", 400, 660, 380, 130, "#A86B3A", "#3DBE8B"], ["frog", 270, 530, 0.38, {}], ["zzz", 300, 380], ["hero", {"x": 720, "y": 690, "s": 0.9, "pose": "reach", "mood": "happy", "flip": true, "look": {"hat": "crown"}}]],
+   [["meadow", {"sd": 81, "trees": false}], ["castle", 840, 520, 0.55], ["well", 860, 680, 0.8], ["fig", {"size": "a10", "skin": "s4", "face": "oval", "hair": "curly", "hairColor": "chestnut", "eyes": "round", "outfit": "sailor", "outfitColor": "green", "hat": "crown"}, {"x": 600, "y": 690, "s": 0.88, "pose": "cheer", "mood": "laugh", "flip": true}], ["moonBig", 440, 230, 24], ["sparkles", 440, 230, 70, 6, 15], ["hearts", 450, 380, 2], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh", "look": {"hat": "crown"}}]]
+  ]
+ }
+}

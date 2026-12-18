@@ -10,7 +10,8 @@ session_guard.start()  # an expired server session reloads quietly instead of "S
 LEGAL_THEME = {"accent": "#ef5a36"}  # colours for the Privacy & Terms page (match app.css)
 
 legal.setup(LEGAL_THEME)
-state.set_me(anvil.server.call("get_me"))
+from anvil.js import window
+state.set_me(anvil.server.call("get_me", window.LH.lang or "en"))  # the language: stories come back in it
 if state.me():
     legal.refresh_soon()
 router.start()

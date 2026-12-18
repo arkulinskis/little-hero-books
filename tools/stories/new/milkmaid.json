@@ -1,0 +1,34 @@
+{
+ "key": "milkmaid",
+ "order": 17,
+ "title": "{name} and the Pail of Milk",
+ "plain": "The Milkmaid and Her Pail",
+ "source": "Retold from Aesop’s fable “The Milkmaid and Her Pail”, in the public domain.",
+ "blurb": "A full pail of milk, an even bigger daydream, and one little wobble.",
+ "color": "#6cb4e8",
+ "pages": [
+  "Early one morning on the farm, {name} helped Grandma milk Daisy the cow. Splish, splosh went the milk into the shiny pail, until it was full right up to the top.",
+  "“You can take it to market and sell it,” said Grandma. “And whatever you get for it is yours.” {name} lifted the pail carefully onto {his} head, just as Grandma showed {him}, and set off down the lane.",
+  "As {he} walked along, {name} began to dream. “With the money from this milk, I will buy a basket of eggs,” {he} thought. “And the eggs will hatch into fluffy yellow chicks. Cheep, cheep, cheep!”",
+  "“The chicks will grow into fine big hens, and the hens will lay more eggs, and more, and more!” {name} smiled a dreamy smile. The pail wobbled, just a little.",
+  "“Then I will sell all those eggs and buy a little brown pony,” {he} dreamed. “And everyone in the village will say, ‘Look at {name}! Isn’t that the finest pony you ever saw?’”",
+  "“And I will toss my head like this, and ride right past them!” {name} gave {his} head a big, proud toss. The pail slid, and tipped, and tumbled. SPLOSH! All the milk splashed out onto the lane.",
+  "{name} stared at the big white puddle. No milk. No eggs. No chicks, no hens, no pony. {His} lip began to wobble. Then along came the farm cats, and they lapped up the milk, purring happily.",
+  "Grandma came hurrying down the lane. She looked at the puddle and the happy cats, and she gave {name} a big hug. “There’s no use crying over spilled milk,” she said. “And never count your chickens before they hatch!”",
+  "The next morning, {name} carried a new pail of milk all the way to market, slowly and carefully, thinking only about {his} feet. And on the way home, {he} gave the farm cats a saucer of milk, for cheering {him} up."
+ ],
+ "scenes": {
+  "cover": [["lane", {"sunny": true, "sd": 91}], ["thought", 700, 190, {"$": [["chick", 640, 230, 0.8], ["hen", 740, 230, 0.6, {}]]}], ["bucket", 380, 412, 0.9], ["hero", {"x": 380, "y": 690, "s": 0.95, "pose": "walk", "mood": "laugh"}]],
+  "pages": [
+   [["farm"], ["cow", 640, 690, 0.8, {}], ["bucket", 560, 690, 1.2], ["per", "grandma", 840, 690, 0.72, {"pose": "point", "mood": "laugh", "flip": true}], ["txt", 560, 520, 34, "splish splosh", "#FFFFFF", -6], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "reach", "mood": "happy"}]],
+   [["farm"], ["per", "grandma", 640, 690, 0.75, {"pose": "wave", "mood": "laugh", "flip": true}], ["bucket", 400, 420, 0.85], ["hero", {"x": 400, "y": 690, "s": 0.9, "pose": "hold", "mood": "happy"}]],
+   [["lane", {"sunny": true, "sd": 93}], ["thought", 700, 180, {"$": [["basket", 610, 230, 0.6, {"$": [["potato", 0, -30, 0.5]]}], ["chick", 700, 225, 0.7], ["chick", 770, 225, 0.6, true]]}], ["bucket", 360, 420, 0.85], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "walk", "mood": "happy"}]],
+   [["lane", {"sunny": true, "sd": 95}], ["thought", 680, 180, {"$": [["hen", 620, 235, 0.5, {}], ["hen", 700, 230, 0.55, {"egg": true, "flip": true}], ["hen", 780, 235, 0.5, {"flip": true}]]}], ["bucket", 380, 418, 0.85], ["txt", 300, 330, 30, "wobble", "#FFFFFF", -10], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "walk", "mood": "laugh"}]],
+   [["lane", {"sunny": true, "sd": 97}], ["thought", 690, 190, {"$": [["horse", 690, 250, 0.32, {}]]}], ["bucket", 360, 418, 0.85], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "hips", "mood": "laugh"}]],
+   [["lane", {"sunny": true, "sd": 99}], ["bucket", 560, 470, 0.85], ["splash", 600, 560, 1.4], ["pond", 600, 660, 150, 26, {"ice": true}], ["txt", 680, 300, 64, "SPLOSH!", "#FFFFFF", -6], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "shrug", "mood": "wow"}]],
+   [["lane", {"sunny": true, "sd": 101}], ["pond", 620, 660, 170, 28, {"ice": true}], ["bucket", 860, 690, 0.9], ["cat", 560, 680, 0.99, {}], ["cat", 700, 685, 0.99, {"flip": true}], ["txt", 640, 450, 34, "purr purr", "#FFFFFF", 6], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "stand", "mood": "sad"}]],
+   [["lane", {"sunny": true, "sd": 103}], ["pond", 720, 665, 150, 26, {"ice": true}], ["cat", 680, 685, 0.9, {}], ["cat", 800, 685, 0.9, {"flip": true}], ["per", "grandma", 520, 690, 0.75, {"pose": "hold", "mood": "laugh", "flip": true}], ["hearts", 430, 260, 2], ["hero", {"x": 360, "y": 690, "s": 0.88, "pose": "hold", "mood": "calm"}]],
+   [["farm"], ["bowl", 640, 690, 0.8, "#FFFFFF", {"full": false}], ["cat", 600, 690, 0.99, {}], ["cat", 720, 690, 0.99, {"flip": true}], ["bucket", 880, 690, 0.9], ["hearts", 620, 470, 3], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

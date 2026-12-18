@@ -1,0 +1,34 @@
+{
+ "key": "foxgrapes",
+ "order": 1,
+ "title": "{name} and the Fox Who Wanted Grapes",
+ "plain": "The Fox and the Grapes",
+ "source": "Retold from Aesop’s fable “The Fox and the Grapes”, in the public domain.",
+ "blurb": "The sweetest grapes hang just out of reach. Is it ever too late to ask for help?",
+ "color": "#8a6bd8",
+ "pages": [
+  "On a warm summer morning, {name} went walking along the edge of a sunny meadow. Bees hummed, birds sang, and high up on an old oak tree, a vine full of purple grapes sparkled in the sun.",
+  "Under the tree sat a red fox with a bushy tail. He was staring up at the grapes, and his tummy gave a long, loud rumble. “Good morning,” said {name}. “Those grapes look delicious.”",
+  "“They are mine,” said Fox, puffing out his chest. “I don’t need anybody’s help.” He crouched down low, wiggled his bottom, and jumped as high as he could. Snap! His jaws closed on nothing but air.",
+  "Fox jumped again, and again, and again. He jumped from the left. He jumped from the right. He even took a running start from the far side of the meadow. But the grapes stayed just out of reach.",
+  "At last Fox flopped down in the grass, huffing and puffing. “Pah!” he said, turning up his nose. “Those grapes are probably sour anyway. Who wants sour old grapes?”",
+  "{name} sat down beside him. “Maybe they are sour,” {he} said. “Or maybe they are the sweetest grapes in the whole wide world. We could find out together. I can climb, and you can catch.”",
+  "Fox thought about it. Being the cleverest fox in the forest was nice, but being hungry was not. “All right,” he mumbled. “Together.” So {name} climbed up onto a low branch, reached out, and gave the vine a gentle shake.",
+  "Down tumbled the grapes, one bunch, two bunches, three! Fox caught them in his paws, quick as a flash. Not one single grape fell on the ground.",
+  "They sat in the shade and tasted them. The grapes were not sour at all. They were juicy and sweet. “Next time,” said Fox with his mouth full, “I think I will just ask.” And {name} laughed and passed him another grape."
+ ],
+ "scenes": {
+  "cover": [["meadow", {"sd": 11}], ["oak", 720, 640, 1.1], ["berries", 640, 330, 2.2], ["berries", 760, 300, 2.2], ["hero", {"x": 300, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}], ["fox", 560, 690, 0.8, {"flip": true}]],
+  "pages": [
+   [["meadow", {"sd": 13}], ["oak", 760, 640, 1.1], ["berries", 680, 330, 2], ["berries", 800, 300, 2], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "walk", "mood": "happy"}], ["bee", 450, 400, 1], ["bird", 520, 160, 0.8]],
+   [["meadow", {"sd": 15}], ["oak", 760, 640, 1.1], ["berries", 680, 330, 2], ["berries", 800, 300, 2], ["fox", 620, 690, 0.8, {}], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy"}], ["txt", 640, 470, 40, "rumble…", "#FFFFFF", -6]],
+   [["meadow", {"sd": 17}], ["oak", 760, 640, 1.1], ["berries", 680, 330, 2], ["fox", 600, 560, 0.8, {}], ["hero", {"x": 260, "y": 690, "s": 0.88, "pose": "point", "mood": "wow"}], ["txt", 600, 300, 56, "SNAP!", "#FFC93C", -6]],
+   [["meadow", {"sd": 19}], ["oak", 760, 640, 1.1], ["berries", 680, 330, 2], ["fox", 420, 600, 0.75, {"flip": true}], ["hero", {"x": 180, "y": 690, "s": 0.86, "pose": "hold", "mood": "oops"}], ["txt", 420, 330, 48, "BOING!", "#FFFFFF", 6]],
+   [["meadow", {"sd": 21}], ["oak", 760, 640, 1.1], ["berries", 680, 330, 2], ["fox", 560, 690, 0.8, {"flip": true}], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "shrug", "mood": "oops"}], ["speech", 620, 180, 280, 64, "Sour anyway!", 580]],
+   [["meadow", {"sd": 23}], ["oak", 780, 640, 1.1], ["berries", 700, 330, 2], ["fox", 540, 690, 0.8, {"flip": true}], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "hold", "mood": "happy"}], ["hearts", 440, 260, 2]],
+   [["meadow", {"sd": 25}], ["oak", 600, 660, 1.2], ["berries", 520, 330, 2.2], ["hero", {"x": 470, "y": 500, "s": 0.8, "pose": "reach", "mood": "wow"}], ["fox", 760, 690, 0.8, {"flip": true}]],
+   [["meadow", {"sd": 27}], ["oak", 600, 660, 1.2], ["hero", {"x": 470, "y": 500, "s": 0.8, "pose": "cheer", "mood": "laugh"}], ["fox", 700, 690, 0.8, {"flip": true}], ["berries", 690, 480, 2.2], ["berries", 640, 400, 2], ["sparkles", 680, 450, 80, 6, 29]],
+   [["meadow", {"sd": 31}], ["oak", 760, 640, 1.1], ["picnic", 480, 690, 1], ["berries", 470, 640, 2.4], ["fox", 640, 690, 0.8, {"flip": true}], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}], ["hearts", 480, 250, 3]]
+  ]
+ }
+}

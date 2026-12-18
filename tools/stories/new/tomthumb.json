@@ -1,0 +1,736 @@
+{
+ "key": "tomthumb",
+ "order": 38,
+ "title": "{name} and Tom Thumb",
+ "plain": "Tom Thumb",
+ "source": "Retold from the English folk tale “The History of Tom Thumb” (first printed 1621), in the public domain.",
+ "blurb": "A best friend no bigger than a thumb makes every day a big adventure.",
+ "color": "#3dbe8b",
+ "pages": [
+  "Next door to {name} lived a kind old couple who wished for a child. “Even if he is no bigger than my thumb,” said the old woman. And that is just what they got: a baby boy no bigger than a thumb. They called him Tom Thumb, and he and {name} became the very best of friends.",
+  "Tom was tiny, but he was brave. One day he sat in the horse’s ear and called, “Gee up! Turn left!” while {name} walked alongside. People stared. “A horse with no driver!” they gasped. Tom and {name} giggled all the way to the market.",
+  "One morning, Tom’s mother was mixing a pudding. Tom climbed up to peek over the edge of the bowl, wobbled and, SPLOOSH! fell right in. {name} fished him out with a spoon. He was covered in batter from his hat to his toes. “Yum,” said Tom, licking his elbow.",
+  "In the meadow, Tom had a nap in a buttercup. Along came the cow, munching the grass and the buttercups too. “Not me, Mrs Cow!” shouted Tom. “Moo?” said the cow in surprise, and {name} scooped Tom up just in time.",
+  "When it rained, Tom used a mushroom for an umbrella, and {name} used a big red one. They jumped in all the puddles. {name} made enormous splashes, and Tom made teeny tiny ones. “Mine are the best,” said Tom.",
+  "One evening, Tom got lost in the barn. “Tom! Where are you?” called {name}. “Here!” came a tiny voice. {name} looked under every bit of straw by candlelight, until at last {he} found him, fast asleep in a nest, next to a very surprised hen.",
+  "News of Tom reached the king himself. “A boy as small as a thumb? I must meet him!” So {name} carried Tom to the palace. Tom danced a jig on the king’s dinner table, between the jelly and the cake, and the whole court clapped.",
+  "The king was so delighted that he gave Tom a gold medal for the bravest boy in the kingdom, and a little grey mouse to ride. “Now I’m the smallest knight in the land,” said Tom proudly, and {name} cheered.",
+  "So Tom rode home on his mouse, and {name} walked beside them all the way. That night, Tom slept in a tiny bed on {name}’s windowsill. “Goodnight, Tom,” said {name}. “Goodnight, best friend,” said a tiny voice."
+ ],
+ "scenes": {
+  "cover": [
+   [
+    "meadow",
+    {
+     "sd": 91
+    }
+   ],
+   [
+    "mushroom",
+    600,
+    690,
+    1.4
+   ],
+   [
+    "mouse",
+    760,
+    690,
+    1.3
+   ],
+   [
+    "fig",
+    {
+     "size": "kid",
+     "skin": "s3",
+     "face": "round",
+     "hair": "mop",
+     "hairColor": "ginger",
+     "eyes": "dot",
+     "outfit": "tunic",
+     "outfitColor": "grass",
+     "hat": "feather"
+    },
+    {
+     "x": 760,
+     "y": 570,
+     "s": 0.16,
+     "pose": "cheer",
+     "mood": "laugh"
+    }
+   ],
+   [
+    "sparkles",
+    760,
+    520,
+    70,
+    6,
+    3
+   ],
+   [
+    "hero",
+    {
+     "x": 380,
+     "y": 690,
+     "s": 0.95,
+     "pose": "cheer",
+     "mood": "laugh"
+    }
+   ]
+  ],
+  "pages": [
+   [
+    [
+     "cottageScene",
+     {}
+    ],
+    [
+     "per",
+     "grandpa",
+     560,
+     690,
+     0.74,
+     {
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "per",
+     "oldwoman",
+     720,
+     690,
+     0.74,
+     {
+      "pose": "hold",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 700,
+      "y": 575,
+      "s": 0.15,
+      "pose": "wave",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "hearts",
+     640,
+     250,
+     3
+    ],
+    [
+     "hero",
+     {
+      "x": 340,
+      "y": 690,
+      "s": 0.9,
+      "pose": "wave",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "lane",
+     {
+      "sunny": true,
+      "sd": 47
+     }
+    ],
+    [
+     "horse",
+     600,
+     690,
+     0.95
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 760,
+      "y": 378,
+      "s": 0.13,
+      "pose": "point",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "txt",
+     800,
+     250,
+     36,
+     "Gee up!",
+     "#FFFFFF",
+     -4
+    ],
+    [
+     "per",
+     "v6",
+     940,
+     690,
+     0.62,
+     {
+      "pose": "shrug",
+      "mood": "wow",
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.9,
+      "pose": "walk",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "kitchen",
+     {}
+    ],
+    [
+     "table",
+     560,
+     690,
+     460
+    ],
+    [
+     "bowl",
+     600,
+     572,
+     1.3,
+     "#4EA8F5"
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 600,
+      "y": 540,
+      "s": 0.12,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "txt",
+     600,
+     400,
+     54,
+     "SPLOOSH!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "per",
+     "oldwoman",
+     860,
+     690,
+     0.76,
+     {
+      "pose": "shrug",
+      "mood": "wow",
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "meadow",
+     {
+      "sd": 93,
+      "trees": false
+     }
+    ],
+    [
+     "cow",
+     560,
+     650,
+     0.75
+    ],
+    [
+     "flower",
+     760,
+     690,
+     "#FFC93C",
+     2.5
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 760,
+      "y": 610,
+      "s": 0.12,
+      "pose": "cheer",
+      "mood": "wow"
+     }
+    ],
+    [
+     "txt",
+     760,
+     420,
+     34,
+     "Not me!",
+     "#FFFFFF",
+     4
+    ],
+    [
+     "txt",
+     560,
+     300,
+     44,
+     "MOO?",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 240,
+      "y": 690,
+      "s": 0.9,
+      "pose": "run",
+      "mood": "wow"
+     }
+    ]
+   ],
+   [
+    [
+     "lane",
+     {
+      "sd": 45
+     }
+    ],
+    [
+     "puddle",
+     380,
+     680,
+     160
+    ],
+    [
+     "puddle",
+     760,
+     670,
+     90
+    ],
+    [
+     "splash",
+     380,
+     690,
+     1.3
+    ],
+    [
+     "mushroom",
+     740,
+     670,
+     0.9
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 785,
+      "y": 672,
+      "s": 0.13,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "umbrella",
+     410,
+     400,
+     0.95,
+     "#EF5A36",
+     6
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#A97A4E",
+      "floor": "#8A6A45",
+      "dot": "#B98A5E",
+      "window": [
+       100,
+       80,
+       150,
+       130
+      ],
+      "night": true,
+      "curtain": "#A86B3A"
+     }
+    ],
+    [
+     "hay",
+     640,
+     690,
+     1.4
+    ],
+    [
+     "nest",
+     640,
+     570,
+     0.8
+    ],
+    [
+     "hen",
+     700,
+     560,
+     0.6,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 620,
+      "y": 575,
+      "s": 0.14,
+      "pose": "sleep",
+      "mood": "sleep"
+     }
+    ],
+    [
+     "zzz",
+     590,
+     480
+    ],
+    [
+     "candle",
+     470,
+     690,
+     0.8
+    ],
+    [
+     "hero",
+     {
+      "x": 330,
+      "y": 690,
+      "s": 0.9,
+      "pose": "point",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "table",
+     560,
+     690,
+     440
+    ],
+    [
+     "jelly",
+     440,
+     572,
+     0.7
+    ],
+    [
+     "cake",
+     680,
+     572,
+     0.7
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 560,
+      "y": 572,
+      "s": 0.14,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "txt",
+     560,
+     440,
+     36,
+     "♪",
+     "#FFFFFF"
+    ],
+    [
+     "per",
+     "king",
+     840,
+     690,
+     0.76,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "per",
+     "queen",
+     950,
+     690,
+     0.7,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 230,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "per",
+     "king",
+     760,
+     690,
+     0.78,
+     {
+      "pose": "point",
+      "mood": "happy",
+      "flip": true
+     }
+    ],
+    [
+     "mouse",
+     560,
+     690,
+     1.2
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 560,
+      "y": 590,
+      "s": 0.14,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "medal",
+     560,
+     520,
+     0.45
+    ],
+    [
+     "sparkles",
+     560,
+     540,
+     70,
+     6,
+     13
+    ],
+    [
+     "hero",
+     {
+      "x": 310,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#DCD6FF",
+      "floor": "#B9875A",
+      "dot": "#C5BCF5",
+      "window": [
+       520,
+       70,
+       300,
+       220
+      ],
+      "night": true,
+      "curtain": "#3DBE8B"
+     }
+    ],
+    [
+     "bed",
+     690,
+     300,
+     80,
+     24,
+     "#A86B3A",
+     "#3DBE8B"
+    ],
+    [
+     "fig",
+     {
+      "size": "kid",
+      "skin": "s3",
+      "face": "round",
+      "hair": "mop",
+      "hairColor": "ginger",
+      "eyes": "dot",
+      "outfit": "tunic",
+      "outfitColor": "grass",
+      "hat": "feather"
+     },
+     {
+      "x": 690,
+      "y": 286,
+      "s": 0.1,
+      "pose": "wave",
+      "mood": "sleep"
+     }
+    ],
+    [
+     "mouse",
+     820,
+     690,
+     0.8
+    ],
+    [
+     "txt",
+     760,
+     400,
+     30,
+     "Goodnight!",
+     "#FFFFFF"
+    ],
+    [
+     "hero",
+     {
+      "x": 400,
+      "y": 690,
+      "s": 0.92,
+      "pose": "wave",
+      "mood": "calm"
+     }
+    ]
+   ]
+  ]
+ }
+}

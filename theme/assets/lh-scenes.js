@@ -1852,6 +1852,42 @@
     sugarplums = T3('sugarplums', sugarplums); soot = T3('soot', soot); txt = T3('txt', txt);
   })(LH.tagged);
 
+  /* ================================================================== story recipes (2026-12-18)
+     The stories added after the first nineteen describe their pictures as data instead of code: theme/assets/lh-stories-more.js
+     (built from tools/stories/*.json by tools/stories/build.py) calls LH.addStories({key: {cover: [items], pages: [[items], ...]}}).
+     An item is ["kitName", arg, arg, ...] drawn in order (back to front): any kit function below with its usual
+     arguments, ["hero", {x, y, s, pose, mood, flip, look}] for the child, ["per", "grandpa", x, y, s, {pose, mood, flip}]
+     for the supporting cast, ["fig", {look}, {x, y, s, pose, mood, flip}] for a one-off person. An argument written
+     {"$": [items]} is drawn first and passed as the inner picture (basket, thought). Only these names can be used. */
+  var KIT = null;
+  function kitFns() {
+    if (!KIT) KIT = {sky: sky, sun: sun, moon: moon, stars: stars, cloud: cloud, hills: hills, ground: ground, tree: tree, bush: bush, flower: flower, flowers: flowers, grassTufts: grassTufts, house: house, fence: fence, room: room, rain: rain, bolt: bolt, zzz: zzz, sparkles: sparkles, hearts: hearts, steam: steam, bunting: bunting, table: table, bowl: bowl, chair: chair, bed: bed, pot: pot, flood: flood, turnip: turnip, wateringCan: wateringCan, loom: loom, goldBag: goldBag, mirror: mirror, trumpet: trumpet, flagPole: flagPole, medal: medal, beans: beans, beanstalk: beanstalk, castle: castle, wheat: wheat, wheatField: wheatField, loaf: loaf, oven: oven, windmill: windmill, cart: cart, workbench: workbench, shoes: shoes, shears: shears, leather: leather, candle: candle, curtain: curtain, shelf: shelf, tinyClothes: tinyClothes, mattresses: mattresses, pea: pea, ladder: ladder, fireplace: fireplace, mug: mug, pedestal: pedestal, speech: speech, blanket: blanket, bear: bear, dog: dog, cat: cat, mouse: mouse, hen: hen, chick: chick, duck: duck, cow: cow, sheep: sheep, bird: bird, per: per, crowd: crowd, snowfall: snowfall, waves: waves, riverBand: riverBand, waterFront: waterFront, reeds: reeds, mountains: mountains, hay: hay, rollingPin: rollingPin, daisy: daisy, leaves: leaves, scarf: scarf, openBook: openBook, picnic: picnic, carrot: carrot, hammer: hammer, gingerbread: gingerbread, fox: fox, horse: horse, swan: swan, flyer: flyer, nest: nest, turkey: turkey, pond: pond, troll: troll, bridge: bridge, goat: goat, tortoise: tortoise, hare: hare, hedgehog: hedgehog, finish: finish, thought: thought, lion: lion, net: net, ropeBits: ropeBits, acacia: acacia, well: well, stone: stone, onion: onion, potato: potato, cabbage: cabbage, basket: basket, soupPot: soupPot, oak: oak, bee: bee, berries: berries, seedBowl: seedBowl, cake: cake, cheese: cheese, jelly: jelly, teapot: teapot, mouseHole: mouseHole, mushroom: mushroom, starFriend: starFriend, owl: owl, kite: kite, torch: torch, heartOfStars: heartOfStars, streak: streak, frog: frog, umbrella: umbrella, puddle: puddle, splash: splash, rainbow: rainbow, bench: bench, boots: boots, raincoat: raincoat, rainWindow: rainWindow, dragon: dragon, popcorn: popcorn, flame: flame, marshmallow: marshmallow, bucket: bucket, cave: cave, rocks: rocks, townMouse: townMouse, xtree: xtree, stocking: stocking, giftBox: giftBox, gifts: gifts, sack: sack, sleigh: sleigh, reindeer: reindeer, sleighTeam: sleighTeam, skyDots: skyDots, moonBig: moonBig, snowGround: snowGround, windowFront: windowFront, armchair: armchair, milkCookies: milkCookies, bell: bell, sugarplums: sugarplums, txt: txt, bearsRoom: bearsRoom, bearsBed: bearsBed, garden: garden, town: town, kitchen: kitchen, palace: palace, parade: parade, cottageScene: cottageScene, skyHigh: skyHigh, farm: farm, shop: shop, hall: hall, gbKitchen: gbKitchen, gbBank: gbBank, pondScene: pondScene, hillside: hillside, goatRiver: goatRiver, trollBank: trollBank, meadow: meadow, savanna: savanna, village: village, nightGarden: nightGarden, lane: lane, peak: peak, dragonTown: dragonTown, starRoom: starRoom, wetRoom: wetRoom, feastRoom: feastRoom, xRoom: xRoom, xBedroom: xBedroom};
+    return KIT;
+  }
+  function recipeArg(a, h) { return a && typeof a === 'object' && !Array.isArray(a) && a.$ ? recipeDraw(a.$, h) : a; }
+  function recipeDraw(items, h) {
+    var out = '', K = kitFns();
+    (items || []).forEach(function (it) {
+      if (!Array.isArray(it) || typeof it[0] !== 'string') return;
+      var name = it[0], args = it.slice(1).map(function (a) { return recipeArg(a, h); });
+      if (name === 'hero') out += h(Object.assign({}, args[0] || {}));
+      else if (name === 'fig') out += LH.figure(args[0] || null, Object.assign({}, args[1] || {}));
+      else if (name === 'per') { var o = Object.assign({}, args[4] || {}); out += LH.PEOPLE[args[0]] ? per(args[0], args[1], args[2], args[3], o) : ''; }
+      else if (K[name]) out += K[name].apply(null, args.map(function (a) { return a && typeof a === 'object' && !Array.isArray(a) ? Object.assign({}, a) : a; }));
+      else console.warn('story recipe: no kit part called', name);
+    });
+    return out;
+  }
+  function recipeStory(spec) {
+    var page = function (items) { return function (h) { return recipeDraw(items, h); }; };
+    return { cover: page(spec.cover), pages: (spec.pages || []).map(page), recipe: true };
+  }
+  LH.addStories = function (all) {
+    Object.keys(all || {}).forEach(function (k) { if (!S[k] || S[k].recipe) S[k] = recipeStory(all[k]); });
+  };
+  LH.kitNames = function () { return Object.keys(kitFns()); };
+  LH.hasStoryPictures = function (key) { return !!S[key]; };
+
   /* The main character, or the "your hero here" outline in the generic book. */
   function heroLook(hero, o) {
     var look = o.look ? Object.assign({}, hero.look, o.look) : hero.look;

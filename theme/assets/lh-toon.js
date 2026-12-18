@@ -21,6 +21,7 @@
    (object or JSON), shape, onShot(k), onPath(k, json), onEnd(). Plain JavaScript on purpose (client_code/lh.py). */
 (function () {
   'use strict';
+  function tr(s) { return window.LH && LH.t ? LH.t(s) : s; }  // words drawn on canvases, in the visitor's language
   var LH = window.LH = window.LH || {};
   var UI = window.UI;
   var T = LH.toon = {};
@@ -180,7 +181,7 @@
       if (s.act === 'sleep' && s.fx === 'none') s.fx = 'zzz';
       add(s);
     }
-    add({ kind: 'end', text: 'The End', speech: 'The End.', cut: endCut(hero || { look: null }), dur: recEnd && recEnd.seconds ? clamp(recEnd.seconds + 1.5, 5.2, 20) : 5.2,
+    add({ kind: 'end', text: tr('The End'), speech: tr('The End.'), cut: endCut(hero || { look: null }), dur: recEnd && recEnd.seconds ? clamp(recEnd.seconds + 1.5, 5.2, 20) : 5.2,
       act: 'wave', cam: 'out', fx: 'confetti', tr: 'iris', rec: recEnd || null });
     // sound effects at fixed moments, so watching and the video sound the same
     shots.forEach(function (s) {
@@ -553,9 +554,10 @@
       plan = T.plan({ story: book.story, hero: hero, voice: book.voice }, dir);
       assets = {}; ready = {};
       strip.innerHTML = plan.shots.map(function (s) {
-        var pic = s.kind === 'end' ? LH.avatarSvg(hero.look, { pose: 'wave', mood: 'laugh' }) :
-          LH.sceneSvg(book.story, s.kind === 'title' ? 'cover' : s.i, hero, { clip: LH.uid('tt') });
-        var label = s.kind === 'title' ? 'Title' : s.kind === 'end' ? 'The End' : 'Scene ' + (s.i + 1);
+        var flat = !!(LH.bookFlat && LH.bookFlat(book));
+        var pic = s.kind === 'end' ? LH.avatarSvg(hero.look, { pose: 'wave', mood: 'laugh', flat: flat }) :
+          LH.sceneSvg(book.story, s.kind === 'title' ? 'cover' : s.i, hero, { clip: LH.uid('tt'), flat: flat });
+        var label = s.kind === 'title' ? tr('Title') : s.kind === 'end' ? tr('The End') : tr('Scene ') + (s.i + 1);
         return '<button type="button" class="tn-shot' + (s.user ? ' directed' : '') + '" role="listitem" data-tn-shot="' + s.k + '" aria-label="' + label + '">' +
           '<span class="tn-thumb">' + pic + '</span><span class="tn-lab">' + (s.kind === 'page' ? (s.i + 1) : label) + '</span></button>';
       }).join('');
@@ -572,7 +574,7 @@
       if (k < 0 || k >= plan.shots.length) return Promise.resolve();
       if (assets[k]) return assets[k].p;
       var s = plan.shots[k], w = Math.round(SW * R), h = Math.round(SH * R), a = assets[k] = { layers: [] };
-      if (LH.lab3d && LH.lab3d.on()) {  // the 3D lab: the scene itself, lit and alive, instead of flat layers
+      if (LH.lab3d && LH.lab3d.on() && !(LH.bookFlat && LH.bookFlat(book))) {  // 3D: the scene itself, lit and alive, instead of flat layers
         a.p = LH.lab3d.cartoon(book.story, s.kind === 'end' ? 'end' : s.kind === 'title' ? 'cover' : s.i, hero).then(function (st) {
           if (a.gone || destroyed) { st.dispose(); return; }
           a.stage = st; a.memo = []; ready[k] = true; drop(k);
@@ -667,11 +669,11 @@
         gr.addColorStop(0, 'rgba(43,35,80,0)'); gr.addColorStop(.5, 'rgba(43,35,80,.32)'); gr.addColorStop(1, 'rgba(43,35,80,0)');
         ctx.save(); ctx.globalAlpha = clamp(u / .6, 0, 1); ctx.fillStyle = gr; ctx.fillRect(0, y0, W, bh); ctx.restore();
         bigText(ctx, s.text, W / 2, H * (W > H ? .23 : .21), Math.round(Math.min(W, H) * (W > H ? .085 : .1)), W * .86, u);
-        bigText(ctx, 'A Little Hero cartoon', W / 2, H * (W > H ? .345 : .3), Math.round(Math.min(W, H) * .038), W * .8, u - .6, '#FFFFFF');
+        bigText(ctx, tr('A Little Hero cartoon'), W / 2, H * (W > H ? .345 : .3), Math.round(Math.min(W, H) * .038), W * .8, u - .6, '#FFFFFF');
       } else if (s.kind === 'end') {
-        bigText(ctx, 'The End', W / 2, H * .2, Math.round(Math.min(W, H) * .13), W * .9, u);
+        bigText(ctx, tr('The End'), W / 2, H * .2, Math.round(Math.min(W, H) * .13), W * .9, u);
         bigText(ctx, book.story.source || '', W / 2, H * .33, Math.round(Math.min(W, H) * .03), W * .84, u - .7, '#FFFFFF');
-        bigText(ctx, 'Made with Little Hero App · littleheroapp.com', W / 2, H - Math.min(W, H) * .05, Math.round(Math.min(W, H) * .026), W * .9, u - 1.2, '#FFFFFF');
+        bigText(ctx, tr('Made with Little Hero App · littleheroapp.com'), W / 2, H - Math.min(W, H) * .05, Math.round(Math.min(W, H) * .026), W * .9, u - 1.2, '#FFFFFF');
       } else if (dir.captions !== false && armed < 0 && exporting) {
         captions(ctx, s.text, clamp((u - .3) / Math.max(1, s.dur - 1.2), 0, 1), W, H);  // a video carries its words
       }
@@ -761,7 +763,7 @@
       if (exporting || u > .6 || !('speechSynthesis' in window)) return;
       try {
         var ut = new SpeechSynthesisUtterance(s.speech || s.text);
-        ut.rate = .95; ut.pitch = 1.08;
+        ut.rate = .95; ut.pitch = 1.08; if (LH.speechLang) ut.lang = LH.speechLang();
         ut.onend = ut.onerror = function () { if (speakingShot === k) speakingShot = -1; duck(false); };
         speakingShot = k; duck(true);
         LH.lastToonSpeech = ut.text;  // for the UI tests

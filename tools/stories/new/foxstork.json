@@ -1,0 +1,34 @@
+{
+ "key": "foxstork",
+ "order": 16,
+ "title": "{name}, the Fox and the Swan",
+ "plain": "The Fox and the Stork",
+ "source": "Retold from Aesop’s fable “The Fox and the Stork”, in the public domain, with a swan in place of the stork.",
+ "blurb": "Two tricky dinners, two hungry guests, and a table where everybody fits.",
+ "color": "#2fa39b",
+ "pages": [
+  "Down by the lake lived a sly red Fox who loved a good joke. One day he invited his neighbour Swan to dinner, and {name} too. “Come at six,” he said with a wink. “I’m making my famous soup.”",
+  "At six o’clock, {name} and Swan sat down at Fox’s table. Fox carried in the soup and poured it into flat, flat plates, as flat as pancakes. “Tuck in!” he grinned.",
+  "Fox lapped up his soup with his tongue, slurp, slurp. {name} sipped {his} with a spoon. But poor Swan could only tap her beak on the plate. Tap, tap, tap. Not a single drop went in.",
+  "“Oh dear, aren’t you hungry?” said Fox, licking his lips. “Then I’ll finish yours!” And he did. Swan went home with a rumbly tummy, and {name} saw that her feathers were droopy and sad.",
+  "The next week, Swan invited Fox and {name} to dinner at her house among the reeds. “I’ve made my famous pond soup,” she said, and she set down two deep, deep pails, with the soup right at the bottom.",
+  "Swan dipped her long neck all the way down and sipped happily. Fox pushed his nose in as far as it would go, but he could only sniff the lovely smell. “Mmm, isn’t it tasty?” said Swan sweetly.",
+  "Fox’s ears went pink. “That wasn’t very fair,” he mumbled. “No,” said Swan, “and neither were your flat plates.” Fox looked down at his paws. “I’m sorry, Swan. It isn’t fun when the joke is on you.”",
+  "{name} had an idea. “Let’s have a dinner where everybody can eat!” So the next day {he} laid a picnic on the grass, with a flat plate for Fox, a deep pail for Swan, and a bowl and spoon for {name}.",
+  "They all ate until their tummies were round and full. Fox told jokes that made everyone laugh, not just himself, and Swan laughed so much she got the hiccups. It was the best dinner by the lake ever."
+ ],
+ "scenes": {
+  "cover": [["pondScene", {}], ["swan", 660, 690, 1.12, {"flip": true}], ["fox", 860, 690, 0.72, {"flip": true}], ["bowl", 500, 690, 0.8, "#EF5A36"], ["hero", {"x": 300, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["pondScene", {}], ["swan", 900, 640, 0.84, {"swim": true, "flip": true}], ["fox", 620, 690, 0.88, {"flip": true}], ["speech", 620, 200, 300, 64, "Come at six!", 640], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy"}]],
+   [["room", {"wall": "#FFE7C2", "floor": "#C98B4E", "window": [700, 80, 170, 140], "curtain": "#E8742A"}], ["table", 470, 690, 440], ["bowl", 390, 572, 1.1, "#FFFFFF"], ["bowl", 560, 572, 1.1, "#FFFFFF"], ["swan", 680, 690, 1.05, {"flip": true}], ["fox", 900, 690, 0.8, {"flip": true}], ["txt", 760, 300, 44, "Tuck in!", "#FFC93C", 6], ["hero", {"x": 230, "y": 690, "s": 0.88, "pose": "sit", "mood": "wow"}]],
+   [["room", {"wall": "#FFE7C2", "floor": "#C98B4E", "window": [700, 80, 170, 140], "curtain": "#E8742A"}], ["table", 470, 690, 440], ["bowl", 390, 572, 1.1, "#FFFFFF"], ["bowl", 560, 572, 1.1, "#FFFFFF"], ["swan", 680, 690, 1.05, {"flip": true, "sad": true}], ["fox", 900, 690, 0.8, {"flip": true}], ["txt", 600, 380, 34, "tap tap tap", "#FFFFFF", -4], ["txt", 860, 360, 34, "slurp!", "#FFC93C", 6], ["hero", {"x": 230, "y": 690, "s": 0.88, "pose": "sit", "mood": "oops"}]],
+   [["pondScene", {}], ["swan", 680, 690, 1.12, {"sad": true}], ["fox", 900, 690, 0.66, {"flip": true}], ["txt", 680, 420, 36, "rumble…", "#FFFFFF", 6], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "hold", "mood": "sad"}]],
+   [["pondScene", {}], ["reeds", 760, 680, 1.2], ["bucket", 460, 690, 1.6], ["bucket", 620, 690, 1.6], ["swan", 820, 690, 1.12, {"flip": true}], ["fox", 1000, 690, 0.44, {"flip": true}], ["hero", {"x": 260, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["pondScene", {}], ["reeds", 900, 680, 1.2], ["bucket", 460, 690, 1.6], ["swan", 560, 690, 1.12, {"sad": true, "flip": true}], ["bucket", 720, 690, 1.6], ["fox", 760, 690, 0.72, {}], ["txt", 840, 380, 40, "sniff sniff", "#FFFFFF", 6], ["hero", {"x": 250, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]],
+   [["pondScene", {}], ["reeds", 900, 680, 1.2], ["swan", 520, 690, 1.12, {}], ["fox", 780, 690, 0.83, {"flip": true, "mood": "sad"}], ["txt", 780, 380, 36, "Sorry, Swan.", "#FFFFFF", -4], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "stand", "mood": "calm"}]],
+   [["meadow", {"sd": 83}], ["blanket", 330, 640, 480, 55, "#EF5A36"], ["bowl", 420, 680, 1, "#FFFFFF"], ["bucket", 620, 680, 1.3], ["bowl", 760, 680, 0.8, "#4EA8F5"], ["sparkles", 600, 520, 120, 6, 31], ["hero", {"x": 250, "y": 690, "s": 0.9, "pose": "point", "mood": "laugh"}]],
+   [["meadow", {"sd": 87}], ["blanket", 300, 640, 560, 55, "#EF5A36"], ["bowl", 470, 680, 0.9, "#FFFFFF"], ["fox", 420, 690, 0.77, {}], ["bucket", 700, 680, 1.2], ["swan", 820, 690, 1.05, {"flip": true}], ["txt", 820, 400, 36, "hic!", "#FFFFFF", 6], ["hearts", 600, 260, 3], ["hero", {"x": 230, "y": 690, "s": 0.88, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

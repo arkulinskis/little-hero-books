@@ -1,0 +1,812 @@
+{
+ "key": "motherholle",
+ "order": 32,
+ "title": "{name} and Mother Holle",
+ "plain": "Mother Holle",
+ "source": "Retold from “Mother Holle” by the Brothers Grimm (1812), in the public domain.",
+ "blurb": "Down the well is a land where shaking a feather bed makes it snow.",
+ "color": "#6aa8e8",
+ "pages": [
+  "{name} was helping at the well in the garden when the bucket slipped off its rope. Splash! {name} leaned over to look, leaned a little too far, and down {he} went, floating softly like a feather, down, down, down.",
+  "{name} landed with a bump in a sunny meadow full of flowers. Nearby stood a bread oven, and from inside came little voices: “Take us out! Take us out! We are baked!” So {name} took the long wooden paddle and lifted out every golden loaf.",
+  "Next {name} came to an apple tree, so full of apples that its branches drooped. “Shake me! Shake me!” it called. “Our apples are ripe!” So {name} shook the tree, and the apples came tumbling down, bonk, bonk, bonk, until every one was in a neat pile.",
+  "At the end of the meadow stood a little cottage. An old woman with rosy cheeks and twinkly eyes waved from the door. “I am Mother Holle,” she said. “Stay and help me with my housework. But you must shake my feather bed very well, because that is the most important job of all.”",
+  "So every morning {name} shook the feather bed out of the window. Flap, flap, flap! The feathers flew everywhere, and {name} giggled. “Look down there,” said Mother Holle. “When the feathers fly up here, it snows in the world below!”",
+  "{name} swept the floor, stirred the soup and plumped up the pillows. Mother Holle was never cross, not even when the soup boiled over. Every evening they sat by the fire with warm apple cake and told each other stories.",
+  "But after a while, {name} began to miss home. “I love it here,” {he} said, “but I miss my family.” Mother Holle smiled. “You have been such a good helper. I will show you the way home myself.”",
+  "She led {name} to a great gate shaped like a rainbow. As {name} stepped under it, a shower of gold came pattering down, so that {he} sparkled from top to toe. “That is for all your helping,” said Mother Holle, and she gave back the lost bucket too.",
+  "{name} landed gently beside the well at home. On the wall sat the old rooster, who flapped his wings and crowed: “Cock-a-doodle-doo! Our golden {child} is home to you!” And everyone came running for a hug.",
+  "{name}’s cousin Bertie jumped down the well too, hoping for gold. But he left the bread in the oven and the apples on the tree, and he would not shake one pillow. So at the gate, SPLAT! Down came a big sticky puddle of porridge. Bertie laughed so much that he went straight back to help. And that winter, it snowed and snowed."
+ ],
+ "scenes": {
+  "cover": [
+   [
+    "sky",
+    "#DCE9F5"
+   ],
+   [
+    "cloud",
+    120,
+    110,
+    1
+   ],
+   [
+    "cloud",
+    640,
+    80,
+    0.9
+   ],
+   [
+    "hills",
+    "#E9F1FA",
+    "#F4F8FF"
+   ],
+   [
+    "house",
+    620,
+    560,
+    260,
+    180,
+    {
+     "wall": "#FFE1B0",
+     "roof": "#A86B3A",
+     "lit": true
+    }
+   ],
+   [
+    "blanket",
+    650,
+    330,
+    170,
+    70,
+    "#FF8FB8"
+   ],
+   [
+    "snowfall",
+    60,
+    5
+   ],
+   [
+    "fig",
+    {
+     "size": "adult",
+     "skin": "s3",
+     "face": "chubby",
+     "hair": "bun",
+     "hairColor": "white",
+     "eyes": "smiley",
+     "outfit": "apron",
+     "outfitColor": "sky",
+     "nose": "button"
+    },
+    {
+     "x": 860,
+     "y": 690,
+     "s": 0.74,
+     "pose": "wave",
+     "mood": "laugh",
+     "flip": true
+    }
+   ],
+   [
+    "sparkles",
+    380,
+    380,
+    150,
+    8,
+    7
+   ],
+   [
+    "hero",
+    {
+     "x": 380,
+     "y": 690,
+     "s": 0.95,
+     "pose": "cheer",
+     "mood": "laugh"
+    }
+   ]
+  ],
+  "pages": [
+   [
+    [
+     "garden",
+     {
+      "house": false
+     }
+    ],
+    [
+     "well",
+     600,
+     640,
+     1.2
+    ],
+    [
+     "txt",
+     600,
+     160,
+     54,
+     "SPLASH!",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "bucket",
+     760,
+     690,
+     0.6
+    ],
+    [
+     "hero",
+     {
+      "x": 400,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "oops"
+     }
+    ]
+   ],
+   [
+    [
+     "meadow",
+     {
+      "sd": 61
+     }
+    ],
+    [
+     "oven",
+     650,
+     660,
+     1,
+     {
+      "lit": true
+     }
+    ],
+    [
+     "loaf",
+     860,
+     690,
+     0.6
+    ],
+    [
+     "loaf",
+     900,
+     640,
+     0.5
+    ],
+    [
+     "txt",
+     650,
+     260,
+     40,
+     "Take us out!",
+     "#FFFFFF",
+     -4
+    ],
+    [
+     "hero",
+     {
+      "x": 360,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "meadow",
+     {
+      "sd": 63,
+      "trees": false
+     }
+    ],
+    [
+     "tree",
+     620,
+     640,
+     1.5,
+     {
+      "apples": true
+     }
+    ],
+    [
+     "txt",
+     520,
+     420,
+     60,
+     "●",
+     "#EF5A36"
+    ],
+    [
+     "txt",
+     720,
+     470,
+     60,
+     "●",
+     "#EF5A36"
+    ],
+    [
+     "txt",
+     640,
+     560,
+     60,
+     "●",
+     "#EF5A36"
+    ],
+    [
+     "basket",
+     820,
+     690,
+     1.1,
+     {
+      "$": [
+       [
+        "txt",
+        -20,
+        -30,
+        60,
+        "●",
+        "#EF5A36"
+       ],
+       [
+        "txt",
+        18,
+        -34,
+        60,
+        "●",
+        "#EF5A36"
+       ]
+      ]
+     }
+    ],
+    [
+     "txt",
+     400,
+     200,
+     50,
+     "BONK!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 400,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "meadow",
+     {
+      "sd": 65,
+      "trees": false
+     }
+    ],
+    [
+     "house",
+     500,
+     600,
+     300,
+     200,
+     {
+      "wall": "#FFE1B0",
+      "roof": "#A86B3A"
+     }
+    ],
+    [
+     "flower",
+     480,
+     610,
+     "#FF8FB8",
+     1.2
+    ],
+    [
+     "flower",
+     840,
+     610,
+     "#FFC93C",
+     1.2
+    ],
+    [
+     "fig",
+     {
+      "size": "adult",
+      "skin": "s3",
+      "face": "chubby",
+      "hair": "bun",
+      "hairColor": "white",
+      "eyes": "smiley",
+      "outfit": "apron",
+      "outfitColor": "sky",
+      "nose": "button"
+     },
+     {
+      "x": 700,
+      "y": 690,
+      "s": 0.78,
+      "pose": "wave",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 340,
+      "y": 690,
+      "s": 0.9,
+      "pose": "wave",
+      "mood": "happy"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#E3F0FF",
+      "floor": "#C98B4E",
+      "dot": "#C6DCF5",
+      "window": [
+       560,
+       70,
+       300,
+       230
+      ],
+      "curtain": "#FF8FB8"
+     }
+    ],
+    [
+     "bed",
+     220,
+     690,
+     300,
+     120,
+     "#A86B3A",
+     "#FFC93C"
+    ],
+    [
+     "fig",
+     {
+      "size": "adult",
+      "skin": "s3",
+      "face": "chubby",
+      "hair": "bun",
+      "hairColor": "white",
+      "eyes": "smiley",
+      "outfit": "apron",
+      "outfitColor": "sky",
+      "nose": "button"
+     },
+     {
+      "x": 900,
+      "y": 690,
+      "s": 0.72,
+      "pose": "point",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "blanket",
+     610,
+     330,
+     200,
+     90,
+     "#FF8FB8"
+    ],
+    [
+     "snowfall",
+     70,
+     15
+    ],
+    [
+     "txt",
+     380,
+     180,
+     50,
+     "FLAP! FLAP!",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 540,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#FFEFD0",
+      "floor": "#C98B4E",
+      "window": [
+       400,
+       80,
+       170,
+       140
+      ],
+      "night": true,
+      "curtain": "#3DBE8B"
+     }
+    ],
+    [
+     "fireplace",
+     760,
+     640,
+     0.9
+    ],
+    [
+     "soupPot",
+     760,
+     620,
+     0.6,
+     {
+      "steam": true
+     }
+    ],
+    [
+     "armchair",
+     560,
+     690,
+     1,
+     "#FF8FB8"
+    ],
+    [
+     "fig",
+     {
+      "size": "adult",
+      "skin": "s3",
+      "face": "chubby",
+      "hair": "bun",
+      "hairColor": "white",
+      "eyes": "smiley",
+      "outfit": "apron",
+      "outfitColor": "sky",
+      "nose": "button"
+     },
+     {
+      "x": 560,
+      "y": 690,
+      "s": 0.72,
+      "pose": "sit",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "cake",
+     860,
+     690,
+     0.8
+    ],
+    [
+     "hero",
+     {
+      "x": 280,
+      "y": 690,
+      "s": 0.9,
+      "pose": "hold",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#E3F0FF",
+      "floor": "#C98B4E",
+      "dot": "#C6DCF5",
+      "window": [
+       120,
+       80,
+       170,
+       140
+      ],
+      "night": true,
+      "curtain": "#FF8FB8"
+     }
+    ],
+    [
+     "fig",
+     {
+      "size": "adult",
+      "skin": "s3",
+      "face": "chubby",
+      "hair": "bun",
+      "hairColor": "white",
+      "eyes": "smiley",
+      "outfit": "apron",
+      "outfitColor": "sky",
+      "nose": "button"
+     },
+     {
+      "x": 760,
+      "y": 690,
+      "s": 0.76,
+      "pose": "hold",
+      "mood": "happy",
+      "flip": true
+     }
+    ],
+    [
+     "thought",
+     520,
+     170,
+     {
+      "$": [
+       [
+        "house",
+        470,
+        210,
+        100,
+        80,
+        {
+         "wall": "#FFE1B0",
+         "roof": "#EF5A36"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 400,
+      "y": 690,
+      "s": 0.9,
+      "pose": "stand",
+      "mood": "calm"
+     }
+    ]
+   ],
+   [
+    [
+     "meadow",
+     {
+      "sd": 67
+     }
+    ],
+    [
+     "rainbow",
+     480,
+     690,
+     300
+    ],
+    [
+     "txt",
+     380,
+     300,
+     110,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     560,
+     260,
+     100,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     470,
+     400,
+     90,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     600,
+     440,
+     100,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "sparkles",
+     480,
+     400,
+     170,
+     12,
+     31
+    ],
+    [
+     "fig",
+     {
+      "size": "adult",
+      "skin": "s3",
+      "face": "chubby",
+      "hair": "bun",
+      "hairColor": "white",
+      "eyes": "smiley",
+      "outfit": "apron",
+      "outfitColor": "sky",
+      "nose": "button"
+     },
+     {
+      "x": 860,
+      "y": 690,
+      "s": 0.74,
+      "pose": "hold",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "bucket",
+     810,
+     600,
+     0.6
+    ],
+    [
+     "hero",
+     {
+      "x": 480,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "garden",
+     {}
+    ],
+    [
+     "well",
+     640,
+     640,
+     1.1
+    ],
+    [
+     "fence",
+     520,
+     240,
+     1000
+    ],
+    [
+     "hen",
+     860,
+     450,
+     0.7,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     760,
+     230,
+     34,
+     "Cock-a-doodle-doo!",
+     "#FFC93C",
+     -4
+    ],
+    [
+     "per",
+     "mum",
+     130,
+     690,
+     0.74,
+     {
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "per",
+     "dad",
+     820,
+     690,
+     0.74,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "sparkles",
+     420,
+     420,
+     140,
+     8,
+     33
+    ],
+    [
+     "hearts",
+     420,
+     180,
+     3
+    ],
+    [
+     "hero",
+     {
+      "x": 420,
+      "y": 690,
+      "s": 0.92,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#DCE9F5"
+    ],
+    [
+     "hills",
+     "#E9F1FA",
+     "#F4F8FF"
+    ],
+    [
+     "rainbow",
+     620,
+     690,
+     260
+    ],
+    [
+     "flood",
+     640,
+     9
+    ],
+    [
+     "per",
+     "townboy",
+     640,
+     690,
+     0.74,
+     {
+      "pose": "shrug",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     640,
+     230,
+     70,
+     "SPLAT!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "snowfall",
+     40,
+     41
+    ],
+    [
+     "hero",
+     {
+      "x": 300,
+      "y": 690,
+      "s": 0.9,
+      "pose": "point",
+      "mood": "laugh"
+     }
+    ]
+   ]
+  ]
+ }
+}

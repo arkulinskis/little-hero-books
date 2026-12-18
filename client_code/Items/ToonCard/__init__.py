@@ -14,7 +14,8 @@ class ToonCard(ToonCardTemplate):
         c = self.item
         state.set_attr(self, "href", router.href("cartoon", c["id"]))
         state.set_attr(self, "aria-label", "Watch the cartoon " + lh.title(c["story"], c["hero"]))
-        anvil.js.get_dom_node(self.poster).innerHTML = lh.scene_svg(c["story"], "cover", c["hero"], clip=lh.uid("tc"))
+        anvil.js.get_dom_node(self.poster).innerHTML = lh.scene_svg(c["story"], "cover", c["hero"], clip=lh.uid("tc"),
+                                                                    flat=c.get("look3d") is False)
         self.title.text = lh.title(c["story"], c["hero"])
         self.who.text = ("Starring %s" % c["hero"]["name"]) if not c.get("show_owner") else ("%s’s cartoon" % c["hero"]["name"])
         self.badge.visible = bool(c.get("directed"))

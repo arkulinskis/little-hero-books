@@ -1,0 +1,789 @@
+{
+ "key": "starmoney",
+ "order": 30,
+ "title": "{name} and the Star Money",
+ "plain": "The Star Money",
+ "source": "Retold from “The Star Money” by the Brothers Grimm (1812), in the public domain.",
+ "blurb": "A kind heart gives everything away. Then the stars start to fall.",
+ "color": "#e9b53b",
+ "pages": [
+  "One frosty evening, {name} set off across the fields to visit Grandma. {He} carried a fresh loaf of bread and wore a woolly hat, warm mittens and a big cosy coat. “I am ready for anything,” said {name}.",
+  "Beside the path, an old man sat on a stone. “I have not eaten all day,” he sighed, and his tummy rumbled like a little drum. {name} looked at the warm loaf, and then gave him the whole thing. “Thank you, kind friend,” said the old man, munching happily.",
+  "Next came a little boy, hopping from one foot to the other. “My ears are so cold they might fall off!” he said. {name} giggled, pulled off {his} woolly hat and popped it on the boy’s head. “Better?” “Much better!”",
+  "On the old bridge, a girl was blowing on her fingers to warm them. “Here,” said {name}, and gave her the warm mittens. She wiggled her fingers inside them and laughed. “They are as cosy as two kittens!”",
+  "Deep in the quiet wood, a small child was shivering under a tree. {name} looked down at the big cosy coat. Then {he} took it off and wrapped it gently around the child’s shoulders. “You need it more than I do.”",
+  "Now the moon was up and the wood was very still. {name} had given away everything, and the night air was chilly. But inside, {his} heart felt as warm as toast. {name} looked up at the twinkling stars and smiled.",
+  "And then something wonderful happened. One by one, the stars began to fall. Tinkle! Tinkle! They landed all around {name} in the frosty grass. And when {name} picked one up, it was a shiny gold coin!",
+  "Down floated something soft and silvery too: a brand new coat, as light as a cloud and as warm as a hug. {name} put it on and filled {his} pockets with coins until they jingled like little bells.",
+  "The next morning, {name} went back along the path. There was bread for the old man, a new hat for the boy, gloves for the girl, a coat for the little child, and plenty left over for Grandma’s cake. “The best thing about a present,” said {name}, “is passing it on.”"
+ ],
+ "scenes": {
+  "cover": [
+   [
+    "sky",
+    "#2E2A63"
+   ],
+   [
+    "moonBig",
+    830,
+    120,
+    50
+   ],
+   [
+    "skyDots",
+    0,
+    20,
+    1000,
+    330,
+    26,
+    3
+   ],
+   [
+    "hills",
+    "#3E6E5A",
+    "#4E8A62"
+   ],
+   [
+    "tree",
+    110,
+    560,
+    1,
+    {
+     "c": "#3E9E58"
+    }
+   ],
+   [
+    "tree",
+    900,
+    560,
+    1.1,
+    {
+     "c": "#3E9E58"
+    }
+   ],
+   [
+    "streak",
+    300,
+    120,
+    420,
+    380
+   ],
+   [
+    "streak",
+    640,
+    90,
+    560,
+    360
+   ],
+   [
+    "txt",
+    300,
+    420,
+    110.39999999999999,
+    "●",
+    "#FFC93C"
+   ],
+   [
+    "txt",
+    680,
+    360,
+    96.0,
+    "●",
+    "#FFC93C"
+   ],
+   [
+    "txt",
+    230,
+    560,
+    91.2,
+    "●",
+    "#FFC93C"
+   ],
+   [
+    "txt",
+    760,
+    520,
+    105.6,
+    "●",
+    "#FFC93C"
+   ],
+   [
+    "txt",
+    600,
+    230,
+    36,
+    "★",
+    "#FFE9A8"
+   ],
+   [
+    "goldBag",
+    640,
+    690,
+    1
+   ],
+   [
+    "sparkles",
+    500,
+    300,
+    220,
+    10,
+    7
+   ],
+   [
+    "hero",
+    {
+     "x": 470,
+     "y": 690,
+     "s": 0.95,
+     "pose": "cheer",
+     "mood": "laugh"
+    }
+   ]
+  ],
+  "pages": [
+   [
+    [
+     "lane",
+     {
+      "sunny": true,
+      "sd": 31
+     }
+    ],
+    [
+     "house",
+     760,
+     500,
+     190,
+     150,
+     {
+      "wall": "#FFE1B0",
+      "roof": "#A86B3A",
+      "lit": true
+     }
+    ],
+    [
+     "tree",
+     80,
+     540,
+     0.9
+    ],
+    [
+     "basket",
+     545,
+     600,
+     0.75,
+     {
+      "$": [
+       [
+        "loaf",
+        0,
+        -40,
+        0.55
+       ]
+      ]
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 450,
+      "y": 690,
+      "s": 0.9,
+      "pose": "hold",
+      "mood": "happy",
+      "look": {
+       "hat": "beanie"
+      }
+     }
+    ]
+   ],
+   [
+    [
+     "lane",
+     {
+      "sunny": true,
+      "sd": 33
+     }
+    ],
+    [
+     "rocks",
+     700,
+     690,
+     2
+    ],
+    [
+     "per",
+     "grandpa",
+     700,
+     690,
+     0.78,
+     {
+      "pose": "hold",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "loaf",
+     660,
+     570,
+     0.55
+    ],
+    [
+     "txt",
+     760,
+     320,
+     36,
+     "rumble…",
+     "#FFFFFF",
+     6
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "point",
+      "mood": "happy",
+      "look": {
+       "hat": "beanie"
+      }
+     }
+    ]
+   ],
+   [
+    [
+     "village",
+     {
+      "sky": "#FFD9B0",
+      "leaves": false
+     }
+    ],
+    [
+     "per",
+     "townboy",
+     640,
+     690,
+     0.8,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     760,
+     280,
+     40,
+     "Brrr!",
+     "#FFFFFF",
+     6
+    ],
+    [
+     "hearts",
+     520,
+     250,
+     2
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#FFD9B0"
+    ],
+    [
+     "hills",
+     "#7CCB6E",
+     "#8ED37A",
+     -60
+    ],
+    [
+     "riverBand",
+     470,
+     610
+    ],
+    [
+     "ground",
+     660,
+     "#8ED37A"
+    ],
+    [
+     "bridge",
+     160,
+     860,
+     560
+    ],
+    [
+     "per",
+     "v5",
+     600,
+     515,
+     0.66,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "hearts",
+     500,
+     160,
+     2
+    ],
+    [
+     "hero",
+     {
+      "x": 400,
+      "y": 515,
+      "s": 0.8,
+      "pose": "hold",
+      "mood": "happy"
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#463E8C"
+    ],
+    [
+     "moon",
+     820,
+     110,
+     40
+    ],
+    [
+     "stars",
+     20,
+     300,
+     9
+    ],
+    [
+     "hills",
+     "#3E6E5A",
+     "#4E8A62",
+     -20
+    ],
+    [
+     "tree",
+     140,
+     640,
+     1.3,
+     {
+      "c": "#3E9E58"
+     }
+    ],
+    [
+     "tree",
+     860,
+     640,
+     1.4,
+     {
+      "c": "#3E9E58"
+     }
+    ],
+    [
+     "tree",
+     680,
+     600,
+     1.1,
+     {
+      "c": "#4FB65A"
+     }
+    ],
+    [
+     "per",
+     "v3",
+     620,
+     690,
+     0.66,
+     {
+      "pose": "hold",
+      "mood": "sad",
+      "flip": true
+     }
+    ],
+    [
+     "raincoat",
+     560,
+     600,
+     0.55
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "happy"
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#2E2A63"
+    ],
+    [
+     "moonBig",
+     760,
+     130,
+     54
+    ],
+    [
+     "skyDots",
+     0,
+     20,
+     1000,
+     360,
+     34,
+     21
+    ],
+    [
+     "hills",
+     "#3E6E5A",
+     "#4E8A62"
+    ],
+    [
+     "tree",
+     90,
+     600,
+     1.3,
+     {
+      "c": "#3E9E58"
+     }
+    ],
+    [
+     "tree",
+     920,
+     600,
+     1.3,
+     {
+      "c": "#3E9E58"
+     }
+    ],
+    [
+     "hearts",
+     500,
+     260,
+     1
+    ],
+    [
+     "hero",
+     {
+      "x": 500,
+      "y": 690,
+      "s": 0.92,
+      "pose": "stand",
+      "mood": "calm"
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#2E2A63"
+    ],
+    [
+     "moonBig",
+     860,
+     110,
+     44
+    ],
+    [
+     "skyDots",
+     0,
+     20,
+     1000,
+     300,
+     20,
+     23
+    ],
+    [
+     "hills",
+     "#3E6E5A",
+     "#4E8A62"
+    ],
+    [
+     "streak",
+     200,
+     80,
+     300,
+     400
+    ],
+    [
+     "streak",
+     520,
+     60,
+     600,
+     330
+    ],
+    [
+     "streak",
+     760,
+     120,
+     700,
+     420
+    ],
+    [
+     "txt",
+     300,
+     450,
+     105.6,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     610,
+     360,
+     96.0,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     700,
+     470,
+     110.39999999999999,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     180,
+     640,
+     96.0,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     780,
+     650,
+     96.0,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     640,
+     660,
+     86.39999999999999,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "sparkles",
+     480,
+     380,
+     260,
+     12,
+     25
+    ],
+    [
+     "txt",
+     300,
+     200,
+     44,
+     "TINKLE!",
+     "#FFE9A8",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 470,
+      "y": 690,
+      "s": 0.92,
+      "pose": "reach",
+      "mood": "wow"
+     }
+    ]
+   ],
+   [
+    [
+     "sky",
+     "#2E2A63"
+    ],
+    [
+     "moonBig",
+     160,
+     120,
+     48
+    ],
+    [
+     "skyDots",
+     0,
+     20,
+     1000,
+     320,
+     26,
+     27
+    ],
+    [
+     "hills",
+     "#3E6E5A",
+     "#4E8A62"
+    ],
+    [
+     "goldBag",
+     280,
+     690,
+     1.1
+    ],
+    [
+     "goldBag",
+     740,
+     680,
+     0.9
+    ],
+    [
+     "txt",
+     650,
+     640,
+     86.39999999999999,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "txt",
+     330,
+     600,
+     81.6,
+     "●",
+     "#FFC93C"
+    ],
+    [
+     "sparkles",
+     500,
+     420,
+     200,
+     12,
+     29
+    ],
+    [
+     "hearts",
+     500,
+     160,
+     3
+    ],
+    [
+     "hero",
+     {
+      "x": 500,
+      "y": 690,
+      "s": 0.94,
+      "pose": "cheer",
+      "mood": "laugh",
+      "look": {
+       "outfit": "robe",
+       "outfitColor": "lemon"
+      }
+     }
+    ]
+   ],
+   [
+    [
+     "village",
+     {
+      "sky": "#CFE3F0",
+      "leaves": false
+     }
+    ],
+    [
+     "per",
+     "grandpa",
+     120,
+     690,
+     0.66,
+     {
+      "pose": "hold",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "loaf",
+     160,
+     600,
+     0.45
+    ],
+    [
+     "per",
+     "townboy",
+     260,
+     700,
+     0.62,
+     {
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ],
+    [
+     "per",
+     "v5",
+     760,
+     700,
+     0.6,
+     {
+      "pose": "wave",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "per",
+     "grandma",
+     890,
+     690,
+     0.66,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "goldBag",
+     620,
+     690,
+     0.8
+    ],
+    [
+     "hearts",
+     500,
+     170,
+     3
+    ],
+    [
+     "hero",
+     {
+      "x": 470,
+      "y": 690,
+      "s": 0.9,
+      "pose": "hold",
+      "mood": "laugh",
+      "look": {
+       "outfit": "robe",
+       "outfitColor": "lemon"
+      }
+     }
+    ]
+   ]
+  ]
+ }
+}

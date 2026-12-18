@@ -1,0 +1,34 @@
+{
+ "key": "paintbrush",
+ "order": 44,
+ "title": "{name} and the Magic Paintbrush",
+ "plain": "The Magic Paintbrush",
+ "source": "Retold from the Chinese folk tale of Ma Liang and the magic paintbrush, in the public domain.",
+ "blurb": "Whatever {name} paints comes alive. What will the greedy king ask for?",
+ "color": "#e05a8a",
+ "pages": [
+  "{name} loved painting more than anything in the world. {He} drew with sticks in the sand and with a finger on frosty windows. But {he} did not have a single paintbrush of {his} own.",
+  "One night a kind old woman in a shimmering robe appeared in a swirl of stars. She held out a paintbrush with a golden tip. “Use it to help others,” she said with a wink. And then she was gone.",
+  "The next morning {name} painted a little bird on a stone. The bird ruffled its feathers, chirped hello and flew right off the stone! {name} gasped. Everything {he} painted came alive!",
+  "So {name} painted for everyone in the village. A cow for the farmer who had none. A well full of cool water for the thirsty families. Sweet flowers for the lady next door. Everyone cheered.",
+  "Soon the greedy king heard about the magic brush. “Paint me gold!” he ordered. “Mountains of gold, all for me!” {name} shook {his} head. “The brush is for helping,” {he} said.",
+  "“Then paint me a sea with an island of gold,” said the king, “and a ship to take me there.” {name} smiled a secret smile. {He} painted a wide blue sea, a fine little ship and, far away, an island that glittered.",
+  "The king jumped aboard. “Faster!” he shouted. So {name} painted a little wind. Whoosh! “FASTER!” {name} painted a bigger wind. WHOOSH! The waves went up and down, the ship went round and round, and the king’s crown fell into the sea. Splash!",
+  "“Stop, stop!” cried the king, dripping and dizzy. “I don’t need gold! I just want to go home!” So {name} painted the sea calm and smooth, and a gentle breeze carried him safely back to shore.",
+  "From that day on, the king shared his treasure with everyone, and he even helped carry water from the new well. And {name} kept painting: birds and flowers and rainbows, one for every person who needed a little help."
+ ],
+ "scenes": {
+  "cover": [["village", {"sd": 101, "leaves": false}], ["rainbow", 640, 470, 200], ["bird", 780, 200, 1.8, "#FF8FB8"], ["flower", 560, 690, "#FF8FB8", 1.4], ["flower", 640, 690, "#FFC93C", 1.2], ["streak", 380, 470, 720, 240], ["sparkles", 420, 440, 60, 5, 103], ["hero", {"x": 320, "y": 690, "s": 0.92, "pose": "reach", "mood": "laugh"}]],
+  "pages": [
+   [["room", {"wall": "#FFF0DA", "floor": "#C98B4E", "window": [640, 90, 200, 160], "frost": true, "curtain": "#E05A8A", "seed": 7}], ["table", 380, 690, 280], ["openBook", 380, 572, 1], ["hero", {"x": 640, "y": 690, "s": 0.88, "pose": "reach", "mood": "happy", "flip": true}]],
+   [["room", {"wall": "#DCEBFF", "floor": "#C9A27A", "dot": "#B8D3F5", "window": [100, 80, 170, 150], "night": true, "curtain": "#8A6BD8", "seed": 9}], ["bed", 780, 680, 300, 140, "#8A6BD8"], ["sparkles", 560, 330, 200, 12, 105], ["fig", {"size": "adult", "skin": "s3", "face": "round", "hair": "bun", "hairColor": "silver", "eyes": "smiley", "outfit": "robe", "outfitColor": "lilac", "glasses": "none", "cheeks": true}, {"x": 560, "y": 690, "s": 0.82, "pose": "hold", "mood": "happy", "flip": true}], ["starFriend", 470, 470, 24, {}], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "reach", "mood": "wow"}]],
+   [["meadow", {"sd": 107}], ["rocks", 560, 690, 1.4], ["bird", 700, 300, 2, "#3DBE8B"], ["streak", 580, 620, 700, 320], ["sparkles", 600, 640, 60, 5, 109], ["hero", {"x": 320, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["village", {"sd": 111, "leaves": false}], ["well", 520, 680, 1], ["cow", 790, 690, 0.65, {"flip": true}], ["flower", 130, 690, "#FF8FB8", 1.2], ["flower", 180, 690, "#FFC93C", 1.1], ["per", "v6", 640, 690, 0.72, {"pose": "cheer", "mood": "laugh"}], ["sparkles", 520, 400, 100, 6, 113], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["palace"], ["goldBag", 820, 690, 1], ["per", "king", 620, 690, 0.85, {"pose": "point", "mood": "roar", "flip": true}], ["thought", 780, 160, {"$": [["goldBag", 750, 195, 0.6], ["goldBag", 810, 195, 0.6]]}], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "hips", "mood": "calm"}]],
+   [["sky"], ["sun", 160, 100, 40], ["waterFront", 430], ["rocks", 870, 500, 2.2], ["goldBag", 890, 450, 0.8], ["sparkles", 890, 420, 90, 8, 117], ["bowl", 500, 560, 2.2, "#C98B4E"], ["flagPole", 500, 510, "#E05A8A"], ["ground", 640, "#F2D9A6"], ["per", "king", 650, 690, 0.8, {"pose": "point", "mood": "laugh", "flip": true}], ["streak", 330, 470, 480, 420], ["hero", {"x": 250, "y": 690, "s": 0.9, "pose": "reach", "mood": "happy"}]],
+   [["sky", "#BFD9F0"], ["cloud", 140, 110, 1, "#E3E8F2"], ["cloud", 700, 90, 1, "#E3E8F2"], ["waterFront", 420], ["waves", 0, 1000, 420, 600, 14, 121], ["per", "king", 640, 520, 0.6, {"pose": "reach", "mood": "oops"}], ["bowl", 640, 560, 2.2, "#C98B4E"], ["flagPole", 640, 510, "#E05A8A"], ["splash", 820, 560, 1], ["txt", 520, 170, 64, "WHOOSH!", "#FFFFFF", -8], ["ground", 650, "#F2D9A6"], ["hero", {"x": 230, "y": 690, "s": 0.88, "pose": "reach", "mood": "laugh"}]],
+   [["sky"], ["sun", 860, 110, 44], ["waterFront", 450], ["ground", 620, "#F2D9A6"], ["bowl", 800, 660, 1.8, "#C98B4E"], ["flagPole", 800, 620, "#E05A8A"], ["per", "king", 580, 690, 0.8, {"pose": "shrug", "mood": "oops", "flip": true}], ["txt", 580, 300, 40, "drip, drip", "#FFFFFF", -6], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "hold", "mood": "happy"}]],
+   [["village", {"sd": 125, "leaves": false}], ["well", 760, 680, 0.9], ["bucket", 640, 690, 0.8], ["per", "king", 560, 690, 0.8, {"pose": "hold", "mood": "laugh", "flip": true}], ["rainbow", 280, 420, 180], ["bird", 420, 170, 1.6, "#FF8FB8"], ["flower", 120, 690, "#FF8FB8", 1.2], ["per", "v5", 880, 690, 0.7, {"pose": "cheer", "mood": "laugh", "flip": true}], ["hero", {"x": 360, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

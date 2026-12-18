@@ -1,0 +1,35 @@
+{
+ "key": "kitehigh",
+ "order": 54,
+ "title": "{name} and the Kite Who Wanted to Fly Higher",
+ "plain": "The Kite Who Wanted to Fly Higher",
+ "source": "A brand-new story, written for Little Hero App.",
+ "blurb": "A little red kite wants to fly higher than the birds. What is the string really for?",
+ "color": "#ef5a36",
+ "original": true,
+ "pages": [
+  "On a windy spring morning, {name} got a brand-new red kite with a long tail and three bright bows. As soon as the kite saw the birds swooping in the sky, it gave a little rustle. “One day,” it said, “I will fly higher than all the birds!”",
+  "{name} carried the kite to the top of the green hill. {He} held it up high and ran as fast as {he} could. The kite lifted, wobbled, and flopped down in the grass. Flump! “Again!” said the kite. So {name} ran again.",
+  "This time a big breeze caught the kite, and up it went, past the bushes, past the trees, up into the bright blue sky. {name} let out more and more string. “Higher!” called the kite. “Higher, higher!”",
+  "A flock of birds flew by. “Hello, kite!” they twittered. “Why are you in such a hurry?” “I want to be the highest of all,” said the kite, tugging at its string. “Higher than you, higher than the clouds!”",
+  "Then a big gust of wind came whooshing over the hill. The kite pulled and pulled. “Let go of my string!” it cried. “Then I can fly as high as I like!” {name} held on tight. “A kite needs its string,” {he} said. “It helps you fly.”",
+  "But the wind tugged harder, and the string slipped through {name}’s fingers. Whoosh! The kite shot up, free at last. Then it began to spin. It wobbled and twirled and tumbled, down, down, down, right into the branches of an old oak tree.",
+  "{name} ran to the tree. The kite was stuck, its bows all tangled. “I’m sorry,” it whispered. “Without my string, I couldn’t fly at all.” Grandpa held the ladder steady, and {name} climbed up carefully and set the kite free.",
+  "{name} tied the string back on with a big double knot. The wind lifted the kite, and this time it flew steady and strong, higher than ever, with the birds gliding beside it. “We’re not racing,” said the kite. “We’re flying together.”",
+  "When the sun went down, {name} walked home with the kite tucked safely under {his} arm. “You know,” said the kite sleepily, “the string doesn’t hold me down. It holds me up.” {name} smiled, because {he} knew that was true for people too."
+ ],
+ "scenes": {
+  "cover": [["meadow", {"sd": 201}], ["kite", 640, 190, 0.8, 18, {"c": "#EF5A36"}], ["streak", 380, 520, 620, 260], ["bird", 260, 160, 1], ["bird", 330, 200, 0.7], ["bird", 860, 260, 0.8], ["hero", {"x": 330, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["meadow", {"sd": 203}], ["bird", 520, 170, 1], ["bird", 600, 130, 0.8], ["bird", 680, 190, 0.7], ["kite", 560, 420, 0.6, -10, {"c": "#EF5A36"}], ["speech", 700, 260, 330, 64, "Higher than the birds!", 600], ["hero", {"x": 360, "y": 690, "s": 0.92, "pose": "hold", "mood": "happy"}]],
+   [["meadow", {"sd": 205, "dy": -40}], ["kite", 720, 640, 0.5, 70, {"c": "#EF5A36"}], ["txt", 740, 470, 44, "Flump!", "#FFFFFF", 8], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "run", "mood": "laugh"}]],
+   [["meadow", {"sd": 207}], ["kite", 680, 200, 0.7, 15, {"c": "#EF5A36"}], ["streak", 360, 530, 660, 280], ["speech", 800, 470, 220, 60, "Higher!", 720], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]],
+   [["meadow", {"sd": 225, "dy": 40}], ["cloud", 120, 230, 1.1], ["flyer", 420, 150, 0.6], ["flyer", 560, 260, 0.5], ["flyer", 880, 150, 0.5], ["kite", 700, 200, 0.7, 12, {"c": "#EF5A36"}], ["streak", 300, 540, 680, 290], ["speech", 580, 380, 380, 56, "Higher than the clouds!", 640], ["hero", {"x": 250, "y": 690, "s": 0.88, "pose": "hold", "mood": "wow"}]],
+   [["meadow", {"sd": 209}], ["leaves", 14, 211], ["cloud", 560, 120, 1], ["kite", 720, 230, 0.7, 40, {"c": "#EF5A36"}], ["streak", 380, 520, 690, 300], ["txt", 640, 470, 46, "WHOOSH!", "#FFFFFF", -6], ["speech", 760, 620, 280, 56, "Let go!", 740], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "hold", "mood": "puff"}]],
+   [["meadow", {"sd": 213}], ["oak", 820, 640, 1], ["leaves", 10, 215], ["kite", 560, 250, 0.6, 150, {"c": "#EF5A36"}], ["txt", 560, 470, 44, "Oh no!", "#FFC93C", -6], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "reach", "mood": "oops"}]],
+   [["meadow", {"sd": 217, "trees": false}], ["oak", 640, 690, 1.15], ["kite", 700, 290, 0.45, -35, {"c": "#EF5A36"}], ["ladder", 520, 690, 360, 60], ["per", "grandpa", 400, 690, 0.62, {"pose": "hold", "mood": "happy"}], ["hero", {"x": 580, "y": 470, "s": 0.62, "pose": "climb", "mood": "happy"}]],
+   [["meadow", {"sd": 219}], ["kite", 650, 170, 0.75, 10, {"c": "#EF5A36"}], ["streak", 360, 520, 630, 250], ["flyer", 820, 230, 0.55], ["flyer", 470, 200, 0.5], ["bird", 900, 140, 0.8], ["sparkles", 650, 170, 100, 5, 221], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+   [["sky", "#FFC08A"], ["hills", "#E3A35E", "#F0BF73"], ["sun", 820, 420, 50], ["hills", "#7CCB6E", "#8ED37A", 60], ["house", 760, 640, 170, 130, {"wall": "#FFE1B0", "roof": "#4EA8F5", "lit": true}], ["kite", 530, 520, 0.4, -20, {"c": "#EF5A36"}], ["hearts", 440, 260, 2], ["hero", {"x": 420, "y": 690, "s": 0.92, "pose": "walk", "mood": "happy"}]]
+  ]
+ }
+}

@@ -143,7 +143,15 @@ def _cartoon_dict(r, me, heroes):
         heroes[key] = Heroes.hero_dict(h, books=0)
     mine = me is not None and r["owner"] == me and not r["is_demo"]
     return {"id": r.get_id(), "story": Stories.meta(s), "hero": heroes[key], "demo": bool(r["is_demo"]), "mine": mine,
-            "directed": bool(mine and direction_for(r)), "created": C.iso(r["created"])}
+            "directed": bool(mine and direction_for(r)), "created": C.iso(r["created"]), "look3d": _look3d(r)}
+
+
+def _look3d(r):
+    """The book's own 3D-or-drawings choice (Books.look3d; not chosen = 3D)."""
+    try:
+        return r["look3d"] is not False
+    except Exception:
+        return True
 
 
 def _list(rows, me):

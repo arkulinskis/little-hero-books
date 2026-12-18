@@ -1,0 +1,34 @@
+{
+ "key": "hubbard",
+ "order": 47,
+ "title": "{name} and Old Mother Hubbard’s Clever Dog",
+ "plain": "Old Mother Hubbard",
+ "source": "Retold from the nursery rhyme “The Comic Adventures of Old Mother Hubbard and Her Dog” by Sarah Catherine Martin (1805), in the public domain.",
+ "blurb": "Every time they come home, the clever dog is up to something sillier.",
+ "color": "#c97b3a",
+ "pages": [
+  "Old Mother Hubbard lived in a crooked little cottage with her clever dog, Biscuit. One morning {name} came to visit, and Biscuit wagged his tail so fast that it made a breeze. Mother Hubbard gave {name} a big squeezy hug.",
+  "“Poor Biscuit is hungry,” said Mother Hubbard. She went to the cupboard to fetch him a bone. But when she opened it, the cupboard was bare! Not a bone, not a crumb, not a single biscuit.",
+  "“Don’t worry,” said {name}. “I’ll come with you to the shops.” So off they went to the baker’s to buy some bread. When they came back, Biscuit was sitting in the armchair, reading a book!",
+  "Then they went to the market to buy some fruit. When they came back, Biscuit was playing a trumpet! Toot-toot-ta-TOOT! {name} covered {his} ears and giggled.",
+  "Next they went to the dairy to buy some milk. When they came back, Biscuit was pouring tea for the cat, as polite as you please. “One lump or two?” he seemed to say. The cat looked very pleased indeed.",
+  "After that they went to the butcher’s for a nice meaty bone. When they came back, Biscuit was riding round the garden on a goat! “Giddy-up!” laughed {name}, and {he} ran along beside them.",
+  "“That dog!” said Mother Hubbard, shaking her head and laughing. {name} clapped a tune, and Biscuit hopped off the goat and danced a jig on his back legs, wiggling his ears.",
+  "At last Mother Hubbard put the big bone in Biscuit’s bowl, and {name} put the bread and fruit and milk in the cupboard. The cupboard was not bare any more. Crunch, crunch went Biscuit, and thump, thump went his tail.",
+  "Then Mother Hubbard made a curtsy, and {name} made a bow. “Thank you for your help,” said the dame. And the clever dog stood up, bowed too, and said, “Bow-wow!”"
+ ],
+ "scenes": {
+  "cover": [["room", {"wall": "#FFF0DA", "floor": "#C98B4E", "dot": "#FFD08A", "window": [420, 80, 160, 140], "curtain": "#3DBE8B", "seed": 3}], ["armchair", 760, 690, 0.9, "#8A6BD8"], ["dog", 760, 610, 0.8, {"flip": true}], ["openBook", 690, 570, 0.6], ["per", "oldwoman", 520, 690, 0.82, {"pose": "cheer", "mood": "laugh", "flip": true}], ["hero", {"x": 260, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["cottageScene", {}], ["dog", 600, 690, 1.05, {"tongue": true, "flip": true}], ["per", "oldwoman", 720, 690, 0.82, {"pose": "wave", "mood": "happy", "flip": true}], ["txt", 600, 470, 34, "wag wag!", "#FFFFFF", -6], ["hero", {"x": 400, "y": 690, "s": 0.9, "pose": "wave", "mood": "laugh"}]],
+   [["room", {"wall": "#FFF0DA", "floor": "#C98B4E", "dot": "#FFD08A", "window": [420, 80, 160, 140], "curtain": "#3DBE8B", "seed": 5}], ["giftBox", 820, 650, 200, 300, "#3A2C40", "#C98B4E"], ["per", "oldwoman", 620, 690, 0.82, {"pose": "shrug", "mood": "oops"}], ["dog", 420, 690, 0.95, {"mood": "sad"}], ["bowl", 500, 690, 0.8, "#EF5A36", {"full": false}], ["hero", {"x": 220, "y": 690, "s": 0.9, "pose": "stand", "mood": "wow"}]],
+   [["room", {"wall": "#FFF0DA", "floor": "#C98B4E", "dot": "#FFD08A", "window": [420, 80, 160, 140], "curtain": "#3DBE8B", "seed": 7}], ["armchair", 640, 690, 0.95, "#8A6BD8"], ["dog", 640, 610, 0.8, {"flip": true}], ["openBook", 570, 570, 0.6], ["per", "oldwoman", 860, 690, 0.8, {"pose": "hold", "mood": "wow", "flip": true}], ["loaf", 860, 520, 0.5], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "point", "mood": "laugh"}]],
+   [["room", {"wall": "#FFF0DA", "floor": "#C98B4E", "dot": "#FFD08A", "window": [420, 80, 160, 140], "curtain": "#3DBE8B", "seed": 9}], ["dog", 620, 690, 1.0, {"flip": true}], ["trumpet", 560, 570, 1.3, true], ["txt", 470, 300, 52, "TOOT!", "#FFC93C", -6], ["per", "oldwoman", 820, 690, 0.8, {"pose": "hold", "mood": "laugh", "flip": true}], ["basket", 760, 600, 0.6, {"$": [["berries", 0, -40, 1]]}], ["hero", {"x": 260, "y": 690, "s": 0.9, "pose": "hold", "mood": "laugh"}]],
+   [["room", {"wall": "#FFF0DA", "floor": "#C98B4E", "dot": "#FFD08A", "window": [420, 80, 160, 140], "curtain": "#3DBE8B", "seed": 11}], ["table", 540, 690, 360], ["teapot", 500, 572, 0.6], ["mug", 620, 572, 0.55], ["dog", 400, 690, 0.95, {}], ["cat", 700, 690, 0.75, {"flip": true}], ["per", "oldwoman", 860, 690, 0.8, {"pose": "hold", "mood": "wow", "flip": true}], ["hero", {"x": 210, "y": 690, "s": 0.88, "pose": "cheer", "mood": "laugh"}]],
+   [["garden", {"house": false}], ["goat", 560, 690, 0.8, {"flip": true}], ["dog", 570, 570, 0.75, {"flip": true}], ["per", "oldwoman", 840, 690, 0.8, {"pose": "cheer", "mood": "laugh", "flip": true}], ["txt", 560, 220, 48, "Giddy-up!", "#FFFFFF", -6], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "run", "mood": "laugh"}]],
+   [["garden", {"house": false}], ["goat", 820, 690, 0.6, {"flip": true}], ["dog", 540, 690, 1.0, {"flip": true}], ["txt", 540, 440, 44, "♪ ♫", "#FFE9A8", -8], ["per", "oldwoman", 700, 690, 0.8, {"pose": "cheer", "mood": "laugh", "flip": true}], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["room", {"wall": "#FFF0DA", "floor": "#C98B4E", "dot": "#FFD08A", "window": [420, 80, 160, 140], "curtain": "#3DBE8B", "seed": 13}], ["giftBox", 820, 650, 200, 300, "#C98B4E", "#A86B3A"], ["loaf", 820, 450, 0.5], ["per", "oldwoman", 480, 690, 0.8, {"pose": "hold", "mood": "happy"}], ["dog", 230, 690, 0.95, {}], ["bowl", 320, 690, 0.8, "#EF5A36", {}], ["txt", 260, 440, 40, "crunch!", "#FFFFFF", -6], ["hero", {"x": 650, "y": 690, "s": 0.88, "pose": "reach", "mood": "happy"}]],
+   [["room", {"wall": "#FFF0DA", "floor": "#C98B4E", "dot": "#FFD08A", "window": [420, 80, 160, 140], "curtain": "#3DBE8B", "seed": 15}], ["per", "oldwoman", 700, 690, 0.82, {"pose": "wave", "mood": "laugh", "flip": true}], ["dog", 500, 690, 1.0, {"flip": true}], ["speech", 520, 180, 300, 64, "Bow-wow!", 500], ["hearts", 700, 230, 2], ["hero", {"x": 280, "y": 690, "s": 0.9, "pose": "wave", "mood": "laugh"}]]
+  ]
+ }
+}

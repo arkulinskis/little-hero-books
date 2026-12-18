@@ -1,0 +1,1030 @@
+{
+ "key": "sevengoats",
+ "order": 24,
+ "title": "{name} and the Seven Little Goats",
+ "plain": "The Wolf and the Seven Young Goats",
+ "source": "Retold from “The Wolf and the Seven Young Kids” by the Brothers Grimm (1812), in the public domain. In this telling the wolf is a sly fox, and nobody gets eaten.",
+ "blurb": "Knock, knock! Who’s there? Seven little goats, one sly fox and a very clever plan.",
+ "color": "#7cb342",
+ "pages": [
+  "Mother Goat had seven little kids, and {name} was their very best babysitter. “I’m off to market,” said Mother Goat. “Keep the door locked. If a sly fox comes, you will know him by his gruff voice and his red paws.”",
+  "Soon there was a knock at the door. “Open up, my dears, it’s Mother!” said a gruff, growly voice. The seven little goats giggled. “You’re not our mother,” said {name}. “Mother has a soft, sweet voice.”",
+  "The fox went off and ate a big spoonful of honey to make his voice sweet. Knock, knock! “Open up, my dears, it’s Mother!” he sang. It sounded very nice. But {name} peeked out of the window and saw a red, furry paw on the doorstep.",
+  "“Mother has white feet!” called {name} and the goats. So the fox ran down the hill to the mill and dipped his paws in flour until they were snowy white. {name} watched him from the window, trying very hard not to laugh.",
+  "Knock, knock! The fox pushed one white paw under the door. “See? It’s Mother!” But behind the white paw, a long, bushy, red tail was swishing in the grass. {name} put a finger to {his} lips. “Shh,” {he} whispered to the goats. “I have a plan.”",
+  "The goats hid all over the house: one under the table, one on the bed under the quilt, one behind the curtain, one in the laundry basket, one in the big soup pot, one in the bucket, and the littlest one right behind {name}.",
+  "Then {name} called out in a big, deep voice, “Is that you at the door, Grandpa Billy Goat, with your great big horns?” And from all their hiding places the seven little goats shouted, “BAAA! BAAA! BAAA!” so loudly that the whole house shook.",
+  "The fox’s ears went flat. “A grandpa goat with great big horns?” he squeaked. He shook the flour off his paws and ran off over the hill so fast that he left a long trail of floury footprints behind him.",
+  "When Mother Goat came home, all seven kids came out of their hiding places, and {name} counted them: one, two, three, four, five, six, seven! “You clever things,” laughed Mother Goat. And they all had honey on toast, from the honey pot the fox had left by the door."
+ ],
+ "scenes": {
+  "cover": [
+   [
+    "meadow",
+    {
+     "sd": 91,
+     "trees": false
+    }
+   ],
+   [
+    "house",
+    520,
+    590,
+    320,
+    220,
+    {
+     "wall": "#FFE1B0",
+     "roof": "#A86B3A"
+    }
+   ],
+   [
+    "fox",
+    880,
+    600,
+    0.5,
+    {
+     "flip": true
+    }
+   ],
+   [
+    "tree",
+    930,
+    620,
+    1.1
+   ],
+   [
+    "goat",
+    420,
+    690,
+    0.6,
+    {
+     "horns": false
+    }
+   ],
+   [
+    "goat",
+    510,
+    670,
+    0.57,
+    {
+     "horns": false,
+     "c": "#EFE4D2",
+     "flip": true
+    }
+   ],
+   [
+    "goat",
+    590,
+    690,
+    0.6,
+    {
+     "horns": false,
+     "c": "#C9B496"
+    }
+   ],
+   [
+    "goat",
+    670,
+    670,
+    0.57,
+    {
+     "horns": false,
+     "c": "#E8D8C0",
+     "flip": true
+    }
+   ],
+   [
+    "goat",
+    750,
+    690,
+    0.6,
+    {
+     "horns": false
+    }
+   ],
+   [
+    "goat",
+    830,
+    675,
+    0.54,
+    {
+     "horns": false,
+     "c": "#D9C3A5"
+    }
+   ],
+   [
+    "goat",
+    910,
+    690,
+    0.51,
+    {
+     "horns": false,
+     "c": "#F4F0E8",
+     "flip": true
+    }
+   ],
+   [
+    "hero",
+    {
+     "x": 230,
+     "y": 690,
+     "s": 0.92,
+     "pose": "cheer",
+     "mood": "laugh"
+    }
+   ]
+  ],
+  "pages": [
+   [
+    [
+     "meadow",
+     {
+      "sd": 93,
+      "trees": false
+     }
+    ],
+    [
+     "house",
+     30,
+     600,
+     380,
+     250,
+     {
+      "wall": "#FFE1B0",
+      "roof": "#A86B3A"
+     }
+    ],
+    [
+     "basket",
+     900,
+     690,
+     1
+    ],
+    [
+     "goat",
+     760,
+     690,
+     1.0,
+     {
+      "horns": "curly",
+      "flip": true
+     }
+    ],
+    [
+     "goat",
+     470,
+     690,
+     0.6,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "goat",
+     560,
+     680,
+     0.57,
+     {
+      "horns": false,
+      "c": "#EFE4D2"
+     }
+    ],
+    [
+     "goat",
+     620,
+     700,
+     0.6,
+     {
+      "horns": false,
+      "c": "#C9B496",
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 250,
+      "y": 690,
+      "s": 0.88,
+      "pose": "wave",
+      "mood": "happy"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#FFE7C2",
+      "floor": "#C98B4E",
+      "dot": "#FFD08A",
+      "window": [
+       120,
+       80,
+       170,
+       140
+      ],
+      "curtain": "#3DBE8B"
+     }
+    ],
+    [
+     "goat",
+     420,
+     690,
+     0.6,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "goat",
+     500,
+     670,
+     0.57,
+     {
+      "horns": false,
+      "c": "#EFE4D2",
+      "flip": true
+     }
+    ],
+    [
+     "goat",
+     580,
+     690,
+     0.6,
+     {
+      "horns": false,
+      "c": "#C9B496"
+     }
+    ],
+    [
+     "goat",
+     660,
+     670,
+     0.57,
+     {
+      "horns": false,
+      "c": "#E8D8C0",
+      "flip": true
+     }
+    ],
+    [
+     "goat",
+     470,
+     610,
+     0.51,
+     {
+      "horns": false,
+      "c": "#D9C3A5"
+     }
+    ],
+    [
+     "goat",
+     610,
+     610,
+     0.51,
+     {
+      "horns": false,
+      "c": "#F4F0E8",
+      "flip": true
+     }
+    ],
+    [
+     "goat",
+     740,
+     690,
+     0.54,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "txt",
+     690,
+     330,
+     40,
+     "KNOCK, KNOCK!",
+     "#FFC93C",
+     6
+    ],
+    [
+     "speech",
+     760,
+     160,
+     340,
+     60,
+     "It’s Mother!",
+     900
+    ],
+    [
+     "hero",
+     {
+      "x": 230,
+      "y": 690,
+      "s": 0.88,
+      "pose": "point",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "meadow",
+     {
+      "sd": 95,
+      "trees": false
+     }
+    ],
+    [
+     "house",
+     240,
+     620,
+     400,
+     260,
+     {
+      "wall": "#FFE1B0",
+      "roof": "#A86B3A"
+     }
+    ],
+    [
+     "fox",
+     640,
+     690,
+     0.75,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "bee",
+     470,
+     470,
+     1.2
+    ],
+    [
+     "bee",
+     520,
+     420,
+     1
+    ],
+    [
+     "txt",
+     640,
+     330,
+     40,
+     "♪ It’s Mother! ♪",
+     "#FFFFFF",
+     -4
+    ],
+    [
+     "hero",
+     {
+      "x": 150,
+      "y": 690,
+      "s": 0.86,
+      "pose": "point",
+      "mood": "wow"
+     }
+    ]
+   ],
+   [
+    [
+     "sky"
+    ],
+    [
+     "sun",
+     860,
+     100,
+     42
+    ],
+    [
+     "cloud",
+     420,
+     80,
+     0.8
+    ],
+    [
+     "hills",
+     "#7CCB6E",
+     "#8ED37A",
+     0
+    ],
+    [
+     "windmill",
+     820,
+     560,
+     0.85
+    ],
+    [
+     "cart",
+     600,
+     640,
+     0.75
+    ],
+    [
+     "fox",
+     470,
+     650,
+     0.62,
+     {}
+    ],
+    [
+     "popcorn",
+     9,
+     520,
+     700,
+     520,
+     600,
+     31
+    ],
+    [
+     "grassTufts",
+     12,
+     600,
+     690,
+     32
+    ],
+    [
+     "hero",
+     {
+      "x": 200,
+      "y": 690,
+      "s": 0.88,
+      "pose": "hold",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "meadow",
+     {
+      "sd": 97,
+      "trees": false
+     }
+    ],
+    [
+     "house",
+     160,
+     620,
+     400,
+     260,
+     {
+      "wall": "#FFE1B0",
+      "roof": "#A86B3A"
+     }
+    ],
+    [
+     "fox",
+     560,
+     690,
+     0.75,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     200,
+     250,
+     50,
+     "Shh!",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 110,
+      "y": 690,
+      "s": 0.84,
+      "pose": "stand",
+      "mood": "calm"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#FFE7C2",
+      "floor": "#C98B4E",
+      "dot": "#FFD08A",
+      "window": [
+       80,
+       80,
+       160,
+       140
+      ],
+      "curtain": "#3DBE8B"
+     }
+    ],
+    [
+     "goat",
+     170,
+     690,
+     0.6,
+     {
+      "horns": false,
+      "c": "#EFE4D2",
+      "flip": true
+     }
+    ],
+    [
+     "curtain",
+     0,
+     690,
+     120,
+     400,
+     "#3DBE8B"
+    ],
+    [
+     "goat",
+     440,
+     690,
+     0.6,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "table",
+     440,
+     690,
+     300
+    ],
+    [
+     "bed",
+     830,
+     660,
+     260,
+     110,
+     "#A86B3A",
+     "#3DBE8B"
+    ],
+    [
+     "goat",
+     860,
+     560,
+     0.51,
+     {
+      "horns": false,
+      "c": "#C9B496",
+      "flip": true
+     }
+    ],
+    [
+     "basket",
+     650,
+     690,
+     1.3,
+     {
+      "$": [
+       [
+        "goat",
+        -10,
+        -26,
+        0.6,
+        {
+         "horns": false,
+         "c": "#E8D8C0"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "goat",
+     560,
+     640,
+     0.51,
+     {
+      "horns": false,
+      "c": "#D9C3A5"
+     }
+    ],
+    [
+     "pot",
+     560,
+     690,
+     0.9
+    ],
+    [
+     "goat",
+     940,
+     680,
+     0.48,
+     {
+      "horns": false,
+      "c": "#F4F0E8",
+      "flip": true
+     }
+    ],
+    [
+     "bucket",
+     940,
+     690,
+     1.1
+    ],
+    [
+     "goat",
+     330,
+     690,
+     0.45,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 250,
+      "y": 690,
+      "s": 0.86,
+      "pose": "hold",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#FFE7C2",
+      "floor": "#C98B4E",
+      "dot": "#FFD08A",
+      "window": [
+       80,
+       80,
+       160,
+       140
+      ],
+      "curtain": "#3DBE8B"
+     }
+    ],
+    [
+     "goat",
+     170,
+     690,
+     0.6,
+     {
+      "horns": false,
+      "c": "#EFE4D2",
+      "flip": true
+     }
+    ],
+    [
+     "curtain",
+     0,
+     690,
+     120,
+     400,
+     "#3DBE8B"
+    ],
+    [
+     "goat",
+     440,
+     690,
+     0.6,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "table",
+     440,
+     690,
+     300
+    ],
+    [
+     "bed",
+     830,
+     660,
+     260,
+     110,
+     "#A86B3A",
+     "#3DBE8B"
+    ],
+    [
+     "goat",
+     860,
+     560,
+     0.51,
+     {
+      "horns": false,
+      "c": "#C9B496",
+      "flip": true
+     }
+    ],
+    [
+     "basket",
+     650,
+     690,
+     1.3,
+     {
+      "$": [
+       [
+        "goat",
+        -10,
+        -26,
+        0.6,
+        {
+         "horns": false,
+         "c": "#E8D8C0"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "goat",
+     560,
+     640,
+     0.51,
+     {
+      "horns": false,
+      "c": "#D9C3A5"
+     }
+    ],
+    [
+     "pot",
+     560,
+     690,
+     0.9
+    ],
+    [
+     "goat",
+     940,
+     680,
+     0.48,
+     {
+      "horns": false,
+      "c": "#F4F0E8",
+      "flip": true
+     }
+    ],
+    [
+     "bucket",
+     940,
+     690,
+     1.1
+    ],
+    [
+     "goat",
+     330,
+     690,
+     0.45,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "txt",
+     620,
+     200,
+     64,
+     "BAAA! BAAA!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 250,
+      "y": 690,
+      "s": 0.86,
+      "pose": "cheer",
+      "mood": "roar"
+     }
+    ]
+   ],
+   [
+    [
+     "sky"
+    ],
+    [
+     "sun",
+     860,
+     100,
+     42
+    ],
+    [
+     "hills",
+     "#7CCB6E",
+     "#8ED37A",
+     -30
+    ],
+    [
+     "house",
+     20,
+     620,
+     340,
+     240,
+     {
+      "wall": "#FFE1B0",
+      "roof": "#A86B3A",
+      "open": true
+     }
+    ],
+    [
+     "popcorn",
+     10,
+     420,
+     760,
+     560,
+     620,
+     41
+    ],
+    [
+     "fox",
+     840,
+     540,
+     0.55,
+     {}
+    ],
+    [
+     "txt",
+     820,
+     300,
+     40,
+     "EEK!",
+     "#FFFFFF",
+     6
+    ],
+    [
+     "goat",
+     510,
+     690,
+     0.54,
+     {
+      "horns": false,
+      "c": "#EFE4D2"
+     }
+    ],
+    [
+     "goat",
+     600,
+     680,
+     0.51,
+     {
+      "horns": false,
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 360,
+      "y": 690,
+      "s": 0.88,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "room",
+     {
+      "wall": "#FFE7C2",
+      "floor": "#C98B4E",
+      "dot": "#FFD08A",
+      "window": [
+       60,
+       80,
+       170,
+       140
+      ],
+      "curtain": "#3DBE8B"
+     }
+    ],
+    [
+     "table",
+     520,
+     690,
+     420
+    ],
+    [
+     "loaf",
+     460,
+     572,
+     0.6
+    ],
+    [
+     "bowl",
+     600,
+     572,
+     0.7,
+     "#FFC93C",
+     {}
+    ],
+    [
+     "goat",
+     860,
+     690,
+     1.0,
+     {
+      "horns": "curly",
+      "flip": true
+     }
+    ],
+    [
+     "goat",
+     360,
+     690,
+     0.6,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "goat",
+     440,
+     700,
+     0.57,
+     {
+      "horns": false,
+      "c": "#EFE4D2",
+      "flip": true
+     }
+    ],
+    [
+     "goat",
+     520,
+     690,
+     0.6,
+     {
+      "horns": false,
+      "c": "#C9B496"
+     }
+    ],
+    [
+     "goat",
+     600,
+     700,
+     0.57,
+     {
+      "horns": false,
+      "c": "#E8D8C0",
+      "flip": true
+     }
+    ],
+    [
+     "goat",
+     680,
+     690,
+     0.54,
+     {
+      "horns": false,
+      "c": "#D9C3A5"
+     }
+    ],
+    [
+     "goat",
+     750,
+     700,
+     0.51,
+     {
+      "horns": false,
+      "c": "#F4F0E8",
+      "flip": true
+     }
+    ],
+    [
+     "goat",
+     290,
+     700,
+     0.48,
+     {
+      "horns": false
+     }
+    ],
+    [
+     "txt",
+     520,
+     200,
+     48,
+     "1, 2, 3, 4, 5, 6, 7!",
+     "#FFC93C",
+     -4
+    ],
+    [
+     "hearts",
+     860,
+     300,
+     2
+    ],
+    [
+     "hero",
+     {
+      "x": 160,
+      "y": 690,
+      "s": 0.88,
+      "pose": "point",
+      "mood": "laugh"
+     }
+    ]
+   ]
+  ]
+ }
+}

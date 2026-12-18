@@ -17,7 +17,7 @@ SEO = {
  "name": "Little Hero App",
  "title": "Little Hero App: picture books starring your child",
  "tagline": "Design your child as a cartoon, then read stories starring them",
- "description": "Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6.",
+ "description": "Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Sixty-nine stories for ages 3 to 6, in English, French, Spanish, Italian, Russian and Latvian.",
  "keywords": [
   "personalised children's book",
   "custom picture book",
@@ -38,14 +38,14 @@ SEO = {
  "category": "EducationalApplication",
  "audience": "Parents and grandparents of children aged about 3 to 6",
  "about": [
-  "Little Hero App makes personalised picture books. A parent designs a cartoon look-alike of their child (ages 1 to 12; face, skin tone, hair, eyes, clothes, hats and head coverings, glasses, name and pronouns), then picks from nineteen short stories for ages 3 to 6 (fifteen public-domain fairy tales and fables, three brand-new ones, and The Night Before Christmas, the 1823 poem as first printed), or writes their own story, starting blank or from any story in the library.",
+  "Little Hero App makes personalised picture books. A parent designs a cartoon look-alike of their child (ages 1 to 12; face, skin tone, hair, eyes, clothes, hats and head coverings, glasses, name and pronouns), then picks from sixty-nine short stories for ages 3 to 6 (public-domain fairy tales, fables and folk tales from Aesop, the Brothers Grimm, Hans Christian Andersen and more, brand-new ones such as Santa's Little Helper, and The Night Before Christmas, the 1823 poem as first printed), or writes their own story, starting blank or from any story in the library. The site and the stories are in English, French, Spanish, Italian, Russian and Latvian.",
   "Every illustration has a space where the child goes, and the app draws the child into it. The finished 12-page book can be read on screen with page turns and Read to me, coloured in with on-screen crayons, or downloaded as an 8 x 8 inch PDF, a print-ready PDF with bleed for photo-book printers, or a colour-me-in book.",
   "Parents can record their own voice reading each page, share a family link so grandparents can read along, and have the whole book repainted in one of six art styles, from watercolour to clay, while the child keeps the look they designed. A book can be wrapped as a present (Gift it): the family link shows a wrapped present with an \"opens in 5 sleeps\" countdown until the day you pick, with a printable gift card and QR code, so it can never arrive late. Bedtime mode dims the pages, reads more slowly, ends on a Goodnight page and can read the whole book with the screen dark."
  ],
  "features": [
   "A hero studio for ages 1 to 12 with 20 skin tones, 30 hairstyles and 20 outfits",
   "Head coverings including hijab, patka and kippah",
-  "Nineteen stories for ages 3 to 6 (fifteen classic tales, three new ones and The Night Before Christmas), with your child drawn into every picture",
+  "Sixty-nine stories for ages 3 to 6 (classic fairy tales, fables and folk tales, brand-new ones and The Night Before Christmas), with your child drawn into every picture",
   "Write your own story: start blank or change any story, and pick a library picture for every page",
   "Read on screen with Read to me, or record your own voice page by page",
   "Colour me in: every picture becomes an outline to colour with on-screen crayons",
@@ -58,7 +58,7 @@ SEO = {
  "faq": [
   [
    "Which stories are included?",
-   "Nineteen stories: fifteen public-domain fairy tales and fables, such as The Three Bears, Jack and the Beanstalk, The Lion and the Mouse and Stone Soup, three brand-new ones (The Lost Little Star, The Puddle Parade, The Hiccupy Dragon), each 300 to 500 words for children aged 3 to 6, and The Night Before Christmas (the 1823 poem as first printed, with the child as the listener). Parents can also write their own stories."
+   "Sixty-nine stories: public-domain fairy tales, fables and folk tales, such as The Three Bears, Jack and the Beanstalk, Hansel and Gretel, The Bremen Town Musicians, Thumbelina and The Mitten, brand-new ones (The Lost Little Star, The Puddle Parade, The Hiccupy Dragon and more), each about 300 to 500 words for children aged 3 to 6, and The Night Before Christmas (the 1823 poem as first printed, with the child as the listener). Parents can also write their own stories."
   ],
   [
    "Can I print the book?",

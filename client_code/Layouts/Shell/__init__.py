@@ -21,6 +21,7 @@ class Shell(ShellTemplate):
         self._ready = True
         self.copyright_label.text = "© %d Little Hero App" % datetime.date.today().year
         self._show_theme()
+        self._langs()
         self._paint_active()
         self._outside = anvil.js.report_exceptions(self._close_menu_outside)
         self._keys = anvil.js.report_exceptions(self._key)
@@ -55,7 +56,7 @@ class Shell(ShellTemplate):
             self.menu_name.text = me.get("name") or ""
             self.menu_email.text = me.get("email") or ""
             self.admin_link.visible = bool(me.get("is_admin"))
-            self.lab_switch.visible = True  # 3D pictures: everyone since 2026-12-18
+            self.lab_switch.visible = False  # 2026-12-18: each book picks 3D or drawings on its own page
             lab = state.lab_on()
             self.lab_on_mark.visible, self.lab_off_mark.visible = lab, not lab
             state.set_attr(self.lab_switch, "aria-checked", "true" if lab else "false")
@@ -110,6 +111,28 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def _langs(self):
+        """The language picker (header) and links (footer): English, French, Spanish, Italian, Russian, Latvian."""
+        LH = window.LH
+        sel, links = self.dom_nodes["lang_select"], self.dom_nodes["lang_links"]
+        opts, html = "", []
+        for code, label in LH.LANGS:
+            on = code == LH.lang
+            opts += '<option value="%s"%s>%s</option>' % (code, " selected" if on else "", label)
+            html.append('<a href="#" data-lang="%s"%s lang="%s">%s</a>' % (code, ' aria-current="true"' if on else "", code, label))
+        sel.innerHTML = opts
+        links.innerHTML = " · ".join(html)
+        links.addEventListener("click", self._lang_link)
+
+    def _lang_link(self, event):
+        code = event.target.getAttribute("data-lang") if event.target else None
+        if code:
+            event.preventDefault()
+            window.LH.setLang(code)
+
+    def lang_change(self, event):
+        window.LH.setLang(self.dom_nodes["lang_select"].value)
 
     def lab_click(self, event):
         state.set_lab(not state.lab_on())

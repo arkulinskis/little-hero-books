@@ -30,7 +30,7 @@
   const shown = (e) => !!(e && e.offsetParent !== null && !e.hidden);
   const text = (sel) => ($(sel) ? $(sel).innerText.replace(/\s+/g, ' ').trim() : '');
   const imgOk = (img) => !!(img && img.complete && img.naturalWidth > 0);
-  const paintBtn = () => $('.rd-tools .anvil-role-ic-palette button');
+  const paintBtn = () => $('.bk-acts .anvil-role-ic-palette button');
 
   try {
     const seed = window.SEED;
@@ -101,7 +101,7 @@
       'skin check: every page checked, none flagged or repainted (the test filters keep the skin colour)');
 
     // Repaint this page: only the open page, a new seed, the old picture stays until the new one arrives
-    const rb = () => $('.rd-tools .anvil-role-ic-redo button');
+    const rb = () => $('.bk-acts .anvil-role-ic-redo button');
     ok(shown(rb()) && /Repaint this page/.test(rb().textContent), 'reader: "Repaint this page" for a painted page');
     const oldSrc = $('.rd-pic img.rd-painted').src;
     rb().click();
@@ -111,7 +111,7 @@
     ok((await fetch(oldSrc)).status === 404, 'repaint: page 1 has a new picture (the old address is gone), the rest untouched');
 
     // ---- the PDF dialog offers the painted pictures; a painted page draws into the PDF canvas
-    await click('.rd-tools .anvil-role-ic-download button');
+    await click('.bk-acts .anvil-role-ic-download button');
     await until(() => $('.lhp-dialog'), 'pdf dialog');
     const row = byText('.lhp-row b', 'Use the painted pictures');
     ok(row && shown(row.closest('.lhp-row')) && row.closest('.lhp-row').classList.contains('on'), 'pdf: "Use the painted pictures" is offered and on');

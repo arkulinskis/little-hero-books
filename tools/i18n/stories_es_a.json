@@ -1,0 +1,597 @@
+{
+ "beanstalk": {
+  "title": "{name} y las habichuelas mágicas",
+  "plain": "Las habichuelas mágicas",
+  "blurb": "Cinco habichuelas mágicas, una planta que llega hasta las nubes y un gigante muy solo.",
+  "source": "Adaptación de «Jack y las habichuelas mágicas», de los English Fairy Tales de Joseph Jacobs (1890), de dominio público.",
+  "pages": [
+   "{name} vivía en una casita diminuta con su mamá y una vaca muy buena llamada Blanquita. Un día, Blanquita dejó de dar leche, y la alacena se quedó casi vacía. «Llévala al mercado», dijo mamá, «y véndela por un buen precio».",
+   "Por el camino, {name} se encontró con un hombrecillo muy gracioso que llevaba una pluma en el sombrero. «Te cambio estas cinco habichuelas mágicas por tu vaca», dijo. Las habichuelas brillaban como joyitas, así que {name} dijo que sí.",
+   "A mamá no le gustó nada. «¿Habichuelas? ¿Solo habichuelas?», exclamó, y las tiró por la ventana. Pero esa noche, mientras {name} dormía, pasó algo asombroso. Las habichuelas empezaron a crecer.",
+   "¡Por la mañana, una planta enorme subía hasta las nubes! {name} se agarró a una hoja, luego a otra, y trepó, y trepó, y trepó, más alto que los pájaros, hasta que pisó una nube esponjosa.",
+   "Sobre la nube se alzaba un castillo enorme. {name} llamó a la puerta gigantesca. PUM, PUM, PUM, sonaron unos pasos. «¡FI, FA, FO, FU!», retumbó una voz, y un gigante se asomó y miró a {name}, muy sorprendido.",
+   "El gigante parecía gruñón, pero {name} vio que tenía una lágrima en el ojo. «Nunca viene nadie a visitarme», sollozó el gigante. «Todos salen corriendo». Entonces {name} dijo: «¡Yo vendré a visitarte! ¿Quieres jugar a algo?»",
+   "Jugaron al escondite en el jardín del gigante, donde las margaritas eran grandes como paraguas. El gigante se rio tanto que toda la nube se tambaleó, y su gallina cacareó y puso un reluciente huevo de oro.",
+   "«Toma, es para ti», dijo el gigante, y le dio a {name} el huevo de oro. «Por favor, vuelve a jugar conmigo». {name} prometió volver, y bajó por la planta hasta el suelo.",
+   "Con el huevo de oro, {name} y mamá recuperaron a Blanquita y llenaron la alacena de cosas ricas. Y cada domingo, {name} trepaba por la planta para jugar con su amigo el gigante, allá arriba, en las nubes."
+  ]
+ },
+ "bears": {
+  "title": "{name} y los tres osos",
+  "plain": "Ricitos de Oro y los tres osos",
+  "blurb": "Gachas de avena, tres sillas, tres camas y una amistad nuevecita.",
+  "source": "Adaptación de «La historia de los tres osos» de Robert Southey (1837), de dominio público.",
+  "pages": [
+   "Había una vez, a la orilla de un bosque soleado, una casita con la puerta roja. Allí vivían tres osos: Papá Oso, grandote; Mamá Osa, medianita; y Osito, pequeñito, que llevaba una pajarita azul y tenía los pies más saltarines de todo el bosque.",
+   "Una mañana, los osos prepararon gachas para desayunar. «¡Qué calientes!», dijo Papá Oso. Así que salieron a dar un paseo mientras se enfriaban. Justo entonces, {name} llegó dando saltitos por el sendero, recogiendo margaritas y tarareando su canción favorita.",
+   "{name} vio la casita y llamó a la puerta roja. Nadie contestó. La puerta se abrió con un crujido, y salió un olorcito tibio y dulce. «¿Hola?», llamó {name}. Dentro, sobre la mesa, había tres tazones de gachas.",
+   "{name} probó el tazón grande. «¡Demasiado caliente!» Luego el mediano. «¡Demasiado frío!» Luego el pequeñito. «¡Perfecto!», dijo {name}, y sin darse cuenta, se terminó todo el tazón pequeño. ¡Uy!",
+   "Después, {name} probó las sillas. La silla grande era demasiado dura. La mediana era demasiado blandita. La pequeñita era perfecta, hasta que... ¡CRAC! Se rompió en pedazos, y {name} cayó al suelo, ¡pum!",
+   "Con mucho sueño, {name} subió las escaleras. La cama grande era demasiado alta. La mediana tenía demasiados bultos. Pero la pequeñita era suave y calentita, y {name} se acurrucó en ella y se durmió enseguida.",
+   "Al poco rato, los osos volvieron a casa. «¡Alguien se ha comido mis gachas!», chilló Osito. «¡Y alguien ha roto mi silla!» Subieron las escaleras de puntillas. «¡Y alguien está durmiendo en mi cama!»",
+   "{name} se despertó y vio a tres osos mirando desde arriba. «Lo siento mucho», dijo {name}. «Me comí tus gachas y rompí tu silla. ¿Puedo ayudar a arreglarlo?» Osito lo pensó un momento y luego sonrió con una gran sonrisa de oso.",
+   "Así que {name} ayudó a Papá Oso a pegar la sillita, y Mamá Osa preparó una olla nueva de gachas para todos. Se las comieron juntos, ni muy calientes ni muy frías, y {name} y Osito se hicieron los mejores amigos del mundo."
+  ]
+ },
+ "bellcat": {
+  "title": "{name} y el cascabel del gato",
+  "plain": "¿Quién le pone el cascabel al gato?",
+  "blurb": "Un plan muy listo, un cascabel tintineante y alguien valiente que lo hace realidad.",
+  "source": "Adaptación de la fábula de Esopo «Ponerle el cascabel al gato», de dominio público.",
+  "pages": [
+   "En la acogedora cocina de una granja, detrás de un agujerito en la pared, vivía una gran familia de ratones. {name} los visitaba todos los días con una miguita de queso, y los ratones siempre chillaban: «¡Hola!»",
+   "Pero los ratones tenían un problema, y se llamaba Canela. A Canela, la gata, le encantaba acercarse de puntillas y saltarles encima, solo por diversión. ¡Zas! ¡Iiih! Cada vez, a los ratones casi se les caían los bigotes del susto.",
+   "Así que los ratones celebraron una gran reunión debajo de la mesa de la cocina. «¿Qué hacemos con Canela?», preguntó el Abuelo Ratón. Todos hablaban a la vez. {name} se sentó en el suelo con las piernas cruzadas para escuchar.",
+   "Entonces el ratón más pequeño se subió a un trozo de queso. «¡Ya sé! Le atamos un cascabel al cuello a Canela. Así la oiremos venir, tilín, tilín, ¡y nunca más nos llevaremos un susto!»",
+   "«¡Hurra!», gritaron los ratones. «¡Qué idea tan buena!» Entonces el Abuelo Ratón preguntó: «Pero ¿quién le pone el cascabel al gato?» De pronto, la cocina se quedó muy, muy callada. Nadie dijo ni un solo chillido.",
+   "{name} se levantó. «Yo», dijo. Los ratones se quedaron con la boca abierta. {name} encontró una cinta rosa y suave y pasó por ella el cascabelito de plata. Luego se fue de puntillas a buscar a Canela.",
+   "Canela dormía hecha un ovillo junto a la estufa calentita. {name} se arrodilló y le rascó suavemente debajo de la barbilla. Canela abrió un ojo y ronroneó como un motorcito. «¿Quieres un regalo?», susurró {name}.",
+   "{name} ató la cinta con un lazo muy bonito. Canela se levantó, sacudió la cabeza y... ¡tilín, tilín! Le gustó tanto el sonido que se puso a dar saltitos por toda la cocina para oírlo otra vez.",
+   "Desde entonces, los ratones siempre oían llegar a Canela, y los sustos se convirtieron en un juego de carreras con tintineo. «Una buena idea es algo estupendo», dijo el Abuelo Ratón, «pero hace falta alguien valiente y bondadoso para hacerla realidad». Y todos miraron a {name}."
+  ]
+ },
+ "bremen": {
+  "title": "{name} y los músicos de Bremen",
+  "plain": "Los músicos de Bremen",
+  "blurb": "Un caballo, un perro, una gata, una gallina y un gran plan: ¡a hacer música!",
+  "source": "Adaptación de «Los músicos de Bremen» de los hermanos Grimm (1819), de dominio público.",
+  "pages": [
+   "En una granja al final de un largo camino vivía un caballo viejo llamado Clip-Clop. Ya era demasiado viejo para tirar del arado, y se sentía un poquito triste. «Puede que sea viejo», le dijo a {name}, «pero todavía sé cantar. ¡Iré a Bremen y seré músico!»",
+   "«¿Puedo ir contigo?», preguntó {name}. «¡Claro que sí!», relinchó Clip-Clop. Y allá se fueron juntos por el camino polvoriento. Pronto encontraron a un perro viejo tumbado junto a una cerca, jadeando. «Ven con nosotros a Bremen», dijo {name}. «¡Puedes tocar el tambor!»",
+   "Un poco más adelante había una gata con la cara tan larga como un día de lluvia. «Ya soy muy lenta para cazar ratones», suspiró. «Entonces ven a cantar con nosotros», dijo {name}. «Tienes un maullido precioso». La gata ronroneó y trotó detrás de ellos.",
+   "Sobre la cerca de un corral había una gallina cacareando con todas sus fuerzas. «Quieren que ponga el doble de huevos», refunfuñó. «¡Vente con nosotros!», rio {name}. «Tu cacareo es el más fuerte del país». Ahora había cinco amigos en el camino.",
+   "Bremen estaba muy lejos, y la noche llegó deprisa. En lo más profundo del bosque, {name} vio una luz que brillaba entre los árboles. Era una casita, y por la ventana vieron a tres ladrones comiéndose una gran cena, con montañas de pasteles y tartas.",
+   "«Tengo mucha hambre», dijo el perro. «Yo también», dijo {name}. «¡Cantemos para ganarnos la cena!» Así que Clip-Clop se puso bajo la ventana. El perro se subió a su lomo, la gata se subió al perro y la gallina aleteó hasta arriba del todo. {name} contó: «¡Una, dos y tres!»",
+   "«¡IIIH! ¡GUAU! ¡MIAU! ¡COC, COC!» Cantaron tan fuerte que temblaron los cristales. Los ladrones saltaron de sus sillas. «¡Un monstruo de cuatro cabezas!», chillaron, y salieron corriendo al bosque tan rápido que se dejaron la cena.",
+   "Los amigos entraron de puntillas y se comieron todo el banquete. Luego se acurrucaron a dormir: el caballo en el patio, el perro junto a la puerta, la gata junto al fuego calentito, la gallina en el alféizar de la ventana y {name} en un sillón grande y mullido.",
+   "Nunca llegaron a Bremen. Les gustaba demasiado la casita. Pero cada tarde daban un concierto en el jardín, y {name} dirigía la orquesta. ¿Y los ladrones? Volvían para escuchar, y siempre pagaban su entrada."
+  ]
+ },
+ "christmas": {
+  "title": "La Nochebuena de {name}",
+  "plain": "La noche antes de Navidad",
+  "blurb": "El famoso poema de Nochebuena, para leer a tu protagonista a la hora de dormir: un trineo, ocho renos diminutos y un visitante muy alegre.",
+  "source": "«Una visita de San Nicolás», publicado por primera vez en el Troy Sentinel (1823) y atribuido a Clement Clarke Moore, de dominio público. El poema aparece aquí en una traducción al español; las páginas del principio y del final son nuevas.",
+  "pages": [
+   "Era Nochebuena. Las medias estaban colgadas, el árbol brillaba y {name} tenía demasiada emoción para dormir. «Por favor, léeme el poema de Navidad», susurró, «el de la noche antes de Navidad». Así que bajaron la luz de la lámpara, abrieron el viejo libro, y el poema empezó...",
+   "Era la noche antes de Navidad, y en toda la casa\nni un ratón se movía, ni una sombra que pasa.\nLas medias colgaban junto a la chimenea,\nesperando a San Nicolás y su gran tarea.\nLos niños dormían en camitas calientes,\nsoñando con dulces de azúcar relucientes;\nmamá con su pañuelo y yo con mi gorro de lana\nnos íbamos a dormir hasta bien entrada la mañana.",
+   "Cuando de pronto en el jardín se oyó tal estruendo\nque salté de la cama a ver qué estaba ocurriendo.\nVolé a la ventana veloz como el viento,\nabrí los postigos y alcé el cristal al momento.\nLa luna, brillando en la nieve recién caída,\ndaba luz de mediodía a la tierra dormida.\nY entonces, ¿qué vieron mis ojos asombrados?\n¡Un trineo en miniatura y ocho renos diminutos, enganchados!",
+   "Con un viejo cochero, tan vivo y tan listo,\nsupe al momento que era San Nicolás, ¡nunca visto!\nMás rápidos que águilas sus renos llegaban,\ny él silbaba, gritaba y por su nombre los llamaba:\n«¡Vamos, Brioso! ¡Vamos, Bailarín! ¡Saltarín y Raposa!\n¡Arriba, Cometa! ¡Arriba, Cupido! ¡Trueno y Relámpago, sin pausa!\n¡Al techo del porche! ¡A lo alto de la pared!\n¡A volar, a volar, a volar otra vez!»",
+   "Como hojas secas que el huracán hace volar\ny, al chocar con algo, suben al cielo sin parar,\nasí hasta el tejado volaron los renos ligeros,\ncon el trineo lleno de juguetes y San Nicolás con ellos.\nY en un parpadeo oí en el tejado\nel trote y el golpeteo de cada casquito encantado.\nMetí la cabeza y, al darme la vuelta,\nSan Nicolás bajó por la chimenea de un salto, ¡qué fiesta!",
+   "Iba vestido de piel, de la cabeza a los pies,\ny su ropa, de ceniza y hollín, manchada otra vez.\nLlevaba a la espalda un saco de juguetes,\ny parecía un buhonero abriendo sus paquetes.\nSus ojos, ¡cómo brillaban! ¡Qué alegres sus hoyuelos!\nSus mejillas, dos rosas; su nariz, una cereza de caramelo.\nSu boquita graciosa formaba un arco perfecto,\ny su barba era blanca como la nieve del huerto.",
+   "Entre los dientes apretaba una pipa chiquita,\ny el humo le envolvía la cabeza como una coronita.\nTenía la cara ancha y una barriguita\nque al reír temblaba como un flan en su fuentecita.\nEra gordito y rechoncho, un duende viejo y bonachón,\ny al verlo me reí sin querer, de todo corazón.\nUn guiño de su ojo y un giro de su cabeza\nme dijeron que no había nada que temer, con certeza.",
+   "No dijo ni una palabra, y fue directo a su labor:\nllenó todas las medias y se giró de un tirón, con primor;\ny poniendo un dedo al lado de la nariz,\ncon un gesto de cabeza subió por la chimenea, feliz.\nSaltó a su trineo, a sus renos silbó,\ny todos volaron como pelusa de cardo que el viento llevó.\nPero antes de perderse en la noche lo oí exclamar:\n«¡Feliz Navidad a todos, y a todos, buenas noches!»",
+   "Al llegar al último verso, a {name} se le cerraban los ojos. Afuera, la nieve caía suavemente, y muy lejos, por encima de los tejados, algo tintineó. Por la mañana, las medias estaban llenas hasta arriba, y debajo del árbol, atado con una cinta roja, había un cascabelito de plata con una nota: «Para {name}. ¡Feliz Navidad!»"
+  ]
+ },
+ "cinderella": {
+  "title": "{name} y Cenicienta",
+  "plain": "La Cenicienta",
+  "blurb": "Un nabo mágico, unas campanadas a medianoche y un zapatito de cristal. La bondad gana.",
+  "source": "Adaptación de «Cenicienta» de Charles Perrault (1697) y de «Aschenputtel» de los hermanos Grimm (1812), de dominio público.",
+  "pages": [
+   "En la casa de al lado de {name} vivía una muchacha muy buena llamada Cenicienta. Barría y fregaba de la mañana a la noche, mientras sus dos hermanastras, tumbadas en el sofá, gritaban: «¡Cenicienta! ¡Más bombones!» {name} pasaba a menudo a ayudarla a barrer.",
+   "Un día llegó una carta del palacio. «¡Un baile!», chillaron las hermanastras. «¡El Príncipe quiere conocer a todo el reino!» A Cenicienta le brillaron los ojos. «¿Puedo ir yo también?» «¿Tú?», se rieron las hermanastras. «¡Si no tienes nada que ponerte!» Y se fueron con sus vestidos llenos de volantes.",
+   "Cenicienta se sentó junto al fuego y lloró. {name} le dio un gran abrazo. Entonces, ¡plof! Una viejecita centelleante con una varita apareció en la cocina. «Soy tu hada madrina», dijo. «Y ustedes dos van a ir al baile».",
+   "Agitó la varita sobre un nabo grande y redondo, y se convirtió en una carroza dorada. La agitó sobre un ratoncito, y se convirtió en un precioso caballo blanco. ¡Zas! El delantal de Cenicienta se convirtió en un vestido azul como el cielo, y {name} recibió la ropa de fiesta más elegante que había visto jamás.",
+   "«Diviértanse», dijo el hada madrina, «pero vuelvan a casa antes de medianoche, cuando se acaba la magia». En el palacio, todos se detuvieron a mirar. El Príncipe hizo una reverencia a Cenicienta, y bailaron y bailaron, mientras {name} bailaba con el Rey, que tenía las rodillas muy temblonas.",
+   "¡DONG! El reloj empezó a dar la medianoche. ¡DONG! «¡Tenemos que irnos!», gritó {name}. ¡DONG! Cenicienta agarró la mano de {name} y bajaron corriendo las escaleras del palacio tan deprisa que un zapatito de cristal se le salió del pie y se quedó atrás.",
+   "Al día siguiente, el Príncipe fue de casa en casa con el zapatito de cristal. La primera hermanastra apretó y empujó, pero su pie era demasiado grande. La segunda hermanastra se retorció y se meneó, pero su pie era demasiado largo.",
+   "«En esta casa hay alguien más», dijo {name}, y fue a buscar a Cenicienta a la cocina. Ella se probó el zapatito de cristal. ¡Le quedaba perfecto! Y del bolsillo del delantal sacó el otro.",
+   "Las hermanastras se miraron los zapatos. «No fuimos muy amables contigo», murmuraron. Cenicienta sonrió y las abrazó a las dos. «Empecemos de nuevo», dijo. Luego todos fueron al palacio a una fiesta, y {name} bailó el primer baile de la noche."
+  ]
+ },
+ "criedfox": {
+  "title": "{name} y el grito de «¡Zorro!»",
+  "plain": "El pastorcito mentiroso",
+  "blurb": "Una gran mentira, un zorro de verdad, y por qué decir la verdad siempre importa.",
+  "source": "Adaptación de la fábula de Esopo «El pastorcito y el lobo», más conocida como «El pastorcito mentiroso», de dominio público, con un zorro en lugar del lobo.",
+  "pages": [
+   "En lo alto de una colina verde, sobre el pueblo, {name} y su amiga Pip tenían un trabajo muy importante: cuidaban las ovejas del pueblo. «Si alguna vez viene un zorro», dijo el Granjero, «griten lo más fuerte que puedan, y todos vendremos corriendo».",
+   "Las ovejas mordisqueaban. Las nubes pasaban. Pip bostezó un bostezo enorme. «Esto es aburridísimo», dijo. Luego sonrió con picardía. «¡Mira esto!» Se puso las manos alrededor de la boca y gritó: «¡ZORRO! ¡ZORRO! ¡Viene un ZORRO!»",
+   "Abajo, en el pueblo, todos dejaron lo que estaban haciendo. El Granjero, la Panadera y la Abuela Rosa subieron la colina resoplando, con escobas, ollas y sartenes. «¿Dónde está?», jadearon.",
+   "Pero no había ningún zorro. Pip se revolcaba por la hierba, muerta de risa. «¡Los engañé!» Los vecinos refunfuñaron todo el camino de vuelta. «Eso no estuvo bien, Pip», dijo {name}. «Estaban preocupados de verdad».",
+   "Al día siguiente, Pip lo volvió a hacer. «¡ZORRO! ¡ZORRO!» Los vecinos subieron la colina, esta vez más despacio y muy enfadados. Otra vez no había zorro. «Pip», dijo {name} en voz baja, «si sigues diciendo mentiras, nadie te va a creer».",
+   "Al tercer día, algo se movió entre los arbustos. De ellos salió un zorro rojo de verdad, con la cola peluda, acercándose de puntillas al corderito más pequeño. «¡ZORRO!», gritó Pip. «¡UN ZORRO DE VERDAD!» Pero en el pueblo nadie vino. «Es Pip, otra vez con sus bromas», dijeron.",
+   "Entonces {name} bajó la colina corriendo tan rápido como pudo. «¡Hay un zorro de verdad!», gritó. Los vecinos se miraron. {name} siempre decía la verdad. «¡Rápido!», dijo el Granjero. «¡Vengan todos!»",
+   "Todos subieron la colina a toda prisa, golpeando sus ollas y sartenes. ¡Clang! ¡Bang! ¡Cataplán! El zorro se llevó tal sorpresa que dio media vuelta y huyó corriendo al bosque, y el corderito quedó a salvo.",
+   "Pip agachó la cabeza. «Lo siento», dijo. «Nadie me creyó». {name} le dio un abrazo. «Cuando dices la verdad siempre, la gente te cree cuando de verdad importa». Y desde aquel día, Pip solo gritaba «¡Zorro!» cuando de verdad había uno."
+  ]
+ },
+ "crowpitcher": {
+  "title": "{name} y la corneja sedienta",
+  "plain": "La corneja y el cántaro",
+  "blurb": "Una corneja con sed, un cubo de lata muy hondo y una idea genial, piedrecita a piedrecita.",
+  "source": "Adaptación de la fábula de Esopo «La corneja y el cántaro», de dominio público.",
+  "pages": [
+   "Era el día más caluroso de todo el verano. Las flores estaban mustias, la hierba estaba seca y crujiente, y {name} se abanicaba la cara con una gran hoja verde. Hasta las abejas tenían demasiado calor para zumbar.",
+   "Junto a la valla del jardín había una pequeña corneja negra con el pico muy abierto. «Cra», graznó con una vocecita seca. «Tengo muchísima sed, y he volado toda la mañana buscando agua».",
+   "{name} miró por todo el jardín. Junto a la puerta había un cubo alto de lata. Se asomó dentro. Justo en el fondo había un charquito de agua fresca y transparente. «¡Mira, Corneja!», llamó.",
+   "Corneja saltó al borde y metió el pico hacia abajo, abajo, abajo. Pero el agua estaba demasiado baja. Estiró el cuello. Se puso de puntillas. Su pico seguía sin llegar. «Ay, ay, ay», suspiró.",
+   "«Podríamos volcar el cubo», dijo {name}. Empujaron y tiraron juntos, pero el cubo pesaba demasiado y se tambaleaba mucho. Si se caía, toda el agua se derramaría. Así que se sentaron a pensar.",
+   "Entonces {name} vio un montón de piedrecitas lisas junto al sendero. A Corneja le brillaron los ojos. «¡Tengo una idea!», dijo. Tomó una piedrecita con el pico y la dejó caer en el cubo. ¡Plop!",
+   "«¡Te ayudo!», dijo {name}, y le fue dando a Corneja piedrecita tras piedrecita, y Corneja las dejaba caer una a una. ¡Plop, plop, plop! Contaron juntos: uno, dos, tres... hasta llegar a veinte.",
+   "Poco a poco, el agua fue subiendo, más y más, hasta que casi llegó arriba. Corneja metió el pico y bebió y bebió. «¡Aaah!», dijo. «Es la mejor agua del mundo entero».",
+   "Después, {name} llenó un cuenco ancho de agua y lo puso a la sombra, para que todos los pájaros con sed pudieran beber. «Poco a poco se consigue todo», dijo Corneja, y le guiñó un ojo a {name}, muy contenta."
+  ]
+ },
+ "diddle": {
+  "title": "{name} y la vaca que saltó sobre la luna",
+  "plain": "El gato y el violín",
+  "blurb": "Una gata que toca el violín, un perro que se ríe, un plato que se escapa y una vaca con un plan enorme.",
+  "source": "Adaptación ampliada de la canción infantil inglesa «Hey Diddle Diddle» (impresa hacia 1760), de dominio público.",
+  "pages": [
+   "Una noche clara de luna, {name} no se podía dormir. Desde el jardín llegaba una musiquita muy graciosa: ¡tirirí, tiririrán! {name} fue de puntillas a la ventana, ¿y sabes qué vio?",
+   "¡La gata estaba sentada en la valla del jardín, tocando el violín! «¡Tirirí, tiririrán!», cantaba Gata. «¡Sal a jugar! Esta noche es una noche muy especial». {name} la saludó con la mano, y Gata le devolvió el saludo con el arco.",
+   "{name} se puso las botas y salió corriendo. Allí estaba la vaca, en medio del prado, estirando las patas. «Esta noche», dijo Vaca, «¡voy a saltar por encima de la luna!»",
+   "«¡Eso está demasiado alto!», dijo {name}. «No si me ayudas a contar», dijo Vaca. Así que {name} contó: «Uno... dos... ¡TRES!» Vaca corrió, Vaca saltó, y arriba, arriba, arriba se fue.",
+   "Por encima de la luna pasó Vaca, con la cola ondeando detrás como una cinta. «¡Muuu-ju-juuu!», gritó de alegría. La luna sonrió. {name} aplaudió y vitoreó hasta que le hormiguearon las manos.",
+   "El perrito se rio y se rio al ver tanta diversión. Se rio tanto que se dio la vuelta y pataleó con las patas en el aire. {name} también se rio, porque la risa se contagia, ¿sabes? Hasta la luna empezó a soltar risitas.",
+   "Entonces, ¡cling, clang! De la cocina salió corriendo el plato, de la mano de la cuchara. «¿Adónde van?», preguntó {name}. «¡Al baile de la luz de luna!», dijo Plato. «¡Ven con nosotros!», dijo Cuchara.",
+   "{name} los siguió hasta el estanque, donde las ranas croaban una canción y las estrellas titilaban. Gata tocaba el violín, Vaca bajó flotando, y todos bailaron en un gran corro feliz, vuelta y vuelta y vuelta otra vez.",
+   "Cuando el cielo se puso rosa, todos volvieron a casa de puntillas. Vaca regresó a su prado, Plato y Cuchara saltaron a la repisa de la cocina, y {name} se acurrucó en la cama. Por la mañana, el plato le guiñó un ojito."
+  ]
+ },
+ "dogbone": {
+  "title": "{name} y el perro que quería dos",
+  "plain": "El perro y su reflejo",
+  "blurb": "Un bollo calentito, un arroyo brillante y un perrito que quería más.",
+  "source": "Adaptación de la fábula de Esopo «El perro y su reflejo» (también llamada «El perro y la sombra»), de dominio público.",
+  "pages": [
+   "Cada mañana, {name} iba caminando a la panadería con su perrito, Galleta. Galleta tenía una cola que no paraba de moverse, las orejas caídas y un apetito muy, muy grande.",
+   "La amable Panadera se asomó por encima del mostrador. «Toma, Galleta», dijo, y le dio un bollo calentito y crujiente. Galleta movía la cola tan rápido que casi no se veía. «¡Di gracias!», se rio {name}.",
+   "Galleta volvió trotando a casa, muy orgulloso, con el bollo en la boca, y {name} iba dando saltitos a su lado. El camino a casa pasaba por un puentecito de madera sobre un arroyo brillante.",
+   "A mitad del puente, Galleta se detuvo y miró el agua. Allí abajo, mirándolo a él, ¡había otro perrito! Y ese perro también tenía un bollo. ¡Parecía aún más grande que el de Galleta!",
+   "«Grrr», pensó Galleta. «¡Yo también quiero ESE bollo!» {name} vio que se le levantaban las orejas y se le abrían mucho los ojos. «Galleta», dijo {name}, «espera. Me parece que eso no es de verdad...»",
+   "Pero ya era demasiado tarde. Galleta abrió la boca para soltar un gran ¡GUAU! muy mandón. Y su propio bollo calentito se le cayó, voló por el aire y aterrizó en el arroyo, ¡CHOF!",
+   "El bollo se alejó flotando arroyo abajo. ¿Y el otro perro del agua? También había desaparecido, en un remolino de ondas. A Galleta se le cayeron las orejas. Miró a {name} con ojos muy tristes.",
+   "{name} se arrodilló y le acarició la cabeza. «Ese otro perro eras tú, tontito», le dijo con cariño. «Era tu reflejo, como en un espejo. Ya tenías un bollo riquísimo, y quisiste dos».",
+   "Ya en casa, {name} partió su propio bollo por la mitad y lo compartió con Galleta. Galleta se lo zampó y le lamió la nariz a {name}. Medio bollo con tu mejor amigo, decidieron los dos, es mejor que cualquier bollo del mundo."
+  ]
+ },
+ "dragon": {
+  "title": "{name} y el dragón con hipo",
+  "plain": "El dragón con hipo",
+  "blurb": "¡HIP! Con cada hipo salen palomitas. ¿Quién podrá ayudar a Pip?",
+  "source": "Un cuento totalmente nuevo, escrito para Little Hero App.",
+  "pages": [
+   "En lo alto de la montaña morada vivía un dragoncito verde llamado Pip. Pip tenía un gran problema. Llevaba tres días enteros con hipo, y con cada ¡HIP! le salía una nube de palomitas calentitas.",
+   "Abajo, en el pueblo, caían palomitas por todas partes. Caían en los tejados, en los jardines y en los sombreros de la gente. «¿De dónde salen tantas palomitas?», preguntaba todo el mundo. {name} miró hacia la montaña. «Creo que lo sé», dijo.",
+   "{name} subió por todo el sendero de la montaña y encontró a Pip sentado a la entrada de una cueva, muy apenado. «No se me quita el hipo», dijo Pip. «¡HIP!» Y salió una lluvia de palomitas.",
+   "«Prueba a beber agua», dijo {name}. Pip se bebió un cubo entero, glu, glu, glu. Pip esperó. Todo estaba en silencio. Y entonces... «¡HIP!» Las palomitas rebotaron por todas las rocas.",
+   "«Prueba a aguantar la respiración mientras cuento hasta diez», dijo {name}. Pip infló sus grandes mofletes verdes. Uno, dos, tres, cuatro, cinco... La cara de Pip pasó de verde a morada. «¡HIP!» Salieron todavía más palomitas.",
+   "«A lo mejor un susto ayuda», dijo {name}, y se escondió detrás de una roca. Luego salió de un salto: «¡BU!» Pip se rio tanto que los dos se cayeron al suelo. Fue muy divertido. Pero... «¡HIP!»",
+   "{name} se sentó junto a Pip. «Vamos a respirar despacito», dijo. «Toma aire por la nariz, como si olieras una flor. Suéltalo por la boca, como si soplaras una vela». Tomaron aire y lo soltaron, dentro y fuera, dentro y fuera, juntos.",
+   "La montaña estaba en silencio. Pip escuchó. No pasó nada. ¡Ni un HIP! ¡Ni una palomita! «¡Se me quitó!», gritó Pip de alegría, y soltó una llamita feliz que tostó un malvavisco en su punto para {name}.",
+   "Esa tarde, todo el pueblo celebró una fiesta de palomitas con todas las palomitas de las colinas. Pip llevó a {name} volando a casa por el cielo del atardecer. Y si a Pip le vuelve a dar hipo, los dos saben exactamente qué hacer."
+  ]
+ },
+ "dragoncake": {
+  "title": "{name} y el pastel de cumpleaños del dragón",
+  "plain": "El pastel de cumpleaños del dragón",
+  "blurb": "Un dragoncito quiere hornear un pastel, ¡pero su fuego es demasiado grande!",
+  "source": "Un cuento totalmente nuevo, escrito para Little Hero App.",
+  "pages": [
+   "En un pueblecito al pie de la montaña vivía un dragón pequeño y simpático llamado Chispín. Una mañana, {name} lo oyó llamar desde su ventana. «¡Ayuda, por favor! Es el cumpleaños de la Abuela Dragona y quiero hornearle un pastel. ¡Pero siempre se me quema!»",
+   "Así que {name} se puso un delantal, y manos a la obra. {name} cascó los huevos, y Chispín removió la harina con la cola. Luego Chispín encendió el horno con un RUGIDO enorme. ¡Fuuush! Las llamas salieron disparadas por la puerta del horno.",
+   "Salió un pastel negro como el carbón. «Oh, no», dijo Chispín. Lo intentaron otra vez. Esta vez Chispín rugió un poco menos, pero el segundo pastel también salió tostado, crujiente y lleno de humo. «¡Cof, cof!», dijo {name}, apartando el humo con la mano.",
+   "Chispín se sentó en el suelo de la cocina, sorbiéndose la nariz. «Mi fuego es demasiado grande», dijo. «No sé ser suave». {name} se sentó a su lado. «Ser suave es algo que se puede practicar», dijo. «Yo te enseño».",
+   "«Vamos a hacer como que soplamos burbujas», dijo {name}. «Despacio y suave, así». Y soltó un soplido largo y suave. Fuuu. Chispín lo intentó. ¡FUUUSH! Le salió una llama tan grande que tostó un paño de cocina. «Uy», dijo Chispín. «Otra vez», dijo {name} con cariño. «Más despacio. Más suave».",
+   "Chispín tomó aire despacito. Luego soltó el soplido más suave y más lento que había hecho nunca. Le salió una llamita diminuta, no más grande que la de una vela. Parpadeaba y bailaba, calentita y dorada. «¡Lo lograste!», gritó {name}, y a Chispín se le iluminó la cara.",
+   "Mezclaron un pastel nuevecito. Esta vez Chispín calentó el horno con su llamita suave, y {name} contó despacio mientras se horneaba. La cocina se llenó de un dulce olor a vainilla, y salió un pastel dorado, esponjoso y perfecto.",
+   "{name} lo cubrió con glaseado rosa y puso una cereza justo en el medio. Luego Chispín encendió la vela de cumpleaños con el soplido más suave del mundo. Era el pastel más bonito que {name} había visto en su vida.",
+   "En la fiesta, todos cantaron «Cumpleaños feliz». La Abuela Dragona tomó mucho aire para apagar la vela y... ¡RUAAAR! La vela se apagó, los banderines se agitaron y a todos se les puso el pelo de punta. Todos se rieron. «Chispín», dijo la Abuela Dragona, «¡vas a tener que enseñarme a mí también a ser suave!»"
+  ]
+ },
+ "duckling": {
+  "title": "{name} y el patito feo",
+  "plain": "El patito feo",
+  "blurb": "Demasiado grande, demasiado gris, demasiado diferente... hasta una luminosa mañana de primavera.",
+  "source": "Adaptación de «El patito feo» de Hans Christian Andersen (1843), de dominio público.",
+  "pages": [
+   "Junto al estanque de la granja, una mamá pata empollaba en su nido. Uno a uno, sus huevos hicieron crac, y salieron patitos amarillos y esponjosos. Pero el huevo más grande fue el que más tardó, y {name} venía todos los días a ver si ya se había abierto.",
+   "Por fin, ¡CRAC! Salió rodando un patito grande y gris, con el cuello largo y unas patas enormes. «Vaya, vaya», dijo Mamá Pata. «No se parece a los demás». {name} se arrodilló y sonrió. «Hola, pequeñito», dijo.",
+   "Los otros patitos no querían jugar con él. Las gallinas lo picoteaban y el pavo le hacía gluglú enfadado. «¡Demasiado grande!», graznaban. «¡Demasiado gris!» El patito gris agachó la cabeza, y {name} le dio un abrazo muy suave.",
+   "Un día, el patito se escapó por los pantanos. {name} buscó entre los juncos y por los campos anchos y mojados, llamando: «Patito, ¿dónde estás?» Los gansos salvajes graznaban en lo alto, pero nadie lo había visto.",
+   "El verano se convirtió en otoño, y las hojas se volvieron doradas. Una tarde, {name} vio una bandada de preciosas aves blancas volando hacia el sur, con cuellos largos y alas anchas y brillantes. Muy lejos, entre los juncos, el patito gris también las miraba.",
+   "Luego llegó el invierno, y el estanque se congeló. {name} encontró al patito atrapado en el hielo, temblando y agotado. Lo envolvió en su bufanda más calentita y lo llevó en brazos hasta casa.",
+   "Todo el invierno, el patito se quedó junto al fuego con {name}. Leían cuentos, compartían migas de pan y miraban caer la nieve. El patito crecía y crecía, y sus plumas grises empezaron a cambiar poco a poco.",
+   "Cuando llegó la primavera, {name} lo llevó de vuelta al estanque. Allí estaban las preciosas aves blancas, deslizándose sobre el agua. El patito agachó la cabeza con timidez y vio su reflejo. No era un patito. ¡Era un cisne!",
+   "Los cisnes le dieron la bienvenida batiendo las alas de alegría. «Siempre fuiste un cisne», se rio {name}. Y cada primavera, desde entonces, el cisne volvía al estanque para saludar a {name}, que lo quiso desde el primer día."
+  ]
+ },
+ "elves": {
+  "title": "{name} y los duendes",
+  "plain": "El zapatero y los duendes",
+  "blurb": "¿Quién hace los zapatos a medianoche? Un cuento acogedor sobre la bondad.",
+  "source": "Adaptación de «Los duendes y el zapatero» de los hermanos Grimm (1812), de dominio público.",
+  "pages": [
+   "{name} vivía encima de una pequeña zapatería con su papá, el zapatero. Papá hacía zapatos muy buenos, pero los tiempos eran difíciles. Una tarde solo le quedaba cuero para un último par.",
+   "Papá cortó el cuero y lo dejó en su mesa de trabajo, listo para coserlo por la mañana. «Buenas noches, zapatitos», dijo {name}, y los dos se fueron a la cama.",
+   "Por la mañana, {name} bajó corriendo las escaleras. Sobre la mesa de trabajo había un par de zapatos precioso, con puntaditas diminutas y perfectas. «¿Quién hizo esto?», exclamó Papá. Una señora los compró enseguida y pagó lo suficiente para comprar cuero para dos pares más.",
+   "Esa noche Papá cortó dos pares, ¡y por la mañana había dos pares preciosos terminados! La noche siguiente, cuatro, y luego ocho. Pronto la tienda se llenó de clientes felices, y todo el pueblo quería zapatos de la pequeña zapatería.",
+   "«¿Quién nos estará ayudando?», se preguntó {name}. Así que una noche, {name} y Papá se escondieron detrás de una cortina con una vela. A medianoche, dos duendecillos entraron saltando por la ventana y se pusieron a coser, tap, tap, tap, tan rápido como podían.",
+   "{name} se dio cuenta de algo. Los duendes no tenían abrigo ni zapatos, y sus deditos de los pies parecían helados. «Nos han ayudado muchísimo», susurró {name}. «Vamos a hacerles algo nosotros también».",
+   "Así que {name} y Papá se pusieron manos a la obra. Papá hizo dos pares de zapatitos diminutos. {name} cosió dos abriguitos, tejió dos bufanditas e hizo dos gorritos con pompón. Dejaron los regalos sobre la mesa de trabajo.",
+   "A medianoche, los duendes encontraron los regalos. Chillaron de alegría, se pusieron la ropa nueva y bailaron por todo el taller. «¡Qué elegantes y calentitos estamos!», cantaron, y se fueron saltando por la ventana.",
+   "Los duendes no volvieron a coser, pero ya no hacía falta. La tienda siguió llena de trabajo y de alegría. Y cada vez que {name} encontraba un gorrito con pompón dibujado en la escarcha de la ventana, sabía que los duendes le estaban diciendo hola."
+  ]
+ },
+ "emperor": {
+  "title": "{name} y el traje nuevo del emperador",
+  "plain": "El traje nuevo del emperador",
+  "blurb": "Todos fingen. Solo una voz valiente dice la verdad.",
+  "source": "Adaptación de «El traje nuevo del emperador» de Hans Christian Andersen (1837), de dominio público.",
+  "pages": [
+   "Hace mucho tiempo vivía un Emperador al que le gustaba la ropa nueva más que nada en el mundo. Tenía un abrigo para cada hora del día y un sombrero para cada clase de tiempo. {name} vivía en su ciudad y le encantaba ver sus desfiles.",
+   "Un día llegaron a la ciudad dos tramposos. «Tejemos la tela más maravillosa del mundo», dijeron. «Es tan especial que quien sea tonto o haga mal su trabajo ¡no puede verla en absoluto!»",
+   "El Emperador les dio bolsas de oro. Los tramposos montaron dos telares y fingieron tejer todo el día y toda la noche. Pero los telares estaban completamente vacíos. ¡No había nada de tela!",
+   "El Emperador mandó a su ministro más sabio a mirar. El ministro no vio nada. «Ay, no», pensó. «¿Querrá decir que soy tonto?» Así que dijo: «¡Qué bonita! ¡Qué colores!» Nadie quería decir que no veía nada.",
+   "Por fin el traje estuvo listo. Los tramposos fingieron vestir al Emperador, una manga invisible tras otra. «Ligero como una pluma», decían. El Emperador se giraba a un lado y a otro delante del espejo.",
+   "Entonces empezó el gran desfile. Sonaron las trompetas y ondearon las banderas. Toda la ciudad llenaba las calles. «¡Qué traje tan maravilloso!», exclamaban todos, aunque lo único que veían eran los calzoncillos de lunares del Emperador.",
+   "{name} estaba en primera fila. Miró al Emperador, y luego volvió a mirar. Entonces {name} dijo, alto y claro: «¡Pero si el Emperador no lleva nada de ropa!»",
+   "Se hizo un silencio. Luego alguien soltó una risita. Luego todos se echaron a reír. «¡{name} tiene razón!», decían. Al Emperador se le pusieron las mejillas rosadas. Sabía que era verdad, así que también se echó a reír.",
+   "El Emperador le dio las gracias a {name} por su valentía y su sinceridad. Le regaló una medalla reluciente, y desde aquel día siempre escuchaba cuando alguien le decía la verdad, aunque fuera un poquito graciosa."
+  ]
+ },
+ "firtree": {
+  "title": "{name} y el pequeño abeto",
+  "plain": "El abeto",
+  "blurb": "Un pequeño abeto sueña con ser árbol de Navidad. Y lo consigue, y mucho más.",
+  "source": "Adaptación de «El abeto» de Hans Christian Andersen (1844), de dominio público. Esta versión tiene un final nuevo y feliz.",
+  "pages": [
+   "A la orilla del bosque crecía un pequeño abeto. A su alrededor había árboles grandes y altos, y el pequeño abeto deseaba con todas sus fuerzas ser grande también. {name} iba a visitarlo todos los días. «No tengas tanta prisa», le decía {name}. «¡Disfruta del sol y del aire fresco!»",
+   "Pero el arbolito no quería escuchar. Cuando una liebre pasó corriendo y le saltó por encima de la copa, suspiró y sacudió sus agujas. {name} lo midió comparándolo con su propia nariz. «¡Mira! Has crecido un dedo entero desde la primavera».",
+   "En invierno, un viejo búho sabio le contaba cuentos al arbolito. «He mirado por las ventanas del pueblo», ululó. «¡He visto abetos en salas calentitas, cubiertos de luces, bolas brillantes y dulces!» El pequeño abeto tembló. «¡Ay, ojalá fuera yo!»",
+   "Justo antes de Navidad, {name} y Papá llegaron con una pala y una gran maceta roja. «Con hacha no», dijo {name}. «Con sus raíces, para que pueda seguir creciendo». Cavaron con muchísimo cuidado, pusieron el arbolito en el viejo trineo rojo y lo llevaron a casa por la nieve.",
+   "¡Qué alboroto! {name} colgó bolas brillantes, estrellas de papel y manzanitas rojas. Papá subió a la escalera, y {name} le pasó la estrella dorada para la puntita de arriba. El pequeño abeto se quedó quietecito. Casi no se atrevía a respirar.",
+   "En Nochebuena, las luces brillaron y todos cantaron. Debajo había montones de regalos, y {name} le contó al árbol un cuento para dormir sobre un pequeño abeto que quería ser grande. Fue la noche más feliz de la vida del arbolito.",
+   "Después de Navidad, los adornos volvieron a su caja, y el árbol fue a parar al cobertizo. Estaba oscuro y silencioso, y el árbol se sentía muy olvidado. Pero cada día {name} venía con una regadera. «Ya falta poco», le susurraba. «Espera a la primavera».",
+   "Cuando se derritió la nieve, {name} y Papá llevaron el pequeño abeto al jardín y lo plantaron en el rincón más soleado. Los pájaros vinieron a posarse en sus ramas, el sol le calentó las agujas, y el arbolito se estiró, y se estiró, y se estiró.",
+   "Creció más alto que {name}, luego más alto que Papá, luego más alto que el cobertizo del jardín. Y cada Navidad, {name} colgaba luces en sus ramas y semillas para los pájaros, y el abeto brillaba en la nieve, el árbol más feliz del mundo entero."
+  ]
+ },
+ "fisherman": {
+  "title": "{name} y el pez de los deseos",
+  "plain": "El pescador y su mujer",
+  "blurb": "Los deseos de la abuela son cada vez más grandes, y el mar está cada vez más gruñón.",
+  "source": "Adaptación de «El pescador y su mujer» de los hermanos Grimm (1812), de dominio público.",
+  "pages": [
+   "{name} estaba pasando unos días con el abuelo y la abuela en una cabañita junto al mar. Era tan pequeña que la puerta chirriaba, el techo goteaba y la tetera no tenía tapa. Cada mañana, {name} y el abuelo salían a pescar con la vieja red del abuelo.",
+   "Una mañana, la red dio un gran tirón. Salió un pez que brillaba plateado y azul. «Por favor, suéltenme», dijo el pez. «Soy un pez mágico, y prefiero mil veces nadar». «¡Un pez que habla!», exclamó {name}. «Vamos a devolverlo al agua, abuelo». Y así lo hicieron, y el pez se despidió moviendo la cola.",
+   "Cuando la abuela se enteró, casi se le cae la tetera. «¿Un pez mágico? ¿Y no le pidieron un deseo? ¡Vuelve ahora mismo y pídele una casita nueva y bonita!» Así que {name} se puso a la orilla del mar y llamó: «Pececito, pececito del mar, ¡sube, por favor, que te quiero hablar!»",
+   "El pez asomó la cabeza. «¿Qué quiere ella?» «Una casita, por favor», dijo {name} con educación. «Vuelve a casa», dijo el pez. «Ya la tiene». Y allí estaba: una casita preciosa con rosas alrededor de la puerta y una tetera con tapa. La abuela estaba encantada... durante una semana.",
+   "«Una casita está bien», dijo la abuela, «pero un castillo estaría mejor». Esta vez el mar estaba gris y un poco gruñón. ¡Chis, chas! «¿Un castillo?», refunfuñó el pez. «Bueno, está bien». Así que la abuela tuvo un castillo con cien habitaciones, y cien habitaciones que limpiar.",
+   "Después, la abuela quiso ser reina. El mar se puso oscuro y lleno de burbujas. «¿¡UNA REINA!?», farfulló el pez. Pero lo hizo, y la abuela se sentó en un trono de oro con una corona tan grande que se le resbalaba sobre los ojos. {name} tenía que subírsela cada cinco minutos.",
+   "«Ahora», dijo la abuela, «¡quiero decirle al sol cuándo salir y a la luna cuándo ponerse!» {name} bajó hasta el mar revuelto. El viento aullaba, las olas rompían, y el pez subió, muy, pero que muy enfadado. «Eso», dijo, «es DEMASIADO».",
+   "¡Fuuush! En un abrir y cerrar de ojos, el castillo desapareció, la corona desapareció, y allí estaba la cabañita de siempre con la puerta que chirriaba. La abuela parpadeó. Luego se echó a reír. «¿Saben qué?», dijo. «Nunca me gustó limpiar cien habitaciones».",
+   "Esa tarde, los tres se sentaron delante de la cabañita con platos de sopa caliente, mirando cómo el sol se ponía sobre un mar azul y tranquilo. «Como en casa, en ningún sitio», dijo la abuela. {name} estaba de acuerdo. Y allá lejos, en el agua, algo brillante y azul agitó la cola, como diciendo: «Ya te lo dije»."
+  ]
+ },
+ "foxgrapes": {
+  "title": "{name} y el zorro que quería uvas",
+  "plain": "La zorra y las uvas",
+  "blurb": "Las uvas más dulces cuelgan justo fuera de su alcance. ¿Es demasiado tarde para pedir ayuda?",
+  "source": "Adaptación de la fábula de Esopo «La zorra y las uvas», de dominio público.",
+  "pages": [
+   "Una cálida mañana de verano, {name} salió a pasear por el borde de un prado soleado. Las abejas zumbaban, los pájaros cantaban, y en lo alto de un viejo roble, una parra llena de uvas moradas brillaba al sol.",
+   "Debajo del árbol estaba sentado un zorro rojo de cola peluda. Miraba fijamente las uvas, y la barriga le hizo un gruñido largo y fuerte. «Buenos días», dijo {name}. «Esas uvas tienen una pinta deliciosa».",
+   "«Son mías», dijo Zorro, inflando el pecho. «No necesito la ayuda de nadie». Se agachó bien abajo, meneó el trasero y saltó todo lo alto que pudo. ¡Clac! Sus dientes no atraparon más que aire.",
+   "Zorro saltó otra vez, y otra, y otra. Saltó por la izquierda. Saltó por la derecha. Hasta tomó carrerilla desde el otro lado del prado. Pero las uvas seguían justo fuera de su alcance.",
+   "Por fin, Zorro se dejó caer en la hierba, resoplando. «¡Bah!», dijo, levantando la nariz. «Seguro que esas uvas están agrias. ¿Quién quiere unas uvas viejas y agrias?»",
+   "{name} se sentó a su lado. «A lo mejor están agrias», dijo. «O a lo mejor son las uvas más dulces del mundo entero. Podríamos averiguarlo juntos. Yo sé trepar, y tú sabes atrapar».",
+   "Zorro lo pensó. Ser el zorro más listo del bosque estaba bien, pero tener hambre no. «Está bien», murmuró. «Juntos». Así que {name} trepó a una rama baja, estiró el brazo y sacudió la parra con suavidad.",
+   "Cayeron las uvas: ¡un racimo, dos racimos, tres! Zorro los atrapó con las patas, rápido como un rayo. No cayó ni una sola uva al suelo.",
+   "Se sentaron a la sombra y las probaron. Las uvas no estaban nada agrias. Eran jugosas y dulces. «La próxima vez», dijo Zorro con la boca llena, «creo que simplemente pediré ayuda». Y {name} se rio y le pasó otra uva."
+  ]
+ },
+ "foxstork": {
+  "title": "{name}, el zorro y el cisne",
+  "plain": "La zorra y la cigüeña",
+  "blurb": "Dos cenas con truco, dos invitados con hambre y una mesa donde todos caben.",
+  "source": "Adaptación de la fábula de Esopo «La zorra y la cigüeña», de dominio público, con un cisne en lugar de la cigüeña.",
+  "pages": [
+   "Junto al lago vivía un Zorro rojo y astuto al que le encantaban las bromas. Un día invitó a cenar a su vecina, la señora Cisne, y también a {name}. «Vengan a las seis», dijo guiñando un ojo. «Voy a preparar mi famosa sopa».",
+   "A las seis en punto, {name} y Cisne se sentaron a la mesa de Zorro. Zorro trajo la sopa y la sirvió en platos llanos, llanísimos, planos como tortitas. «¡A comer!», sonrió.",
+   "Zorro lamía su sopa con la lengua, slurp, slurp. {name} se tomaba la suya con una cuchara. Pero la pobre Cisne solo podía dar golpecitos con el pico en el plato. Toc, toc, toc. No le entraba ni una gota.",
+   "«Vaya, ¿no tienes hambre?», dijo Zorro, relamiéndose. «¡Entonces me termino la tuya!» Y eso hizo. Cisne volvió a casa con la barriga rugiendo, y {name} vio que tenía las plumas caídas y tristes.",
+   "A la semana siguiente, Cisne invitó a Zorro y a {name} a cenar en su casa, entre los juncos. «He preparado mi famosa sopa de estanque», dijo, y puso delante dos jarras hondas, hondísimas, con la sopa justo en el fondo.",
+   "Cisne metió su largo cuello hasta el fondo y sorbió feliz. Zorro metió el hocico todo lo que pudo, pero solo alcanzaba a oler el rico aroma. «Mmm, ¿verdad que está sabrosa?», dijo Cisne con dulzura.",
+   "A Zorro se le pusieron rosadas las orejas. «Eso no fue muy justo», murmuró. «No», dijo Cisne, «y tus platos llanos tampoco». Zorro se miró las patas. «Lo siento, Cisne. No tiene gracia cuando la broma es para ti».",
+   "{name} tuvo una idea. «¡Hagamos una cena en la que todos puedan comer!» Así que al día siguiente preparó un pícnic sobre la hierba, con un plato llano para Zorro, una jarra honda para Cisne y un cuenco con cuchara para {name}.",
+   "Todos comieron hasta tener la barriga redonda y llena. Zorro contó chistes que hacían reír a todos, no solo a él, y Cisne se rio tanto que le dio hipo. Fue la mejor cena junto al lago de todos los tiempos."
+  ]
+ },
+ "frogjump": {
+  "title": "{name} y el gran salto de la ranita",
+  "plain": "El gran salto de la ranita",
+  "blurb": "La ranita más pequeña del estanque tiene que dar el salto más grande. ¡A practicar!",
+  "source": "Un cuento totalmente nuevo, escrito para Little Hero App.",
+  "pages": [
+   "Cada tarde de verano, todas las ranas del estanque saltaban por los nenúfares hasta la Piedra Cantora, en el medio, para cantar su canción de la tarde. ¡Boing, boing, boing! Pero la ranita más pequeña, Brinquito, se quedaba en la orilla. {name} lo vio allí sentado, sin compañía.",
+   "«¿Por qué no vas?», preguntó {name}. Brinquito suspiró. «Tengo las patas muy cortas. El último salto hasta la Piedra Cantora es el más grande de todo el estanque. Nunca lo conseguiré». {name} pensó un momento. «Vamos a practicar», dijo. «Juntos».",
+   "Primero practicaron saltitos en la hierba, de una margarita a la siguiente. ¡Hop! ¡Hop! ¡Hop! {name} también saltó, y los dos acabaron en un montón de risas. «¡Qué divertido!», dijo Brinquito. «¡Otra vez!»",
+   "Después intentaron saltar por encima de un charco. Brinquito saltó y... ¡chap! Cayó justo en el medio. Se quedó allí sentado, chorreando. «Caerse también es parte de aprender», dijo {name}, y saltó dentro también. ¡CHOF! Ahora los dos estaban mojados, y los dos se reían.",
+   "«Este es mi secreto», dijo {name}. «Dobla bien las rodillas. Echa los brazos hacia atrás. Y luego, uno, dos, tres, ¡SALTA!» Brinquito se agachó muchísimo, meneó el trasero y... ¡BOING! Saltó más lejos que nunca.",
+   "Practicaron todos los días de esa semana. {name} ponía una piedrecita donde caía Brinquito, y cada día las piedrecitas estaban más y más lejos. Las patas de Brinquito se hicieron más fuertes, y sus saltos, más grandes.",
+   "El sábado por la tarde, Brinquito saltó de nenúfar en nenúfar hasta llegar al último. La Piedra Cantora parecía lejísimos. Le temblaban las rodillas. «Acuérdate», gritó {name} desde la orilla, «¡dobla, balancea, salta! Y si te caes, el agua es blandita».",
+   "Brinquito dobló las rodillas. Balanceó los brazos. Uno, dos, tres, ¡SALTA! Voló por el aire, por encima del agua, y aterrizó justo en lo alto de la Piedra Cantora. Las ranas grandes lo aclamaron. «¡Croac! ¡Hurra por Brinquito!» Y {name} aplaudió más fuerte que nadie.",
+   "Esa tarde las ranas cantaron su canción, y la ranita más pequeña cantó más fuerte que todas. {name} se sentó en la orilla y cantó con ellas. Y cuando salió la luna, Brinquito gritó desde el agua: «¡Gracias, {name}! ¿Mañana a la misma hora?»"
+  ]
+ },
+ "frogox": {
+  "title": "{name} y la rana que se infló",
+  "plain": "La rana y el buey",
+  "blurb": "Una rana pequeña, un buey muy grande y muchísimo inflarse.",
+  "source": "Adaptación de la fábula de Esopo «La rana y el buey», de dominio público.",
+  "pages": [
+   "Junto a un estanque de nenúfares, a la orilla de un prado, vivían Mamá Rana y sus tres ranitas. A {name} le encantaba sentarse en la orilla con ellas, contando libélulas y jugando a saltar en la hierba.",
+   "Un día, las ranitas volvieron saltando a toda prisa. «¡Mamá! ¡Mamá!», croaron. «¡Vimos un monstruo junto a la puerta del prado! ¡Era grande como una colina, con cuernos, cola y un MUUU enorme!»",
+   "{name} se rio. «Eso no es un monstruo», dijo. «Es Buey, el de la granja. Solo vino a beber». Y allí estaba, un buey grandote, sorbiendo agua al final del estanque.",
+   "Mamá Rana infló el pecho. «¡Bah! No es para tanto», dijo. «Yo puedo ser igual de grande». Tomó mucho aire y se infló. «¿Ya soy tan grande como Buey?»",
+   "«Todavía no», dijeron las ranitas. Así que Mamá Rana tomó más aire, y se infló, y se infló. Se puso redonda como una pelota. {name} también infló los mofletes, solo para ver qué se sentía.",
+   "«¿Y ahora?», chilló Mamá Rana, redonda como un globo. «¡Para, Mamá Rana!», dijo {name}. «¡Vas a explotar!» Pero ella tomó otro trago enorme de aire, y se infló, y se INFLÓ, y...",
+   "¡PFFFFFFFT! Todo el aire salió de golpe. Mamá Rana salió zumbando alrededor del estanque como un globo, zum, zum, zum, y aterrizó con un ¡CHAPOTÓN!, justo encima de un nenúfar.",
+   "{name} la recogió con cuidado. Volvía a tener tamaño de rana, y estaba un poquito mareada. «No necesitas ser grande como Buey», dijo {name}. «Tienes el tamaño perfecto para una rana».",
+   "Justo entonces, Buey intentó subirse de un salto a un nenúfar, y se mojó las pezuñas. «Ojalá supiera saltar como tú, Mamá Rana», mugió. Mamá Rana sonrió con una gran sonrisa de rana, y les enseñó a todos el salto más alto de todos."
+  ]
+ },
+ "frogprince": {
+  "title": "{name} y el príncipe rana",
+  "plain": "El príncipe rana",
+  "blurb": "Una pelota de oro, un pozo viejo y profundo y una promesa que vale la pena cumplir.",
+  "source": "Adaptación de «El rey rana o Enrique el de hierro» de los hermanos Grimm (1812), de dominio público.",
+  "pages": [
+   "Hace mucho tiempo, en un palacio con un gran jardín verde, vivía {name}, {g:un pequeño príncipe|una pequeña princesa|une pequeñe princese}. Su juguete favorito era una pelota de oro reluciente. Todas las tardes jugaba con ella junto al viejo pozo de piedra, bajo el tilo.",
+   "Un día, {name} lanzó la pelota alto, muy alto, hacia el cielo. Bajó, rebotó una vez en el borde del pozo y... ¡PLOF! Cayó al agua oscura y profunda. {name} se asomó por el borde. La pelota había desaparecido.",
+   "«Oh, no», dijo {name}, y una lágrima le rodó por la mejilla. «¿Por qué tan triste?», croó una vocecita. Una rana verde estaba sentada en el borde del pozo, parpadeando con sus grandes ojos redondos.",
+   "«Yo puedo traerte la pelota», dijo la rana. «Pero a cambio, déjame ser tu amigo: comer de tu plato, dormir en tu almohada y jugar contigo todos los días». «¡Sí, sí, lo prometo!», dijo {name}. La rana se zambulló, y volvió a subir con la pelota de oro.",
+   "{name} estaba tan feliz que volvió corriendo al palacio, botando la pelota por el camino. Muy atrás, una vocecita llamaba: «¡Espérame! ¡Tengo las patas muy cortas!» Pero {name} no la oyó.",
+   "Esa noche, durante la cena, llamaron a la puerta. Plip, plop, plip, plop. «¡{g:Pequeño príncipe|Pequeña princesa|Pequeñe princese}, abre! ¿Te acuerdas de tu promesa?» A {name} se le subieron los colores. El Rey dejó la cuchara. «Una promesa es una promesa», dijo con dulzura.",
+   "Así que {name} abrió la puerta y subió a la rana junto a su plato. La rana estaba fría y un poco húmeda, pero tenía unos modales encantadores. Compartieron la sopa y el postre, y la rana contó historias divertidas sobre la vida en el fondo del pozo.",
+   "A la hora de dormir, {name} le hizo a la rana un nidito en una esquina de su almohada. «Gracias por cumplir tu promesa», susurró la rana. «Buenas noches, ranita», dijo {name}, y le dio una palmadita suave en la cabeza.",
+   "Por la mañana, ya no había ninguna rana en la almohada. ¡Allí estaba un joven príncipe sonriente! «Un hechizo me convirtió en rana», dijo, «hasta que alguien me cumpliera una promesa. ¡Y tú lo hiciste!» Desde aquel día, jugaron a la pelota juntos todas las tardes, y siempre cumplieron sus promesas."
+  ]
+ },
+ "gingerbread": {
+  "title": "{name} y el hombrecito de jengibre",
+  "plain": "El hombrecito de jengibre",
+  "blurb": "¡Corre, corre, tan rápido como puedas! Una galleta a la fuga y un zorro muy astuto.",
+  "source": "Adaptación de «El niño de jengibre», publicado en la revista St. Nicholas (1875), de dominio público.",
+  "pages": [
+   "Una mañana de nieve, {name} y la abuela hicieron galletas de jengibre. {name} le dio forma al último trocito de masa: un hombrecito con ojos de pasas, nariz de cereza y tres caramelos brillantes como botones.",
+   "Al horno que fue. {name} pegó la nariz a la puerta del horno y esperó. Pronto, un olor cálido y especiado llenó toda la cocina. «¡Ya debe de estar listo!», dijo la abuela, y abrió la puerta.",
+   "¡Y de un salto salió el Hombrecito de Jengibre! Brincó a la mesa, movió sus piernas de galleta y salió corriendo por la puerta. «¡Corre, corre, tan rápido como puedas! ¡No me atraparás, soy el Hombrecito de Jengibre!»",
+   "«¡Vuelve!», gritó {name}, y salió corriendo detrás de él, con la abuela pisándole los talones. El Hombrecito de Jengibre pasó a toda velocidad junto a una vaca en el prado. «¡Muuu, para!», dijo la vaca. Pero él corrió aún más rápido.",
+   "Pasó junto a un caballo y junto a los granjeros que recogían el heno. Pronto todos se unieron a la persecución: la abuela, la vaca, el caballo y los granjeros, con {name} a la cabeza. «¡Corre, corre, tan rápido como puedas!», cantaba el Hombrecito de Jengibre.",
+   "Por fin llegó a un río ancho y se detuvo. No sabía nadar, porque el jengibre se ablanda con el agua. De entre los juncos salió un zorro rojo y astuto. «Súbete a mi cola», dijo el zorro con una gran sonrisa llena de dientes. «Te llevo al otro lado».",
+   "El Hombrecito de Jengibre se subió a la cola del zorro, luego a su lomo, luego a su nariz. «¡Ñic, ñac!», hizo el zorro. Pero justo a tiempo, {name} llegó corriendo por la orilla. «¡Salta, galletita!», gritó. «¡Salta hacia mí!»",
+   "El Hombrecito de Jengibre saltó, voló por el aire y aterrizó sano y salvo en las manos de {name}. El zorro suspiró. «Bueno», dijo, «solo tenía un poquito de hambre». Así que {name} le dio una manzana crujiente.",
+   "Ya en casa, {name} y la abuela hornearon toda una familia de amigos de jengibre, para que el Hombrecito de Jengibre nunca más se sintiera solo. Y nadie se escapó, porque todos estaban demasiado ocupados bailando en la fiesta de las galletas."
+  ]
+ },
+ "goats": {
+  "title": "{name} y los tres chivitos",
+  "plain": "Los tres chivitos",
+  "blurb": "¡Trip, trap, por el puente! Pero ¿quién refunfuña ahí debajo?",
+  "source": "Adaptación de «Los tres chivitos Gruff», de los cuentos populares noruegos de Asbjørnsen y Moe (década de 1840), en la traducción inglesa de George Webbe Dasent (1859), de dominio público.",
+  "pages": [
+   "En lo alto de las montañas, {name} cuidaba a tres chivitos llamados Gruff: uno pequeñito, uno mediano y uno grandote con los cuernos rizados. A los tres les encantaba masticar y mordisquear la hierba.",
+   "Un día se acabó toda la hierba de su colina. Al otro lado del río había un prado lleno de hierba verde y dulce y flores amarillas. «¡Crucemos el puente!», dijo {name}. Pero debajo de ese puente vivía un trol gruñón.",
+   "Primero el chivito pequeño cruzó el puente, trip, trap, trip, trap. «¿QUIÉN HACE TRIP-TRAP POR MI PUENTE?», rugió el trol, asomándose. «¡Te voy a comer!» «Ay, por favor, no», dijo el chivito pequeño. «Espera a mi hermano mayor».",
+   "Después el chivito mediano cruzó el puente, TRIP, TRAP. «¿QUIÉN ANDA AHÍ?», rugió el trol. «No me comas», dijo el chivito mediano. «Espera a mi hermano, el mayor de todos. Es mucho más grande que yo».",
+   "Entonces el chivo grandote cruzó, TRIP, TRAP, TRIP, TRAP, y todo el puente tembló. El trol dio un salto, el chivo grande bajó sus cuernos rizados, y {name} corrió al puente justo a tiempo. «¡ALTO!», gritó. «¡Nadie tiene que pelear!»",
+   "{name} miró al trol. «¿Por qué estás tan gruñón?», preguntó. Al trol le tembló el labio. «Me ruge la barriga todo el día», dijo, «y nadie se para nunca a saludarme. Todos pasan, trip, trap, y ya está».",
+   "Así que {name} abrió su mochila y compartió su pícnic: sándwiches de queso, manzanas rojas y un buen trozo de pastel. El trol nunca había probado el pastel. Sonrió tanto que se le movieron las orejas.",
+   "Después de comer, el trol ayudó a {name} a arreglar las tablas flojas del puente, y los chivitos cruzaron trotando hasta el prado. Masticaron y mordisquearon hasta quedar redondos como barriles.",
+   "Desde aquel día, el trol fue el amable guardián del puente. Cada vez que {name} y los chivitos cruzaban, trip, trap, él los saludaba con la mano, y todos los viernes hacían juntos un pícnic junto al río."
+  ]
+ },
+ "goldegg": {
+  "title": "{name} y la gansa de los huevos de oro",
+  "plain": "La gallina de los huevos de oro",
+  "blurb": "Un huevo de oro al día, un granjero muy impaciente y el secreto de la amabilidad.",
+  "source": "Adaptación de la fábula de Esopo «La gansa de los huevos de oro», conocida en español como «La gallina de los huevos de oro», de dominio público.",
+  "pages": [
+   "En una granjita al final de un camino lleno de baches vivían el granjero Bartolo, su gansa blanca Dorita y {name}, que ayudaba a dar de comer a los animales cada mañana. Dorita parecía una gansa de lo más normal. O eso creían todos.",
+   "Una mañana, {name} se asomó al nido de Dorita y se quedó sin aliento. Allí había un huevo que brillaba como el sol. «¡Granjero Bartolo!», gritó. «¡Dorita ha puesto un huevo de ORO!»",
+   "Al día siguiente había otro huevo de oro, y al otro, otro más. Un huevo cada mañana, tan seguro como la salida del sol. El granjero Bartolo arregló el tejado del granero y le compró a {name} una bufanda roja nuevecita.",
+   "Pero pronto el granjero Bartolo se impacientó. «Un huevo al día es demasiado lento», refunfuñó. «¡Quiero TODOS los huevos de oro, y los quiero YA!»",
+   "Le dio a Dorita diez cuencos de maíz. La hizo marchar vueltas y vueltas por el corral. Hasta le gritó al oído: «¡PON! ¡PON! ¡PON!» A Dorita se le erizaron las plumas, y se escondió en un rincón del granero.",
+   "A la mañana siguiente, el nido estaba vacío. Y a la siguiente. Y a la siguiente. Ni un solo huevo. El granjero Bartolo se rascó la cabeza. «¿Dónde se han metido todos mis huevos de oro?»",
+   "{name} se sentó junto a Dorita y le acarició las suaves plumas blancas. «Creo que está disgustada», dijo. «Nadie puede dar lo mejor de sí con prisas y gritos. Dorita necesita cariño».",
+   "Así que el granjero Bartolo pidió perdón. Le hizo a Dorita un nido nuevo y acogedor lleno de paja, y {name} le cantó una cancioncita muy bajito. La dejaron dormir la siesta al sol, y esperaron. Y esperaron. Y esperaron.",
+   "Y una mañana, allí estaba: ¡un huevo de oro reluciente, calentito en el nido! El granjero Bartolo soltó un grito de alegría. «Uno al día es más que suficiente», dijo. «Tener paciencia vale más que el oro». Y Dorita graznó para darle la razón."
+  ]
+ },
+ "goldengoose": {
+  "title": "{name} y la oca de oro",
+  "plain": "La oca de oro",
+  "blurb": "Quien toca la oca de oro se queda pegado. Pronto hay una fila larguísima y muy, muy tonta.",
+  "source": "Adaptación de «La oca de oro» de los hermanos Grimm (1812), de dominio público.",
+  "pages": [
+   "Una mañana, {name} fue al bosque con una merienda de pan y jugo de manzana. Bajo un viejo roble estaba sentado un hombrecillo diminuto con una larga barba blanca y una pluma en el sombrero. «Tengo mucha hambre», dijo. «¿Compartirías tu merienda conmigo?»",
+   "«Claro que sí», dijo {name}, y partió el pan en dos. Comieron juntos, y el pan sencillo supo como el pastel más fino. «Tienes buen corazón», dijo el hombrecillo. «Mira dentro del hueco de aquel árbol viejo y encontrarás algo especial».",
+   "{name} se asomó al hueco del árbol. ¡Allí, sentada en un nido de hojas, había una oca con plumas de oro reluciente! «Hola», dijo {name}. La oca graznó contenta y siguió a {name} a todas partes, contoneándose.",
+   "Esa noche se quedaron en una posada. Las tres hijas del posadero querían una pluma de oro cada una. La primera estiró la mano hacia la oca y... ¡ay! Se le quedó la mano pegada. Su hermana la agarró para soltarla, y también se quedó pegada. ¡Y la tercera hermana se quedó pegada a la segunda!",
+   "Por la mañana, {name} se puso en marcha con la oca, y las tres hermanas iban detrás, dando saltitos y chillando. Un panadero las vio. «¡Suelten esa oca!», dijo, y agarró a la última hermana por la manga. ¡Pegado! Un granjero tiró del panadero. ¡Pegado!",
+   "Luego una vaca le lamió el sombrero al granjero. ¡Pegada! Pronto hubo una fila larga y bamboleante, todos pegados, todos tropezando con los pies de los demás. «¡Pie izquierdo! ¡Pie derecho!», gritaba {name} delante, intentando con todas sus fuerzas no reírse.",
+   "Resulta que en aquel país vivía una princesa que nunca se había reído, ni una sola vez. El Rey había prometido una recompensa a quien lograra hacerla sonreír. Estaba sentada en las escaleras del palacio, muy seria, cuando llegaron {name}, la oca de oro y la larga fila bamboleante.",
+   "Justo cuando pasaban a su lado, la vaca estornudó. ¡ACHÍS! Todos se cayeron en un montón, la oca graznó, y el sombrero del panadero aterrizó en la cabeza de la vaca. A la princesa le tembló la boca. Luego soltó una risita. ¡Luego se rio tanto que tuvo que agarrarse la barriga!",
+   "Su risa era tan feliz que todos se despegaron. El Rey quería darle a {name} una bolsa de oro, pero {name} pidió un pícnic para todos. Y el hombrecillo diminuto también fue, y esta vez él llevó el pastel."
+  ]
+ },
+ "hansel": {
+  "title": "{name} con Hansel y Gretel",
+  "plain": "Hansel y Gretel",
+  "blurb": "Un camino de migas, una casita de pastel y una pastelera que olvidó cómo compartir.",
+  "source": "Adaptación de «Hansel y Gretel» de los hermanos Grimm (1812), de dominio público.",
+  "pages": [
+   "Una mañana de sol, {name} salió a pasear por el bosque con sus amigos Hansel y Gretel. Llevaban una cesta con pan y un plan importantísimo: encontrar las moras más grandes de todo el bosque.",
+   "«Para no perdernos», dijo Hansel, «vamos dejando migas por el camino». Dejó caer una miga aquí y otra allá, y {name} le ayudó. Arriba, en los árboles, los pájaros del bosque sonreían para sus adentros. ¡El desayuno!",
+   "Recogieron moras toda la mañana, hasta tener los dedos morados. Pero cuando quisieron volver a casa, las migas habían desaparecido. Todas y cada una. Los pájaros estaban en las ramas, con la barriga bien llena. «Uy», dijo Gretel.",
+   "Caminaron y caminaron. Entonces {name} olfateó el aire. «¿Huelen eso?», dijo. ¡Canela calentita! ¡Miel! ¡Azúcar! Siguieron su nariz entre los árboles, y allí estaba: una casita hecha de pan de jengibre, con el tejado de glaseado rosa y las ventanas de azúcar transparente.",
+   "Hansel arrancó un trocito del canalón. Gretel lamió una ventana de azúcar. {name} mordisqueó un botón de chocolate de la puerta. Entonces la puerta se abrió de golpe. «¿QUIÉN está mordisqueando mi casa?», dijo una voz muy enfadada.",
+   "Allí estaba una vieja pastelera con el delantal lleno de harina y las manos en la cintura. «Horneé esta casa yo solita», refunfuñó, «¡y nadie pregunta nunca antes de dar un mordisco!» {name} se sacudió las migas de la barbilla. «Lo sentimos mucho», dijo. «Debimos llamar a la puerta».",
+   "La pastelera parpadeó. Nadie le había pedido perdón en cien años. «Bueno», resopló, «podrían ayudarme a arreglar el canalón». Así que todos mezclaron, amasaron y hornearon, y {name} removió el glaseado hasta dejarlo suave y brillante.",
+   "Mientras el canalón nuevo se enfriaba, la pastelera puso agua a calentar y cortó un gran pastel en cuatro trozos. «Es más bonito compartir», dijo, sorprendida. «Lo había olvidado». Fue el mejor pastel que habían comido en su vida.",
+   "Luego la pastelera los acompañó a casa por el camino correcto, con una vela para alumbrar y una bolsa de galletas para después. Y desde aquel día, en la puerta de pan de jengibre hubo un cartelito: «Por favor, llamen. Pastel para los amigos»."
+  ]
+ },
+ "hedgehograce": {
+  "title": "{name} y la carrera del erizo",
+  "plain": "La liebre y el erizo",
+  "blurb": "Una liebre presumida, dos erizos idénticos y la carrera más tonta de la historia.",
+  "source": "Adaptación del cuento de los hermanos Grimm «La liebre y el erizo», de dominio público.",
+  "pages": [
+   "Un domingo, muy temprano, {name} ayudaba al señor Erizo a revisar sus coles. El señor Erizo era pequeño, redondo y pinchudo, con unas patitas cortas que hacían tipi, tapa, tipi, tapa.",
+   "Por allí llegó Liebre, brincando sobre sus patas largas, larguísimas. Miró al señor Erizo y se rio por lo bajo. «¡Madre mía, qué patitas tan graciosas tienes! Seguro que no puedes correr a ninguna parte».",
+   "Al señor Erizo se le pusieron las púas de punta. «Apuesto a que te gano en una carrera», dijo. Liebre se rio tanto que se cayó al suelo. «¿Tú? ¿Ganarme a MÍ? ¡Muy bien! Por los surcos de las coles, de este extremo a aquel».",
+   "El señor Erizo le susurró algo al oído a {name}, y {name} soltó una risita. Luego fue corriendo a buscar a la señora Erizo, que era idéntica al señor Erizo, y la escondió detrás de una col al otro extremo del campo.",
+   "«¡Preparados, listos, YA!», gritó {name}. Liebre salió disparada como un cohete. El señor Erizo dio tres pasitos diminutos, y luego se sentó tranquilamente detrás de una col, sonriendo para sí.",
+   "Liebre corrió como una flecha hasta el otro extremo del campo. ¡Pero allí la estaba esperando un erizo! «¡Ya estoy aquí!», gritó la señora Erizo. Liebre se quedó con la boca abierta. «¡Imposible! ¡Otra vez!»",
+   "Volvió corriendo a la salida. «¡Ya estoy aquí!», gritó el señor Erizo, asomándose por detrás de su col. Arriba y abajo, arriba y abajo corría Liebre, diez veces enteras, hasta que se dejó caer al suelo, resoplando y jadeando.",
+   "{name} no pudo guardar el secreto ni un momento más. «¡Hay DOS erizos!», se rio. El señor y la señora Erizo se pusieron uno al lado del otro y saludaron con la mano. Liebre parpadeó. Luego empezó a reírse también, con una risa grande y resoplona.",
+   "«Siento haberme reído de tus patas», dijo Liebre. «Patas cortas y cabeza lista son una gran cosa». Luego todos compartieron un pícnic de hojas de col, mientras Liebre descansaba sus patas tan cansadas."
+  ]
+ },
+ "hen": {
+  "title": "{name} y la gallinita roja",
+  "plain": "La gallinita roja",
+  "blurb": "«¡Yo no!», dijeron el Gato, el Perro y el Pato. «¡Yo sí!», dijo nuestro protagonista.",
+  "source": "Adaptación del cuento popular «La gallinita roja» (impreso en la década de 1870), de dominio público.",
+  "pages": [
+   "En una granjita muy ajetreada vivían una Gallinita Roja, un Gato dormilón, un Perro perezoso y un Pato muy ruidoso. {name} también vivía en la granja, y le encantaba ayudar en todo, desde dar de comer a los pollitos hasta contar los huevos.",
+   "Una mañana, la Gallinita Roja encontró unos granos de trigo. «¿Quién me ayuda a sembrar este trigo?», preguntó. «Yo no», bostezó el Gato. «Yo no», suspiró el Perro. «Yo no», graznó el Pato. «¡Yo sí!», dijo {name}.",
+   "Así que {name} y la Gallinita Roja sembraron el trigo en filas ordenaditas. Brilló el sol y cayó la lluvia, y el trigo creció alto y dorado, hasta la nariz de {name}.",
+   "«¿Quién me ayuda a cortar el trigo?», preguntó la Gallinita Roja. «Yo no», dijeron el Gato, el Perro y el Pato, sin abrir siquiera los ojos. «¡Yo sí!», dijo {name}, y allá se fueron al campo.",
+   "«¿Quién me ayuda a llevar el trigo al molino?» «Yo no», dijeron el Gato, el Perro y el Pato. «¡Yo sí!», dijo {name}. Juntos tiraron de un carro que chirriaba hasta el molino de viento, donde molieron el trigo hasta convertirlo en harina blanca y suave.",
+   "«¿Quién me ayuda a hornear el pan?», preguntó la Gallinita Roja. «¡Yo no!», dijeron el Gato, el Perro y el Pato. «¡Yo sí!», dijo {name}. Mezclaron, amasaron y esperaron a que la masa se inflara, grande y redonda.",
+   "Pronto salió del horno una hogaza dorada y calentita. El olor llegó a toda la granja, y de repente el Gato, el Perro y el Pato estaban bien despiertos. «¿Quién me ayuda a comerme el pan?», preguntó la Gallinita Roja.",
+   "«¡Yo!», dijo el Gato. «¡Yo!», dijo el Perro. «¡Yo!», dijo el Pato. La Gallinita Roja negó con la cabeza. «Ustedes no ayudaron a sembrarlo, ni a cortarlo, ni a hornearlo. {name} y yo hicimos todo el trabajo».",
+   "El Gato, el Perro y el Pato se miraron las patas. «La próxima vez ayudaremos», dijeron. {name} sonrió y, de todos modos, les dio un trozo a cada uno. «La próxima vez», dijo {name}, «¡horneamos dos hogazas entre todos!»"
+  ]
+ },
+ "hennypenny": {
+  "title": "{name} y Gallina Fina",
+  "plain": "El cielo se cae",
+  "blurb": "¡El cielo se cae! ¿O no? Solo una persona se para a mirar.",
+  "source": "Adaptación del cuento popular inglés «Henny Penny» (también conocido como «Chicken Little» y, en español, como «Pollito Tito»), de dominio público.",
+  "pages": [
+   "Una mañana, Gallina Fina picoteaba maíz en el corral cuando, ¡TOC! Algo le cayó en la cabeza. «¡Ay, no!», cacareó. «¡El cielo se cae! ¡Tengo que avisar al rey!» {name}, que estaba dando de comer a las gallinas, recogió del suelo algo pequeño y marrón. Pero Gallina Fina ya había salido corriendo.",
+   "Así que {name} corrió tras ella. Pronto se encontraron con Gallo Galo. «¡El cielo se cae!», gritó Gallina Fina. «¡Vamos a avisar al rey!» «¡Entonces yo también voy!», cantó Gallo Galo.",
+   "Luego se encontraron con Pato Zapato y Gansa Mansa, y después llegó Pavo Centavo haciendo gluglú. «¡El cielo se cae!», gritaban todos, y salieron corriendo en una larga fila de aleteos y cacareos, con {name} resoplando al final.",
+   "Junto al camino estaba sentado Zorro Morro, con una sonrisa llena de dientes. «¿Adónde van con tanta prisa?» «¡El cielo se cae y vamos a avisar al rey!» «Ah, yo conozco un atajo», dijo Zorro Morro. «Síganme».",
+   "El atajo llevaba a un agujero oscuro bajo una colina. «Adentro», dijo Zorro Morro, relamiéndose. {name} se detuvo. {name} miró el agujero. Luego {name} miró al zorro. «Un momento», dijo. «Este no es el camino al rey. ¡Esta es tu madriguera!»",
+   "Entonces {name} levantó la cosita marrón del corral. «Y además, el cielo no se cae», dijo. «¡Fue esta bellota! Le cayó en la cabeza a Gallina Fina». Todos miraron la bellota. Luego todos miraron hacia arriba. El cielo estaba exactamente donde siempre.",
+   "«Ah», dijo Gallina Fina. «Uy», dijo Gallo Galo. Y a Zorro Morro la cara se le puso más roja que el pelo. «Vaya», refunfuñó, «adiós a mi cena». Y se metió en su madriguera con la barriga vacía. No se comió a nadie, ni una sola pluma.",
+   "«Vamos a ver al rey de todos modos», dijo {name}, «y a contarle una historia muy graciosa». Y eso hicieron. El rey se rio tanto que se le tambaleó la corona. «¡El cielo se cae!», se carcajeó. «¡Jo, jo! ¡Qué buena!»",
+   "El rey plantó la bellota en su jardín, y Gallina Fina la regó todos los días hasta que se convirtió en un roble grandísimo. Y cada vez que caía una bellota, ¡TOC!, Gallina Fina decía simplemente: «Ah, una bellota», y seguía picoteando."
+  ]
+ },
+ "hubbard": {
+  "title": "{name} y el perro listo de la vieja Madre Hubbard",
+  "plain": "La vieja Madre Hubbard",
+  "blurb": "Cada vez que vuelven a casa, el perro listo está haciendo algo más disparatado.",
+  "source": "Adaptación de la canción infantil «Las cómicas aventuras de la vieja Madre Hubbard y su perro» de Sarah Catherine Martin (1805), de dominio público.",
+  "pages": [
+   "La vieja Madre Hubbard vivía en una casita torcida con su perro listo, Bizcocho. Una mañana, {name} fue de visita, y Bizcocho movió la cola tan rápido que hizo una brisa. La Madre Hubbard le dio a {name} un abrazo enorme y apretado.",
+   "«El pobre Bizcocho tiene hambre», dijo la Madre Hubbard. Fue a la alacena a buscarle un hueso. Pero al abrirla, ¡la alacena estaba vacía! Ni un hueso, ni una miga, ni una sola galleta.",
+   "«No te preocupes», dijo {name}. «Te acompaño a las tiendas». Así que fueron a la panadería a comprar pan. Cuando volvieron, ¡Bizcocho estaba sentado en el sillón, leyendo un libro!",
+   "Luego fueron al mercado a comprar fruta. Cuando volvieron, ¡Bizcocho estaba tocando la trompeta! ¡Tu-tu-tu-TUUU! {name} se tapó los oídos entre risitas.",
+   "Después fueron a la lechería a comprar leche. Cuando volvieron, Bizcocho le estaba sirviendo té al gato, muy educado. «¿Uno o dos terrones?», parecía decir. El gato estaba de lo más contento.",
+   "Luego fueron a la carnicería por un buen hueso con carne. Cuando volvieron, ¡Bizcocho estaba dando vueltas por el jardín montado en una cabra! «¡Arre, arre!», se rio {name}, y corrió a su lado.",
+   "«¡Ay, este perro!», dijo la Madre Hubbard, riéndose y negando con la cabeza. {name} dio palmas siguiendo el ritmo, y Bizcocho se bajó de la cabra de un salto y bailó una jiga sobre las patas traseras, moviendo las orejas.",
+   "Por fin, la Madre Hubbard puso el hueso grande en el cuenco de Bizcocho, y {name} guardó el pan, la fruta y la leche en la alacena. La alacena ya no estaba vacía. Ñam, ñam, hacía Bizcocho, y pum, pum, hacía su cola.",
+   "Entonces la Madre Hubbard hizo una reverencia, y {name} hizo otra. «Gracias por tu ayuda», dijo la buena señora. Y el perro listo se puso de pie, hizo una reverencia también y dijo: «¡Guau, guau!»"
+  ]
+ },
+ "jingle": {
+  "title": "{name} y el reno que perdió su tintineo",
+  "plain": "El reno que perdió su tintineo",
+  "blurb": "¡Clonc! La campanita de un reno joven se ha quedado muda justo la noche en que vuela con Papá Noel.",
+  "source": "Un cuento totalmente nuevo, escrito para Little Hero App.",
+  "pages": [
+   "Una tarde de nieve, {name} paseaba por el bosque cuando un reno joven con las patas temblonas salió trotando de entre los árboles. Del cuello le colgaba una campanita brillante. La sacudió. Clonc. Solo clonc. Nada de tilín.",
+   "«Soy Ramito», dijo el reno, y le tembló el labio. «Esta noche tiro del trineo de Papá Noel por primera vez. ¡Pero mi campanita ha perdido su tintineo! Las campanitas de los renos tienen que tintinear, para que todos sepan que llega Papá Noel».",
+   "«No te preocupes», dijo {name}. «Lo buscaremos juntos. ¿Dónde lo oíste por última vez?» Ramito pensó mucho. «¡En el estanque helado!» Así que corrieron al estanque y escucharon. Cric, hacía el hielo. Uuuh, hacía el viento. Pero ni un tilín.",
+   "«A lo mejor en la colina grande», dijo Ramito. Subieron hasta lo más alto, y {name} le enseñó a Ramito a bajar deslizándose sobre la barriga. ¡Yupiii! Ramito se rio tanto que se le movieron las astas. Pero su campanita seguía haciendo clonc.",
+   "{name} se sentó en la nieve a pensar. Luego tomó la campanita y miró dentro. ¡Estaba llenita de nieve! «Ramito», dijo {name}, «¿hoy te caíste en un montón de nieve?» A Ramito se le pusieron las mejillas rosadas. «Estaba practicando el vuelo», dijo. «Me estrellé».",
+   "{name} se quitó los mitones y sostuvo la campanita fría entre sus manos calentitas. Le echó el aliento con suavidad, jaaa, jaaa, jaaa, como cuando te calientas los dedos en una mañana helada. Plic, hizo la nieve. Plic, plic, plic.",
+   "«¡Ahora sacúdela!», dijo {name}. Ramito sacudió la cabeza, y la campanita sonó fuerte y clara. ¡Tilín, tilín, tilín! Ramito estaba tan contento que dio un salto en el aire, y por un momento sus cuatro pezuñas se despegaron del suelo.",
+   "Esa noche, {name} pegó la nariz a la ventana. Por delante de la luna pasó volando el trineo de Papá Noel, y en primera fila, más orgulloso que nadie, iba un renito con una campanita brillante. Tilín, tilín, tilín, de un lado a otro del cielo.",
+   "La mañana de Navidad, {name} encontró huellas de pezuñas en la nieve y una notita: «Gracias por encontrar mi tintineo. Con cariño, Ramito». {name} sonrió. A veces, lo que hemos perdido no está perdido de verdad. Solo necesita a alguien que le dé un poco de calor."
+  ]
+ },
+ "kitehigh": {
+  "title": "{name} y la cometa que quería volar más alto",
+  "plain": "La cometa que quería volar más alto",
+  "blurb": "Una cometa roja quiere volar más alto que los pájaros. ¿Para qué sirve de verdad el hilo?",
+  "source": "Un cuento totalmente nuevo, escrito para Little Hero App.",
+  "pages": [
+   "Una mañana de primavera con mucho viento, {name} recibió una cometa roja nuevecita, con una cola larga y tres lazos de colores vivos. En cuanto la cometa vio a los pájaros planeando en el cielo, hizo un pequeño frufrú. «Algún día», dijo, «¡volaré más alto que todos los pájaros!»",
+   "{name} llevó la cometa a lo alto de la colina verde. La levantó bien alto y corrió tan rápido como pudo. La cometa se elevó, se tambaleó y cayó en la hierba. ¡Plaf! «¡Otra vez!», dijo la cometa. Así que {name} volvió a correr.",
+   "Esta vez una buena brisa atrapó la cometa, y arriba se fue, por encima de los arbustos, por encima de los árboles, hasta el cielo azul y brillante. {name} fue soltando más y más hilo. «¡Más alto!», gritaba la cometa. «¡Más alto, más alto!»",
+   "Pasó volando una bandada de pájaros. «¡Hola, cometa!», trinaron. «¿Por qué tienes tanta prisa?» «Quiero llegar más alto que nadie», dijo la cometa, tirando de su hilo. «¡Más alto que ustedes, más alto que las nubes!»",
+   "Entonces llegó soplando por la colina una gran ráfaga de viento. La cometa tiraba y tiraba. «¡Suelta mi hilo!», gritó. «¡Así podré volar todo lo alto que quiera!» {name} lo sujetó con fuerza. «Una cometa necesita su hilo», dijo. «Te ayuda a volar».",
+   "Pero el viento tiró más fuerte, y el hilo se le escapó a {name} de entre los dedos. ¡Fuuush! La cometa salió disparada, libre por fin. Luego empezó a girar. Se tambaleó, dio vueltas y vueltas y cayó, abajo, abajo, abajo, justo entre las ramas de un viejo roble.",
+   "{name} corrió hasta el árbol. La cometa estaba atascada, con los lazos todos enredados. «Lo siento», susurró. «Sin mi hilo, no podía volar nada». El abuelo sujetó bien la escalera, y {name} subió con cuidado y liberó la cometa.",
+   "{name} volvió a atar el hilo con un buen nudo doble. El viento levantó la cometa, y esta vez voló firme y fuerte, más alto que nunca, con los pájaros planeando a su lado. «No estamos compitiendo», dijo la cometa. «Estamos volando juntos».",
+   "Cuando se puso el sol, {name} volvió a casa con la cometa bien sujeta bajo el brazo. «¿Sabes?», dijo la cometa medio dormida, «el hilo no me sujeta hacia abajo. Me sostiene hacia arriba». {name} sonrió, porque sabía que eso también es verdad para las personas."
+  ]
+ },
+ "lazyjack": {
+  "title": "{name} y Juan el Perezoso",
+  "plain": "Juan el Perezoso",
+  "blurb": "Juan siempre lleva las cosas de la manera equivocada. ¿Y si eso es justo lo que alguien necesita?",
+  "source": "Adaptación del cuento popular inglés «Lazy Jack» (Juan el Perezoso), de los English Fairy Tales de Joseph Jacobs (1890), de dominio público.",
+  "pages": [
+   "Juan vivía al final de la calle de {name}. Era bueno y alegre, pero, ¡ay, qué perezoso era! Se pasaba el día entero tumbado al sol. «Vamos, Juan», dijo {name}. «Busquemos trabajo. Yo te ayudo».",
+   "El lunes ayudaron a un granjero, y él le dio a Juan una moneda reluciente. De camino a casa, Juan la lanzó al aire y... ¡plic! Se cayó al arroyo. «La próxima vez», dijo {name}, «guárdala en el bolsillo».",
+   "El martes ayudaron a la lechera, y ella le dio a Juan una jarra de leche. Juan se acordó del consejo. ¡Y se echó la leche directamente en el bolsillo! Gota, gota, gota, durante todo el camino. «La próxima vez», dijo {name} entre risitas, «¡llévala sobre la cabeza!»",
+   "El miércoles, el quesero le dio a Juan un queso grande y blando. Juan se lo puso sobre la cabeza, tal como había dicho {name}. Pero el sol calentaba, y el queso se derritió por su pelo y se le metió en las orejas. «La próxima vez», dijo {name}, «llévalo con cuidado en las manos».",
+   "El jueves, el panadero le dio a Juan un gato. Juan lo llevó con cuidado en las manos, pero el gato se retorció, le hizo cosquillas y se escapó de un salto. «La próxima vez», dijo {name}, «átale un cordel y llévalo tirando».",
+   "El viernes, la cocinera le dio a Juan una gran hogaza redonda de pan. Juan le ató un cordel y la arrastró hasta casa por el barro. ¡Bum, bum, chof! «Ay, Juan», suspiró {name}. «La próxima vez, llévala sobre los hombros».",
+   "El sábado, un granjero le dio a Juan un burro. Así que Juan se agachó, se subió el burro a los hombros con un gran esfuerzo y se fue tambaleándose por el camino, con {name} sujetándole la cola al burro. «¡Iii-aaa!», dijo el burro.",
+   "Resulta que en la casa grande junto al camino vivía una muchacha que nunca se había reído, ni una sola vez. Pero cuando se asomó por la valla del jardín y vio a Juan cargando con un burro, ¡se rio y se rio hasta que le dio hipo!",
+   "Su padre estaba tan contento que organizó una gran fiesta. La muchacha, Juan y {name} bailaron hasta que salieron las estrellas, y el burro bailó también. Y desde entonces, cada vez que alguien necesitaba que le levantaran el ánimo, Juan y {name} sabían exactamente qué hacer."
+  ]
+ },
+ "lion": {
+  "title": "{name}, el león y el ratón",
+  "plain": "El león y el ratón",
+  "blurb": "Un rugido poderoso, un chillido diminuto y una promesa cumplida.",
+  "source": "Adaptación de la fábula de Esopo «El león y el ratón», de dominio público.",
+  "pages": [
+   "Muy lejos, donde la hierba crecía alta y dorada, {name} salió a pasear bajo el sol calentito. Debajo de un árbol de copa plana estaba tumbado un León enorme, profundamente dormido, roncando tan fuerte que temblaban las hojas de encima.",
+   "Una Ratoncita gris y diminuta llegó corriendo entre la hierba. Tenía tanta prisa que subió corriendo por la cola del León, ¡le cruzó el lomo y le pasó por la nariz! El León se despertó con un resoplido y la atrapó bajo una de sus enormes zarpas.",
+   "«¡Por favor, suéltame!», chilló la Ratoncita. «Si lo haces, algún día te ayudaré». El León soltó una risa retumbante. «¿Tú? ¿Ayudarme a MÍ?» {name} se arrodilló junto a ellos. «Sé bueno, León», dijo con suavidad. Así que el León levantó la zarpa, y la Ratoncita se escabulló.",
+   "A la mañana siguiente, {name} oyó un RUGIDO tremendo. Corrió entre la hierba y encontró al León enredado en una vieja red de cuerda que alguien había dejado allí. Cuanto más se retorcía, más se apretaba.",
+   "{name} tiró de los nudos con todas sus fuerzas, pero estaban demasiado apretados. «No te preocupes, León», dijo. «Encontraremos la manera». El León soltó un rugidito triste y apoyó la cabeza en las zarpas.",
+   "Justo entonces, una vocecita gritó: «¡Yo puedo ayudar!» Era la Ratoncita gris y diminuta. Se subió a la red, miró la cuerda gruesa y empezó a roerla con sus dientecitos afilados. Ñic, ñic, ñic.",
+   "Tris, hizo una cuerda. Tras, hizo otra. {name} sujetaba la red abierta mientras la Ratoncita roía y roía. Y entonces, con un último ñic, la red cayó. El León sacudió su gran melena dorada. ¡Era libre!",
+   "«Gracias, amiguita», dijo el León, inclinando la cabeza hasta que su nariz tocó la nariz de la Ratoncita. «Me reí de ti, y me equivoqué». La Ratoncita sonrió. «Hasta el amigo más pequeño puede ser la ayuda más grande», dijo.",
+   "Desde aquel día, los tres fueron los mejores amigos. El León llevaba a {name} a cuestas por la hierba dorada, la Ratoncita se sentaba en su suave melena como una reina, y cada tarde veían juntos ponerse el sol."
+  ]
+ }
+}

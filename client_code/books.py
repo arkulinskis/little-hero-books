@@ -63,7 +63,7 @@ def hero_choices(lib):
     d = load_draft()
     if d and d.get("look") and not d.get("id"):
         name = (d.get("name") or "").strip()
-        out.append({"ref": "draft", "hero": {"name": name or "Your hero", "pronoun": d.get("pronoun") or "they", "look": d["look"]},
+        out.append({"ref": "draft", "hero": {"name": name or state.t("Your hero"), "pronoun": d.get("pronoun") or "they", "look": d["look"]},
                     "label": name or "Your draft", "note": "not saved", "own": False})
     for h in lib.get("examples") or []:
         out.append({"ref": h["id"], "hero": h, "label": h["name"], "note": "example", "own": False})
@@ -71,9 +71,10 @@ def hero_choices(lib):
     return out
 
 
-def make_book(story, heroes, hero_id=None, then="book"):
+def make_book(story, heroes, hero_id=None, then="book", look3d=True):
     """"Make this book": needs an account and one of your own heroes. Opens the MakeBook dialog; on success opens the
-    book (then="cartoon": its cartoon, from the Cartoons page)."""
+    book (then="cartoon": its cartoon, from the Cartoons page). look3d=False: the new book is drawn flat (the look
+    chosen in the preview)."""
     if not state.me():
         router.remember_after("#cartoons" if then == "cartoon" else "#library")
         state.toast("Make a free account to keep books on your shelf.")
@@ -87,6 +88,8 @@ def make_book(story, heroes, hero_id=None, then="book"):
     from .Dialogs.MakeBook import MakeBook
     made = alert(MakeBook(story=story, heroes=heroes, hero_id=hero_id), buttons=[], large=False, role="lh-dialog")
     if made:
+        if look3d is False and not made["existed"]:
+            state.call_quiet("set_book_look", made["id"], False)
         if then == "cartoon":
             state.toast("That book was already on your shelf: here is its cartoon!" if made["existed"]
                         else "Your cartoon is ready! It’s on your shelf as a book too.", "ok")

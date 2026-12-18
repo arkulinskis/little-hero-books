@@ -1,0 +1,35 @@
+{
+ "key": "dragoncake",
+ "order": 56,
+ "title": "{name} and the Dragon’s Birthday Cake",
+ "plain": "The Dragon’s Birthday Cake",
+ "source": "A brand-new story, written for Little Hero App.",
+ "blurb": "A little dragon wants to bake a cake, but his fire is far too big!",
+ "color": "#ff8a5c",
+ "original": true,
+ "pages": [
+  "In a little town at the foot of the mountain lived a small, friendly dragon called Ember. One morning {name} heard him calling from his window. “Help, please! It’s Granny Dragon’s birthday, and I want to bake her a cake. But I always burn it!”",
+  "So {name} tied on an apron, and they got to work. {name} cracked the eggs, and Ember stirred the flour with his tail. Then Ember lit the oven with one great big ROAR! Whoosh! The flames leapt right out of the oven door.",
+  "Out came a cake as black as coal. “Oh no,” said Ember. They tried again. This time Ember roared a little less, but the second cake still came out crispy, crunchy and smoky. “Cough, cough!” said {name}, waving away the smoke.",
+  "Ember sat down on the kitchen floor with a sad little sniff. “My fire is just too big,” he said. “I don’t know how to be gentle.” {name} sat down next to him. “Gentle is something you can practise,” {he} said. “I’ll show you.”",
+  "“Let’s pretend to blow bubbles,” said {name}. “Slow and soft, like this.” {He} blew a long, gentle breath. Ooooh. Ember tried. WHOOSH! Out came a flame so big that it toasted a tea towel. “Oops,” said Ember. “Again,” said {name} kindly. “Slower. Softer.”",
+  "Ember breathed in slowly. Then he let out the softest, slowest breath he had ever made. Out came a tiny flame, no bigger than a candle’s. It flickered and danced, warm and golden. “You did it!” cried {name}, and Ember beamed.",
+  "They mixed a brand-new cake. This time Ember warmed the oven with his tiny, gentle flame, and {name} counted slowly while it baked. The kitchen filled with a sweet vanilla smell, and out came a golden, puffy, perfect cake.",
+  "{name} spread pink icing on top and put a cherry right in the middle. Then Ember lit the birthday candle with the gentlest puff in the world. It was the most beautiful cake {name} had ever seen.",
+  "At the party, everybody sang “Happy Birthday”. Granny Dragon took a big breath to blow out the candle, and ROAR! The candle went out, the bunting flapped, and everyone’s hair stood on end. Everyone laughed. “Ember,” said Granny Dragon, “you’ll have to teach me gentle too!”"
+ ],
+ "scenes": {
+  "cover": [["kitchen", {}], ["oven", 120, 640, 0.6, {"lit": true}], ["table", 480, 690, 320], ["cake", 480, 572, 0.9], ["candle", 480, 480, 0.4], ["dragon", 780, 690, 0.62, {"c": "#FF8A5C", "mood": "laugh", "flip": true}], ["sparkles", 480, 450, 110, 7, 401], ["hero", {"x": 270, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["dragonTown", {}], ["dragon", 690, 690, 0.6, {"c": "#FF8A5C", "mood": "sad", "flip": true}], ["speech", 640, 160, 320, 64, "Help, please!", 680], ["hero", {"x": 340, "y": 690, "s": 0.92, "pose": "wave", "mood": "happy"}]],
+   [["kitchen", {}], ["oven", 800, 650, 0.8, {"lit": true}], ["flame", 800, 600, 1.6], ["table", 380, 690, 300], ["bowl", 380, 572, 1, "#4EA8F5", {"spoon": true}], ["dragon", 590, 690, 0.55, {"c": "#FF8A5C", "mood": "puff"}], ["txt", 740, 250, 64, "ROAR!", "#FFC93C", -8], ["hero", {"x": 200, "y": 690, "s": 0.9, "pose": "hold", "mood": "wow"}]],
+   [["kitchen", {}], ["oven", 840, 650, 0.7, {}], ["table", 480, 690, 340], ["loaf", 480, 572, 0.9], ["cloud", 400, 470, 1, "#8F8AA3"], ["cloud", 470, 400, 0.7, "#A9A2C0"], ["dragon", 720, 690, 0.55, {"c": "#FF8A5C", "mood": "sad", "flip": true}], ["txt", 470, 300, 42, "Cough, cough!", "#FFFFFF", -6], ["hero", {"x": 240, "y": 690, "s": 0.9, "pose": "shrug", "mood": "oops"}]],
+   [["kitchen", {}], ["oven", 860, 650, 0.7, {}], ["table", 180, 690, 240], ["loaf", 180, 572, 0.7], ["dragon", 620, 690, 0.58, {"c": "#FF8A5C", "mood": "sad", "flip": true}], ["txt", 640, 330, 32, "sniff…", "#FFFFFF", 6], ["hearts", 500, 330, 2], ["hero", {"x": 420, "y": 690, "s": 0.9, "pose": "hold", "mood": "calm"}]],
+   [["kitchen", {}], ["oven", 120, 650, 0.6, {}], ["dragon", 600, 690, 0.58, {"c": "#FF8A5C", "mood": "puff"}], ["flame", 720, 590, 1.8], ["txt", 790, 300, 56, "WHOOSH!", "#FFC93C", -8], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "shrug", "mood": "oops"}]],
+   [["kitchen", {}], ["oven", 120, 650, 0.6, {}], ["dragon", 600, 690, 0.58, {"c": "#FF8A5C", "mood": "laugh"}], ["flame", 700, 570, 0.4], ["sparkles", 700, 545, 60, 6, 403], ["txt", 600, 230, 48, "You did it!", "#FFC93C", -6], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["kitchen", {}], ["oven", 800, 650, 0.8, {"lit": true}], ["table", 450, 690, 320], ["loaf", 450, 572, 0.9], ["sparkles", 450, 480, 90, 6, 405], ["dragon", 640, 690, 0.5, {"c": "#FF8A5C", "mood": "calm"}], ["txt", 460, 300, 40, "One, two, three…", "#FFFFFF", -5], ["hero", {"x": 230, "y": 690, "s": 0.9, "pose": "hold", "mood": "happy"}]],
+   [["kitchen", {}], ["table", 460, 690, 360], ["cake", 460, 572, 1], ["candle", 460, 470, 0.4], ["sparkles", 460, 420, 70, 5, 407], ["dragon", 720, 690, 0.58, {"c": "#FF8A5C", "mood": "calm", "flip": true}], ["hearts", 460, 300, 3], ["hero", {"x": 230, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+   [["dragonTown", {"lit": true, "sky": "#FFC08A"}], ["bunting", 330, 0, 1000], ["leaves", 12, 409], ["table", 580, 690, 240], ["cake", 580, 572, 0.75], ["dragon", 790, 690, 0.72, {"c": "#8A6BD8", "mood": "puff", "flip": true}], ["fox", 200, 690, 0.45, {}], ["cat", 70, 690, 0.45, {}], ["dragon", 940, 690, 0.42, {"c": "#FF8A5C", "mood": "laugh", "flip": true}], ["txt", 600, 220, 60, "ROAR!", "#FFC93C", -6], ["hero", {"x": 390, "y": 700, "s": 0.88, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

@@ -4,6 +4,7 @@ Each returns {"ok": True, "message"?} or {"ok": False, "error": "..."} for the e
 account exists ...), so the Auth page can show them next to the form. On success the signed-in person is stored in
 state and the Privacy & Terms kit is told.
 """
+import anvil.js
 import anvil.server
 import anvil.users
 
@@ -33,7 +34,7 @@ def _problem(e):
 def _signed_in(name=""):
     if name:
         anvil.server.call("update_profile", name)
-    state.set_me(anvil.server.call("get_me"))
+    state.set_me(anvil.server.call("get_me", anvil.js.window.LH.lang or "en"))
     legal.refresh_soon()  # records the sign-up tick box, or reminds people to review new terms
     return {"ok": True}
 

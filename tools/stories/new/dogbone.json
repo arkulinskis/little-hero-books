@@ -1,0 +1,34 @@
+{
+ "key": "dogbone",
+ "order": 13,
+ "title": "{name} and the Dog Who Wanted Two",
+ "plain": "The Dog and His Reflection",
+ "source": "Retold from Aesop’s fable “The Dog and His Reflection” (also called “The Dog and the Shadow”), in the public domain.",
+ "blurb": "One warm bun, one sparkly stream, and a puppy who wanted more.",
+ "color": "#d09a5c",
+ "pages": [
+  "Every morning, {name} walked to the bakery with {his} little dog, Biscuit. Biscuit had a waggly tail, floppy ears and a very, very big appetite.",
+  "The kind Baker leaned over her counter. “Here you are, Biscuit,” she said, and she gave him a warm, crusty bun. Biscuit’s tail wagged so fast it was nearly a blur. “Say thank you!” laughed {name}.",
+  "Biscuit trotted proudly home with the bun in his mouth, and {name} skipped along beside him. Their way home went over a little wooden bridge across a sparkly stream.",
+  "Halfway across, Biscuit stopped and peered down into the water. There, looking right back up at him, was another little dog. And that dog had a bun too! It looked even bigger than Biscuit’s.",
+  "“Grrr,” thought Biscuit. “I want THAT bun as well!” {name} saw his ears prick up and his eyes go wide. “Biscuit,” {he} said, “wait. I don’t think that’s really…”",
+  "But it was too late. Biscuit opened his mouth to give a big, bossy WOOF! And his own warm bun tumbled out, fell through the air, and landed in the stream with a SPLOSH.",
+  "The bun bobbed away down the stream. And the other dog in the water? He had vanished too, in a swirl of ripples. Biscuit’s ears drooped. He looked up at {name} with very sad eyes.",
+  "{name} knelt down and stroked his head. “That other dog was you, silly,” {he} said gently. “It was your own reflection, like in a mirror. You already had a lovely bun, and you wanted two.”",
+  "Back at home, {name} broke {his} own bun in half and shared it with Biscuit. Biscuit gobbled it up and licked {name}’s nose. Half a bun with a best friend, they both decided, was better than any bun in the world."
+ ],
+ "scenes": {
+  "cover": [["goatRiver", {}], ["dog", 560, 690, 0.65, {"swim": true}], ["loaf", 560, 622, 0.5], ["dog", 560, 418, 0.7, {"tongue": false}], ["loaf", 560, 336, 0.45], ["hero", {"x": 400, "y": 440, "s": 0.75, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["town", {}], ["dog", 620, 690, 0.75, {}], ["hearts", 620, 420, 1], ["hero", {"x": 400, "y": 690, "s": 0.9, "pose": "walk", "mood": "happy"}]],
+   [["town", {"sun": false}], ["table", 760, 690, 300, "#C98B4E"], ["per", "mum", 800, 560, 0.7, {"pose": "hold", "mood": "laugh", "flip": true}], ["table", 760, 690, 300, "#C98B4E"], ["loaf", 700, 572, 0.6], ["loaf", 820, 572, 0.6], ["dog", 520, 690, 0.75, {}], ["loaf", 520, 610, 0.4], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["sky"], ["sun", 860, 100, 44], ["cloud", 140, 90, 0.8], ["hills", "#7CCB6E", "#8ED37A", -20], ["riverBand", 600, 660], ["ground", 680, "#8ED37A"], ["dog", 560, 690, 0.7, {"tongue": false}], ["loaf", 560, 618, 0.4], ["flowers", 6, 640, 700, 71], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "walk", "mood": "laugh"}]],
+   [["goatRiver", {}], ["dog", 560, 690, 0.65, {"swim": true}], ["loaf", 560, 622, 0.5], ["dog", 560, 418, 0.7, {"tongue": false}], ["loaf", 560, 336, 0.45], ["txt", 760, 600, 40, "?!", "#FFFFFF"], ["hero", {"x": 400, "y": 440, "s": 0.75, "pose": "point", "mood": "wow"}]],
+   [["goatRiver", {}], ["dog", 580, 690, 0.65, {"swim": true}], ["loaf", 580, 622, 0.5], ["dog", 580, 420, 0.7, {"tongue": false}], ["loaf", 580, 336, 0.45], ["thought", 760, 180, {"$": [["loaf", 700, 220, 0.5], ["loaf", 820, 220, 0.5]]}], ["hero", {"x": 400, "y": 440, "s": 0.75, "pose": "reach", "mood": "oops"}]],
+   [["goatRiver", {}], ["dog", 560, 418, 0.7, {}], ["loaf", 560, 540, 0.45], ["splash", 560, 650, 1], ["txt", 760, 260, 54, "WOOF!", "#FFC93C", 6], ["txt", 640, 600, 40, "SPLOSH!", "#FFFFFF", -6], ["hero", {"x": 400, "y": 440, "s": 0.75, "pose": "shrug", "mood": "wow"}]],
+   [["goatRiver", {}], ["waves", 440, 640, 600, 690, 6, 13], ["loaf", 520, 668, 0.45], ["dog", 580, 420, 0.7, {"mood": "sleep", "tongue": false}], ["hero", {"x": 400, "y": 440, "s": 0.75, "pose": "shrug", "mood": "sad"}]],
+   [["meadow", {"sd": 73}], ["riverBand", 560, 620], ["mirror", 820, 690, 0.8], ["dog", 600, 690, 0.75, {"tongue": false}], ["hero", {"x": 400, "y": 690, "s": 0.9, "pose": "hold", "mood": "calm"}]],
+   [["room", {"wall": "#FFF0DA", "floor": "#D9A26C", "window": [700, 90, 170, 140], "picture": [120, 100]}], ["table", 520, 690, 360, "#C98B4E"], ["loaf", 460, 572, 0.5], ["loaf", 580, 572, 0.5], ["dog", 700, 690, 0.75, {}], ["hearts", 600, 260, 3], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

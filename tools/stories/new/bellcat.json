@@ -1,0 +1,34 @@
+{
+ "key": "bellcat",
+ "order": 15,
+ "title": "{name} and the Bell for the Cat",
+ "plain": "Belling the Cat",
+ "source": "Retold from Aesop’s fable “Belling the Cat”, in the public domain.",
+ "blurb": "A clever plan, a jingly bell, and the one brave friend who makes it happen.",
+ "color": "#ff8fb8",
+ "pages": [
+  "In a cosy farmhouse kitchen, behind a little hole in the wall, lived a big family of mice. {name} visited them every day with a crumb of cheese, and the mice always squeaked hello.",
+  "But the mice had a problem, and its name was Ginger. Ginger the cat loved to creep up on tiptoe and pounce, just for fun. Pounce! Squeak! Every time, the mice nearly jumped out of their whiskers.",
+  "So the mice held a big meeting under the kitchen table. “What shall we do about Ginger?” asked Grandpa Mouse. Everybody talked at once. {name} sat cross-legged on the floor to listen.",
+  "Then the youngest mouse climbed up on a block of cheese. “I know! Let’s tie a bell around Ginger’s neck. Then we will hear her coming, jingle jingle, and we will never get a fright again!”",
+  "“Hooray!” cheered the mice. “What a clever idea!” Then Grandpa Mouse asked, “But who will tie the bell on the cat?” Suddenly the kitchen went very, very quiet. Nobody said a single squeak.",
+  "{name} stood up. “I will,” {he} said. The mice gasped. {name} found a soft pink ribbon and threaded the little silver bell onto it. Then {he} tiptoed off to find Ginger.",
+  "Ginger was curled up asleep by the warm stove. {name} knelt down and gave her a gentle scratch under the chin. Ginger opened one eye and purred like a little engine. “Would you like a present?” whispered {name}.",
+  "{name} tied the ribbon in a pretty bow. Ginger stood up, shook her head, and jingle, jingle! She loved the sound so much that she pranced all round the kitchen to hear it again.",
+  "Now the mice always heard Ginger coming, and pouncing turned into a jingly game of chase. “A good idea is a fine thing,” said Grandpa Mouse, “but it takes someone brave and kind to make it happen.” And everybody looked at {name}."
+ ],
+ "scenes": {
+  "cover": [["kitchen", {}], ["mouseHole", 120, 520, 1.96], ["cat", 720, 690, 1.25, {"flip": true}], ["bell", 720, 590, 0.45], ["mouse", 480, 690, 1.28, {"bow": true}], ["mouse", 560, 690, 1.12, {"flip": true}], ["sparkles", 690, 560, 60, 5, 17], ["hero", {"x": 300, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["kitchen", {}], ["mouseHole", 640, 520, 2.24], ["mouse", 560, 640, 1.12, {"bow": true}], ["mouse", 640, 650, 1.2, {}], ["mouse", 720, 640, 1.04, {"flip": true}], ["cheese", 520, 690, 1.2], ["txt", 640, 380, 40, "squeak!", "#FFFFFF", -4], ["hero", {"x": 320, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy"}]],
+   [["kitchen", {}], ["mouseHole", 120, 520, 1.96], ["cat", 760, 690, 1.25, {"flip": true}], ["mouse", 540, 600, 1.12, {"bow": true}], ["mouse", 600, 640, 1.04, {"flip": true}], ["txt", 640, 330, 52, "POUNCE!", "#FFC93C", -6], ["txt", 520, 480, 34, "squeak!", "#FFFFFF", 6], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "shrug", "mood": "wow"}]],
+   [["kitchen", {}], ["table", 640, 690, 500, "#C98B4E"], ["mouse", 520, 690, 1.12, {"bow": true}], ["mouse", 600, 680, 1.04, {"flip": true}], ["mouse", 680, 690, 1.12, {}], ["mouse", 760, 685, 1.28, {"spoon": true, "flip": true}], ["txt", 640, 260, 40, "squeak squeak!", "#FFFFFF", -4], ["hero", {"x": 250, "y": 690, "s": 0.85, "pose": "sit", "mood": "calm"}]],
+   [["kitchen", {}], ["table", 640, 690, 500, "#C98B4E"], ["cheese", 620, 690, 1.65], ["mouse", 620, 655, 1.12, {"bow": true}], ["mouse", 500, 690, 1.04, {}], ["mouse", 760, 690, 1.04, {"flip": true}], ["thought", 680, 200, {"$": [["cat", 640, 250, 0.45, {}], ["bell", 680, 200, 0.4]]}], ["hero", {"x": 250, "y": 690, "s": 0.85, "pose": "sit", "mood": "wow"}]],
+   [["kitchen", {}], ["table", 640, 690, 500, "#C98B4E"], ["mouse", 500, 690, 1.04, {}], ["mouse", 580, 680, 1.04, {"flip": true}], ["mouse", 680, 690, 1.04, {"bow": true}], ["mouse", 770, 685, 1.28, {"spoon": true, "flip": true}], ["txt", 640, 260, 54, "…?", "#FFFFFF"], ["hero", {"x": 250, "y": 690, "s": 0.85, "pose": "sit", "mood": "oops"}]],
+   [["kitchen", {}], ["mouse", 600, 690, 1.04, {"flip": true}], ["mouse", 680, 690, 1.04, {"bow": true, "flip": true}], ["mouse", 760, 690, 1.28, {"spoon": true, "flip": true}], ["bell", 470, 500, 0.9], ["sparkles", 470, 480, 50, 4, 9], ["txt", 680, 300, 48, "I will!", "#FFC93C", -6], ["hero", {"x": 330, "y": 690, "s": 0.92, "pose": "hold", "mood": "happy"}]],
+   [["kitchen", {}], ["oven", 760, 690, 1, {"lit": true}], ["cat", 560, 690, 1.2, {"mood": "sleep"}], ["txt", 560, 470, 38, "purr…", "#FFFFFF", -4], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "reach", "mood": "calm"}]],
+   [["kitchen", {}], ["oven", 860, 690, 0.9, {"lit": true}], ["cat", 600, 690, 1.25, {"flip": true}], ["bell", 600, 590, 0.45], ["txt", 600, 360, 46, "jingle jingle!", "#FFC93C", 6], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["kitchen", {}], ["mouseHole", 120, 520, 1.96], ["cat", 820, 690, 1.25, {"flip": true}], ["bell", 820, 590, 0.45], ["mouse", 560, 690, 1.12, {"bow": true}], ["mouse", 640, 680, 1.04, {}], ["mouse", 700, 690, 1.12, {"flip": true}], ["hearts", 620, 330, 3], ["hero", {"x": 350, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "key": "frogjump",
+ "order": 57,
+ "title": "{name} and the Littlest Frog’s Big Jump",
+ "plain": "The Littlest Frog’s Big Jump",
+ "source": "A brand-new story, written for Little Hero App.",
+ "blurb": "The littlest frog in the pond has the biggest jump to make. Time to practise!",
+ "color": "#59b45e",
+ "original": true,
+ "pages": [
+  "Every summer evening, all the frogs in the pond hopped across the lily pads to the Singing Stone in the middle, to sing their evening song. Boing, boing, boing! But the littlest frog, Tiddle, stayed behind on the bank. {name} saw him sitting there all alone.",
+  "“Why aren’t you going?” asked {name}. Tiddle sighed. “My legs are too short. The last jump to the Singing Stone is the biggest jump in the whole pond. I’ll never make it.” {name} thought for a moment. “Let’s practise,” {he} said. “Together.”",
+  "First they practised little jumps on the grass, from one daisy to the next. Hop! Hop! Hop! {name} jumped too, and they both landed in a giggly heap. “That was fun!” said Tiddle. “Again!”",
+  "Next they tried jumping over a puddle. Tiddle jumped and, splash! He landed right in the middle. He sat there dripping. “Falling in is part of learning,” said {name}, and {he} jumped in too. SPLOSH! Now they were both wet, and both laughing.",
+  "“Here is my secret,” said {name}. “Bend your knees down low. Swing your arms back. Then one, two, three, JUMP!” Tiddle crouched down very low, wiggled his bottom, and BOING! He jumped further than he ever had before.",
+  "Every day that week they practised. {name} put a little stone where Tiddle landed, and every day the stones were further and further away. Tiddle’s legs grew stronger, and his jumps grew bigger.",
+  "On Saturday evening, Tiddle hopped from lily pad to lily pad until he came to the very last one. The Singing Stone looked very far away. His knees wobbled. “Remember,” called {name} from the bank, “bend, swing, jump! And if you fall in, the water is soft.”",
+  "Tiddle bent his knees. He swung his arms. One, two, three, JUMP! He flew through the air, over the water, and landed right on top of the Singing Stone. The big frogs cheered. “Ribbit! Hooray for Tiddle!” And {name} cheered loudest of all.",
+  "That evening the frogs sang their song, and the littlest frog sang the loudest of all. {name} sat on the bank and sang along. And when the moon came up, Tiddle called across the water, “Thank you, {name}! Same time tomorrow?”"
+ ],
+ "scenes": {
+  "cover": [["sky"], ["sun", 870, 100, 44], ["cloud", 140, 90, 0.8], ["hills"], ["pond", 620, 560, 360, 80, {}], ["reeds", 300, 600, 0.8], ["blanket", 470, 560, 100, 14, "#59B45E"], ["blanket", 640, 590, 100, 14, "#59B45E"], ["rocks", 860, 560, 1.4], ["frog", 870, 500, 0.61, {}], ["frog", 620, 450, 0.68, {}], ["streak", 520, 540, 720, 470], ["txt", 640, 330, 50, "BOING!", "#FFC93C", -6], ["hero", {"x": 230, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["sky"], ["sun", 870, 100, 44], ["cloud", 400, 90, 0.8], ["hills"], ["pond", 620, 560, 360, 80, {}], ["reeds", 960, 600, 0.8], ["blanket", 380, 560, 90, 14, "#59B45E"], ["blanket", 520, 590, 90, 14, "#59B45E"], ["blanket", 660, 550, 90, 14, "#59B45E"], ["rocks", 860, 560, 1.4], ["frog", 870, 500, 0.54, {}], ["frog", 560, 588, 0.54, {}], ["frog", 700, 460, 0.54, {}], ["txt", 640, 330, 40, "Boing, boing!", "#FFFFFF", -6], ["frog", 360, 690, 0.45, {"flip": true}], ["hero", {"x": 170, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["sky"], ["sun", 870, 100, 44], ["cloud", 140, 90, 0.8], ["hills"], ["pond", 640, 560, 360, 80, {}], ["reeds", 900, 600, 0.9], ["rocks", 800, 550, 1.2], ["frog", 560, 690, 0.74, {"flip": true}], ["speech", 640, 380, 300, 60, "Let’s practise!", 470], ["hero", {"x": 330, "y": 690, "s": 0.92, "pose": "hold", "mood": "happy"}]],
+   [["meadow", {"sd": 501, "n": 4}], ["daisy", 520, 670, 18], ["daisy", 680, 660, 18], ["daisy", 840, 675, 18], ["frog", 600, 560, 0.68, {}], ["streak", 520, 650, 600, 570], ["txt", 640, 400, 46, "Hop! Hop!", "#FFC93C", -6], ["hero", {"x": 330, "y": 660, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["lane", {"sunny": true, "sd": 503}], ["puddle", 420, 672, 190], ["puddle", 720, 660, 130], ["frog", 720, 670, 0.68, {"flip": true}], ["splash", 720, 650, 0.8], ["splash", 420, 660, 1.2], ["txt", 620, 380, 50, "SPLOSH!", "#FFFFFF", -6], ["hero", {"x": 420, "y": 684, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["meadow", {"sd": 505}], ["frog", 680, 470, 0.81, {}], ["streak", 560, 660, 680, 470], ["sparkles", 680, 440, 90, 6, 507], ["txt", 740, 250, 56, "BOING!", "#FFC93C", -6], ["frog", 820, 690, 0.45, {"flip": true}], ["hero", {"x": 330, "y": 690, "s": 0.9, "pose": "reach", "mood": "laugh"}]],
+   [["meadow", {"sd": 509, "n": 4}], ["stone", 470, 660, 1], ["stone", 590, 650, 1], ["stone", 720, 660, 1], ["stone", 880, 650, 1], ["frog", 880, 640, 0.61, {}], ["txt", 680, 420, 40, "further and further!", "#FFFFFF", -4], ["hero", {"x": 270, "y": 690, "s": 0.9, "pose": "point", "mood": "laugh"}]],
+   [["sky", "#FFC08A"], ["sun", 520, 430, 60], ["hills", "#7CB86E", "#8ED37A"], ["pond", 620, 560, 360, 80, {}], ["blanket", 430, 560, 90, 14, "#59B45E"], ["blanket", 580, 590, 90, 14, "#59B45E"], ["rocks", 880, 560, 1.4], ["frog", 880, 500, 0.54, {}], ["frog", 600, 590, 0.45, {}], ["speech", 380, 300, 320, 60, "Bend, swing, jump!", 260], ["hero", {"x": 200, "y": 690, "s": 0.9, "pose": "wave", "mood": "happy"}]],
+   [["sky", "#FFC08A"], ["sun", 300, 430, 60], ["hills", "#7CB86E", "#8ED37A"], ["pond", 620, 560, 360, 80, {}], ["blanket", 580, 590, 90, 14, "#59B45E"], ["rocks", 860, 560, 1.4], ["frog", 820, 500, 0.54, {}], ["frog", 930, 505, 0.54, {"flip": true}], ["frog", 760, 420, 0.51, {}], ["streak", 600, 580, 760, 420], ["sparkles", 760, 400, 90, 6, 511], ["txt", 640, 260, 52, "Hooray!", "#FFC93C", -6], ["hero", {"x": 250, "y": 690, "s": 0.92, "pose": "cheer", "mood": "laugh"}]],
+   [["sky", "#2E2A63"], ["moonBig", 820, 110, 46], ["skyDots", 0, 20, 1000, 360, 26, 513], ["hills", "#3E6E5A", "#4E8A62"], ["pond", 620, 570, 360, 80, {}], ["rocks", 700, 570, 1.5], ["frog", 640, 505, 0.54, {}], ["frog", 760, 505, 0.54, {"flip": true}], ["frog", 700, 490, 0.45, {}], ["txt", 700, 330, 44, "Ribbit!", "#FFE9A8", -6], ["speech", 560, 190, 360, 60, "Same time tomorrow?", 680], ["hero", {"x": 250, "y": 690, "s": 0.9, "pose": "wave", "mood": "laugh"}]]
+  ]
+ }
+}

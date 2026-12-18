@@ -1,0 +1,34 @@
+{
+ "key": "goldegg",
+ "order": 18,
+ "title": "{name} and the Goose with the Golden Eggs",
+ "plain": "The Goose That Laid the Golden Eggs",
+ "source": "Retold from Aesop’s fable “The Goose That Laid the Golden Eggs”, in the public domain.",
+ "blurb": "One golden egg a day, one very impatient farmer, and the secret of being kind.",
+ "color": "#e9b92e",
+ "pages": [
+  "On a little farm at the end of a bumpy road lived Farmer Bill, his white goose Goldie, and {name}, who helped feed the animals every morning. Goldie looked like a very ordinary goose. Or so everybody thought.",
+  "One morning, {name} peeked into Goldie’s nest and gasped. There lay an egg that shone like the sun. “Farmer Bill!” {he} shouted. “Goldie has laid a GOLDEN egg!”",
+  "The next day there was another golden egg, and the next day another. One egg every morning, as sure as the sunrise. Farmer Bill mended the barn roof and bought {name} a brand new red scarf.",
+  "But soon Farmer Bill grew impatient. “One egg a day is far too slow,” he grumbled. “I want ALL the golden eggs, and I want them NOW!”",
+  "He fed Goldie ten bowls of corn. He made her march round and round the yard. He even shouted, “LAY! LAY! LAY!” right in her ear. Goldie’s feathers ruffled up, and she hid in the corner of the barn.",
+  "The next morning, the nest was empty. And the next. And the next. Not one single egg. Farmer Bill scratched his head. “Where have all my golden eggs gone?”",
+  "{name} sat down next to Goldie and stroked her soft white feathers. “I think she’s upset,” {he} said. “Nobody can do their best when they are rushed and shouted at. Goldie needs kindness.”",
+  "So Farmer Bill said sorry. He made Goldie a cosy new nest full of straw, and {name} sang her a quiet little song. They let her nap in the sunshine, and they waited. And waited. And waited.",
+  "Then one morning, there it was: a shiny golden egg, warm in the nest! Farmer Bill gave a happy whoop. “One a day is plenty,” he said. “Being patient is worth more than gold.” And Goldie honked in agreement."
+ ],
+ "scenes": {
+  "cover": [["farm"], ["hay", 760, 690, 1], ["hen", 600, 690, 1.4, {"c": "#FFFFFF", "egg": true}], ["duck", 600, 690, 1.7, {}], ["sparkles", 516, 660, 60, 5, 3], ["goldBag", 840, 690, 0.9], ["hero", {"x": 330, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["farm"], ["duck", 620, 690, 1.5, {}], ["per", "dad", 820, 690, 0.8, {"pose": "wave", "mood": "happy", "flip": true}], ["chick", 520, 690, 0.6], ["seedBowl", 460, 690, 0.7], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "hold", "mood": "happy"}]],
+   [["farm"], ["hay", 760, 690, 1.1], ["nest", 600, 700, 1.3, {}], ["hen", 600, 690, 1.4, {"c": "#FFFFFF", "egg": true}], ["duck", 600, 690, 1.7, {"mood": "wow"}], ["sparkles", 516, 660, 70, 6, 5], ["txt", 600, 520, 40, "GOLD!", "#FFC93C", -6], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "point", "mood": "wow"}]],
+   [["farm"], ["hen", 560, 690, 1.4, {"c": "#FFFFFF", "egg": true}], ["duck", 560, 690, 1.7, {}], ["sparkles", 476, 660, 60, 5, 7], ["goldBag", 700, 690, 0.9], ["goldBag", 770, 690, 0.8], ["per", "dad", 880, 690, 0.78, {"pose": "cheer", "mood": "laugh", "flip": true}], ["hero", {"x": 300, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]],
+   [["farm"], ["duck", 700, 690, 1.35, {"flip": true}], ["per", "dad", 500, 690, 0.8, {"pose": "hips", "mood": "oops"}], ["speech", 480, 170, 300, 64, "I want them NOW!", 480], ["hero", {"x": 250, "y": 690, "s": 0.88, "pose": "shrug", "mood": "oops"}]],
+   [["farm"], ["seedBowl", 420, 690, 0.6], ["seedBowl", 480, 690, 0.6], ["seedBowl", 450, 650, 0.6], ["duck", 680, 690, 1.27, {"mood": "wow", "flip": true}], ["per", "dad", 840, 690, 0.78, {"pose": "point", "mood": "oops", "flip": true}], ["txt", 760, 240, 52, "LAY! LAY!", "#EF5A36", -6], ["hero", {"x": 230, "y": 690, "s": 0.88, "pose": "hold", "mood": "wow"}]],
+   [["farm"], ["hay", 640, 690, 1], ["nest", 480, 690, 1.3, {}], ["txt", 480, 560, 48, "?", "#FFFFFF"], ["per", "dad", 760, 690, 0.8, {"pose": "shrug", "mood": "sad", "flip": true}], ["hero", {"x": 260, "y": 690, "s": 0.9, "pose": "shrug", "mood": "sad"}]],
+   [["room", {"wall": "#F2D9A6", "floor": "#C9A270", "dot": "#E2C489", "window": [640, 90, 170, 140], "curtain": "#3DBE8B"}], ["hay", 760, 690, 1.3], ["duck", 560, 690, 1.35, {"mood": "sleep", "flip": true}], ["hearts", 520, 380, 1], ["hero", {"x": 340, "y": 690, "s": 0.9, "pose": "reach", "mood": "calm"}]],
+   [["farm"], ["hay", 820, 690, 1], ["nest", 620, 690, 1.3, {}], ["duck", 620, 668, 1.27, {"mood": "sleep", "sit": true}], ["per", "dad", 140, 690, 0.76, {"pose": "hold", "mood": "happy"}], ["txt", 470, 300, 34, "♪ la la la ♪", "#FFFFFF", -4], ["hero", {"x": 380, "y": 690, "s": 0.9, "pose": "sit", "mood": "calm"}]],
+   [["farm"], ["hay", 820, 690, 1], ["hen", 620, 690, 1.4, {"c": "#FFFFFF", "egg": true}], ["duck", 620, 690, 1.7, {}], ["sparkles", 536, 660, 70, 7, 11], ["per", "dad", 820, 690, 0.78, {"pose": "cheer", "mood": "laugh", "flip": true}], ["hearts", 600, 300, 3], ["hero", {"x": 350, "y": 690, "s": 0.9, "pose": "cheer", "mood": "laugh"}]]
+  ]
+ }
+}

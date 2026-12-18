@@ -8,7 +8,17 @@
           <p class="muted">Pick a face, hair, eyes and clothes. Everything changes live, and every story you make will star this little one.</p>
         </div>
       </div>
-      <div class="st-wrap">
+      <div class="st-wrap" anvil:dom-node="wrap">
+        <div class="ui-card st-gate" anvil:name="gate" role="region" aria-label="Sign up to design a hero">
+          <i class="ic ic-wand st-gate-ic"></i>
+          <h2>Design your child’s hero with a free account</h2>
+          <p>Faces, hair, skin tones, glasses, hats and outfits: about a minute, and every story stars them. Your hero is kept safe in your account, never shared.</p>
+          <div class="ui-row st-gate-go">
+            <a href="#auth/signup" class="ui-btn primary lg" anvil:name="gate_signup"><i class="ic ic-check"></i>Sign up free</a>
+            <a href="#auth" class="ui-btn lg" anvil:name="gate_signin">Sign in</a>
+          </div>
+          <p class="small muted">Just looking? <a href="#library">Read any story with an example hero</a>, no account needed.</p>
+        </div>
         <section class="ui-card st-stage">
           <div class="st-hero">
             <anvil-component type="Little_Hero_App.Components.Avatar" name="preview" prop:pose="wave"></anvil-component>

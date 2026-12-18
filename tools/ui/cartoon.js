@@ -78,9 +78,9 @@
     ok(back.act === 'hop' && back.fx === 'snow' && back.say === 'Hello, bears!' && back.path && toon().state().shape === 'reel' && /Directed by you/.test($('.bk-head').innerText),
       'cartoon: the direction is still there after reloading');
     toon().go(heroShot.k); toon().play();
-    await sleep(1500);
+    await until(() => toon().state().t > back.start + .8, 'playing on', 15000).catch(() => null);
     st = toon().state();
-    ok(st.playing && st.t > back.start + .8 && st.hero && st.fx === 'snow', 'cartoon: plays (hero at ' + (st.hero || []).join(',') + ')');
+    ok(st.playing && st.t > back.start + .8 && st.hero && st.fx === 'snow', 'cartoon: plays (hero at ' + (st.hero || []).join(',') + ') ' + JSON.stringify({ playing: st.playing, t: st.t, start: back.start, fx: st.fx }));
     toon().pause();
     if (window.MediaRecorder && HTMLCanvasElement.prototype.captureStream) {
       const blob = await toon().exportVideo({ until: 1.5 });

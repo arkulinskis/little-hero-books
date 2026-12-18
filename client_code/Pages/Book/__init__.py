@@ -31,7 +31,8 @@ class Book(BookTemplate):
         self._data = b
         self.book = books.as_book(r["story"], b["hero"], id=b["id"], dedication=b["dedication"], created=b["created"],
                                   share_key=b.get("share_key"), shared=b.get("shared"), voice=b.get("voice") or {},
-                                  paint=b.get("paint") or {}, gift=b.get("gift"), gifts_ready=b.get("gifts_ready"))
+                                  paint=b.get("paint") or {}, gift=b.get("gift"), gifts_ready=b.get("gifts_ready"),
+                                  look3d=b.get("look3d") is not False)
         self._paint_state = b.get("paint_state")
         self._page, self._checking = 0, False
         mine = b["mine"]
@@ -39,16 +40,26 @@ class Book(BookTemplate):
         self.back_library.visible = not me
         state.set_attr(self.back_link, "href", "#home" if me else "#library")
         self.title.text = lh.title(r["story"], b["hero"])
-        self.read_badge.text = "Example book" if b["demo"] else "★ Read " + state.plural(b["times_read"], "time")
+        self.read_badge.text = "Example book" if b["demo"] else "★ Read %s" % state.plural(b["times_read"], "time")
         self.read_badge.role = ["badge"] if b["demo"] else ["badge", "badge-brand"]
         self.pages_badge.text = "%d story pages" % r["story"]["pages"]
         self.pdf_button.visible = mine or bool(me)
         self.signup_link.visible = not mine and not me
-        for c in (self.share_button, self.email_button, self.dedication_button, self.remove_button, self.paint_button,
-                  self.gift_button):
-            c.visible = mine
+        # 2026-12-18: the actions sit in four cards under the book and are always there; what isn't yours yet is
+        # greyed with one line saying how to get it (no buttons that appear only once the book is on your shelf)
+        for c in (self.share_button, self.email_button, self.dedication_button, self.paint_button, self.gift_button):
+            c.enabled = mine
+        self.remove_button.visible = mine
+        get = "Sign up free and make your own copy" if not me else "Make your own copy"
+        self.look_note.text = "" if mine else "%s to paint it." % get
+        self.look_note.visible = not mine
+        self.share_note.text = "" if mine else "%s to gift, email or share it." % get
+        self.share_note.visible = not mine
+        self.book_note.text = "" if mine else ("An example book: %s with your child in it." % get.lower())
+        self.book_note.visible = not mine
         self.toon_link.url = router.href("cartoon", b["id"])
         self.copy_link.visible = not mine
+        self._look_draw()
         self.copy_link.url = router.href("studio", "copy", b["hero"]["id"])
         self._share_label()
         self.cta.visible = not mine
@@ -58,6 +69,35 @@ class Book(BookTemplate):
         self._voice_badge()
         self._paint_draw()
         self._gift_draw()
+
+    # ---- 3D or drawings, each book its own (2026-12-18)
+    def _look_draw(self):
+        on = self.book.get("look3d") is not False
+        self.look_3d.role = ["seg-btn", "on"] if on else ["seg-btn"]
+        self.look_flat.role = ["seg-btn"] if on else ["seg-btn", "on"]
+        state.set_attr(self.look_3d, "aria-pressed", "true" if on else "false")
+        state.set_attr(self.look_flat, "aria-pressed", "false" if on else "true")
+
+    def _set_look(self, on):
+        if (self.book.get("look3d") is not False) == on:
+            return
+        if self._data["mine"]:  # yours: saved with the book (family links and cartoons follow); others: this visit only
+            r = state.call("set_book_look", self._data["id"], on)
+            if not r:
+                return
+        self.book["look3d"] = on
+        self._look_draw()
+        page = self._page
+        self.reader.book = self.book
+        self.reader.go(page)
+
+    @handle("look_3d", "click")
+    def look_3d_click(self, **event_args):
+        self._set_look(True)
+
+    @handle("look_flat", "click")
+    def look_flat_click(self, **event_args):
+        self._set_look(False)
 
     def _gift_draw(self):
         g = self.book.get("gift") if self._data["mine"] else None
@@ -84,7 +124,7 @@ class Book(BookTemplate):
     def _voice_badge(self):
         n = len(self.book.get("voice") or {})
         self.voice_badge.visible = n > 0
-        self.voice_badge.text = "Your voice on " + state.plural(n, "page")
+        self.voice_badge.text = "Your voice on %s" % state.plural(n, "page")
 
     # ---- painted edition
     def _paint_draw(self):
@@ -188,7 +228,7 @@ class Book(BookTemplate):
         try:
             blob = lh.paint_picture(self.book, self._page)
             r = state.call("paint_page", self._data["id"], self._page, style, anvil.js.to_media(blob), True,
-                           state.lab_on(), lh.hero_where(self.book, self._page))
+                           state.lab_on() and self.book.get("look3d") is not False, lh.hero_where(self.book, self._page))
         except Exception:
             r = None
             state.toast("That page couldn't be sent. Check your connection and try again.")

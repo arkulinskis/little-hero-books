@@ -1,0 +1,36 @@
+{
+ "key": "magpie",
+ "order": 58,
+ "title": "{name} and the Magpie’s Nest",
+ "plain": "The Magpie’s Nest",
+ "source": "Retold from “The Magpie’s Nest” in Joseph Jacobs’ English Fairy Tales (1890), in the public domain.",
+ "blurb": "Magpie teaches the birds to build nests, but nobody waits for the end of the lesson!",
+ "color": "#4a5a8c",
+ "pages": [
+  "Long, long ago, the birds did not know how to build nests. They slept on bare branches, and their eggs rolled off and went plop! One morning {name} found them all in the wood, grumbling. “Only Magpie knows how to build a nest,” hooted Owl. “And she has never shown anyone.”",
+  "So {name} went to find Magpie. “Please,” {he} said, “will you teach everybody how to build a nest?” Magpie fluffed up her feathers and thought about it. “Very well,” she said, “if you will be my helper.” So all the birds gathered round to watch.",
+  "“First,” said Magpie, “take some mud and make it into a round cake.” {name} squished a lump of mud into a perfect round cake. “Oh!” chirped Finch. “So that’s how it’s done!” And off she flew, without waiting for the rest.",
+  "“Next,” said Magpie, “put some twigs round the mud.” {name} handed out twigs, one for each bird. “Now I know all about it!” clucked Hen, and off she went. That is why a hen’s nest is just a few twigs on the ground.",
+  "“Then put another layer of mud on top,” said Magpie. Owl blinked his big round eyes. “Oh, that’s quite obvious,” he hooted, and away he flapped. And owls, to this very day, are not very good at building nests at all.",
+  "“And then,” said Magpie, “line it with soft feathers to make it cosy.” {name} gathered a pile of fluffy feathers. “That’s the very thing!” quacked Duck, and she waddled off with a beak full of fluff. That is why ducks have the softest nests of all.",
+  "Now only Dove was left. Magpie carefully laid one twig across the nest. “Take two! Take two-o-o!” cooed Dove. “One is enough,” said Magpie. “Take two-o-o!” cooed Dove. “ONE is enough!” said Magpie, and her feathers stood on end.",
+  "“Nobody listens to the end!” cried Magpie. “I shall never teach anybody again!” She sat on her branch in a big black and white huff. {name} climbed up and sat beside her. “They were just too excited,” {he} said gently. “But look what you did.”",
+  "{name} showed Magpie all around the wood. There were mud nests and twig nests, soft nests and scruffy nests, and every one was different. In every nest, the eggs were safe and snug. Magpie’s feathers smoothed down. “Well,” she said, “perhaps I did teach them something.”",
+  "Then {name} helped Magpie build her own nest, the very best nest in the whole wood, with a roof on top. {name} listened to every word, right to the very end. And if you listen in the wood today, you can still hear Dove calling, “Take two! Take two-o-o!”"
+ ],
+ "scenes": {
+  "cover": [["meadow", {"sd": 601, "trees": false}], ["oak", 640, 640, 1.2], ["nest", 640, 330, 1.0, {"egg": true}], ["duck", 760, 330, 0.84, {"c": "#33304A", "flip": true}], ["owl", 500, 360, 0.84, {}], ["flyer", 880, 170, 0.84], ["hen", 820, 690, 0.77, {"flip": true}], ["chick", 520, 690, 1.12], ["hero", {"x": 300, "y": 690, "s": 0.95, "pose": "cheer", "mood": "laugh"}]],
+  "pages": [
+   [["meadow", {"sd": 603, "trees": false}], ["oak", 660, 640, 1.2], ["owl", 560, 360, 0.84, {}], ["flyer", 800, 300, 0.7], ["hen", 790, 690, 0.77, {"flip": true}], ["duck", 640, 690, 0.77, {}], ["chick", 900, 690, 0.98, true], ["txt", 650, 520, 40, "plop!", "#FFFFFF", -6], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "shrug", "mood": "oops"}]],
+   [["meadow", {"sd": 605, "trees": false}], ["oak", 720, 640, 1.2], ["duck", 720, 400, 0.91, {"c": "#33304A", "flip": true}], ["owl", 860, 690, 0.77, {}], ["hen", 600, 690, 0.7, {"flip": true}], ["chick", 520, 690, 0.84, true], ["speech", 420, 230, 280, 60, "Please teach us!", 330], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "hold", "mood": "happy"}]],
+   [["meadow", {"sd": 607, "trees": false}], ["oak", 780, 640, 1.1], ["duck", 760, 400, 0.84, {"c": "#33304A", "flip": true}], ["potato", 470, 640, 2.2], ["chick", 600, 300, 1.12], ["streak", 520, 600, 600, 310], ["txt", 640, 200, 40, "So that’s how!", "#FFC93C", -6], ["owl", 900, 690, 0.7, {}], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "hold", "mood": "laugh"}]],
+   [["meadow", {"sd": 609, "trees": false}], ["oak", 780, 640, 1.1], ["duck", 760, 400, 0.84, {"c": "#33304A", "flip": true}], ["ropeBits", 500, 640], ["hen", 660, 690, 0.84, {}], ["txt", 640, 520, 38, "Now I know!", "#FFFFFF", -6], ["owl", 900, 690, 0.7, {}], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "point", "mood": "happy"}]],
+   [["meadow", {"sd": 611, "trees": false}], ["oak", 780, 640, 1.1], ["duck", 760, 400, 0.84, {"c": "#33304A", "flip": true}], ["owl", 520, 260, 0.84, {"wink": true}], ["streak", 860, 640, 540, 270], ["txt", 520, 120, 40, "Quite obvious!", "#FFFFFF", -6], ["duck", 900, 690, 0.7, {"flip": true}], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "shrug", "mood": "laugh"}]],
+   [["meadow", {"sd": 613, "trees": false}], ["oak", 780, 640, 1.1], ["duck", 760, 400, 0.84, {"c": "#33304A", "flip": true}], ["popcorn", 10, 420, 560, 600, 670, 615], ["duck", 660, 690, 0.84, {}], ["popcorn", 3, 700, 740, 580, 600, 617], ["txt", 600, 520, 36, "The very thing!", "#FFC93C", -6], ["hero", {"x": 290, "y": 690, "s": 0.92, "pose": "hold", "mood": "happy"}]],
+   [["meadow", {"sd": 619, "trees": false}], ["oak", 600, 660, 1.2], ["nest", 600, 360, 1.12, {}], ["duck", 470, 350, 0.84, {"c": "#33304A"}], ["flyer", 760, 320, 0.98], ["speech", 800, 160, 300, 60, "Take two-o-o!", 790], ["txt", 380, 200, 36, "ONE!", "#FFFFFF", -6], ["hero", {"x": 260, "y": 690, "s": 0.92, "pose": "hold", "mood": "wow"}]],
+   [["meadow", {"sd": 621, "trees": false}], ["oak", 600, 690, 1.3], ["duck", 690, 420, 0.84, {"c": "#33304A", "flip": true}], ["txt", 760, 220, 38, "huff!", "#FFFFFF", 8], ["hero", {"x": 520, "y": 470, "s": 0.7, "pose": "sit", "mood": "calm"}]],
+   [["meadow", {"sd": 623, "trees": false}], ["oak", 720, 660, 1.2], ["nest", 650, 350, 0.75, {"egg": true}], ["nest", 820, 400, 0.69, {"egg": true}], ["nest", 560, 690, 0.75, {"egg": true}], ["nest", 900, 690, 0.75, {"egg": true}], ["duck", 450, 690, 0.77, {"c": "#33304A", "flip": true}], ["hearts", 720, 230, 3], ["hero", {"x": 260, "y": 690, "s": 0.92, "pose": "point", "mood": "laugh"}]],
+   [["meadow", {"sd": 625, "trees": false}], ["oak", 620, 690, 1.3], ["nest", 620, 360, 1.25, {"egg": true}], ["duck", 760, 380, 0.84, {"c": "#33304A", "flip": true}], ["flyer", 880, 200, 0.84], ["txt", 830, 110, 34, "Take two-o-o!", "#FFFFFF", 6], ["ropeBits", 330, 560], ["sparkles", 620, 320, 100, 6, 627], ["hero", {"x": 300, "y": 690, "s": 0.92, "pose": "hold", "mood": "laugh"}]]
+  ]
+ }
+}

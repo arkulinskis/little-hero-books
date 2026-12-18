@@ -1,0 +1,616 @@
+{
+ "key": "hennypenny",
+ "order": 37,
+ "title": "{name} and Henny Penny",
+ "plain": "Henny Penny",
+ "source": "Retold from the English folk tale “Henny Penny” (also known as “Chicken Little”), in the public domain.",
+ "blurb": "The sky is falling! Or is it? Only one friend stops to look.",
+ "color": "#ffb020",
+ "pages": [
+  "One morning, Henny Penny was pecking for corn in the farmyard when, BONK! Something fell on her head. “Oh no!” she squawked. “The sky is falling! I must tell the king!” {name}, who was feeding the chickens, picked up something small and brown from the ground. But Henny Penny was already running.",
+  "So {name} ran after her. Soon they met Cocky Locky the rooster. “The sky is falling!” cried Henny Penny. “We’re off to tell the king!” “Then I’m coming too!” crowed Cocky Locky.",
+  "Next they met Ducky Lucky and Goosey Loosey, and then Turkey Lurkey came gobbling along. “The sky is falling!” they all shouted, and off they ran in a long, flapping, squawking line, with {name} puffing along at the end.",
+  "By the road sat Foxy Loxy, smiling a very toothy smile. “Where are you all going in such a hurry?” “The sky is falling, and we’re off to tell the king!” “Oh, I know a shortcut,” said Foxy Loxy. “Follow me.”",
+  "The shortcut led to a dark hole under a hill. “In you go,” said Foxy Loxy, licking his lips. {name} stopped. {name} looked at the hole. Then {name} looked at the fox. “Wait a minute,” {he} said. “This isn’t the way to the king. This is your den!”",
+  "Then {name} held up the small brown thing from the farmyard. “And anyway, the sky isn’t falling,” {he} said. “It was this acorn! It fell on Henny Penny’s head.” Everyone looked at the acorn. Then everyone looked up. The sky was exactly where it always was.",
+  "“Oh,” said Henny Penny. “Oops,” said Cocky Locky. And Foxy Loxy’s face went redder than his fur. “Well,” he grumbled, “there goes my dinner.” And he slunk off into his den with an empty tummy. Nobody was eaten, not even one feather.",
+  "“Let’s still go and see the king,” said {name}, “and tell him a very funny story.” So they did. The king laughed so hard that his crown wobbled. “The sky is falling!” he chuckled. “Ho ho! Now that is a good one!”",
+  "The king planted the acorn in his garden, and Henny Penny watered it every day until it grew into a great big oak tree. And whenever an acorn fell, BONK!, Henny Penny just said, “Ah, an acorn,” and went on pecking."
+ ],
+ "scenes": {
+  "cover": [
+   [
+    "farm"
+   ],
+   [
+    "oak",
+    160,
+    560,
+    0.8
+   ],
+   [
+    "hen",
+    600,
+    690,
+    1.0,
+    {
+     "c": "#F0C24B",
+     "flip": true
+    }
+   ],
+   [
+    "txt",
+    700,
+    300,
+    44,
+    "The sky is falling!",
+    "#FFFFFF",
+    -4
+   ],
+   [
+    "potato",
+    590,
+    520,
+    0.4
+   ],
+   [
+    "hero",
+    {
+     "x": 360,
+     "y": 690,
+     "s": 0.95,
+     "pose": "shrug",
+     "mood": "laugh"
+    }
+   ]
+  ],
+  "pages": [
+   [
+    [
+     "farm"
+    ],
+    [
+     "oak",
+     180,
+     560,
+     0.8
+    ],
+    [
+     "hen",
+     560,
+     690,
+     0.9,
+     {
+      "c": "#F0C24B",
+      "flip": true
+     }
+    ],
+    [
+     "potato",
+     560,
+     560,
+     0.4
+    ],
+    [
+     "txt",
+     560,
+     450,
+     50,
+     "BONK!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "chick",
+     740,
+     690,
+     0.6
+    ],
+    [
+     "chick",
+     790,
+     680,
+     0.5,
+     true
+    ],
+    [
+     "seedBowl",
+     880,
+     690,
+     0.6
+    ],
+    [
+     "hero",
+     {
+      "x": 330,
+      "y": 690,
+      "s": 0.9,
+      "pose": "reach",
+      "mood": "wow"
+     }
+    ]
+   ],
+   [
+    [
+     "lane",
+     {
+      "sunny": true,
+      "sd": 41
+     }
+    ],
+    [
+     "hen",
+     640,
+     690,
+     0.85,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "hen",
+     800,
+     690,
+     0.85,
+     {
+      "c": "#F0C24B",
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     720,
+     360,
+     40,
+     "Me too!",
+     "#FFFFFF",
+     -4
+    ],
+    [
+     "hero",
+     {
+      "x": 400,
+      "y": 690,
+      "s": 0.9,
+      "pose": "run",
+      "mood": "laugh",
+      "flip": true
+     }
+    ]
+   ],
+   [
+    [
+     "lane",
+     {
+      "sunny": true,
+      "sd": 43
+     }
+    ],
+    [
+     "turkey",
+     960,
+     690,
+     0.6,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "duck",
+     830,
+     690,
+     0.65,
+     {
+      "c": "#C9C3D9",
+      "flip": true
+     }
+    ],
+    [
+     "duck",
+     700,
+     690,
+     0.6,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "hen",
+     580,
+     690,
+     0.6,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "hen",
+     470,
+     690,
+     0.6,
+     {
+      "c": "#F0C24B",
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     700,
+     300,
+     40,
+     "SQUAWK!",
+     "#FFFFFF",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 250,
+      "y": 690,
+      "s": 0.88,
+      "pose": "run",
+      "mood": "puff",
+      "flip": true
+     }
+    ]
+   ],
+   [
+    [
+     "hillside"
+    ],
+    [
+     "fox",
+     760,
+     690,
+     0.95,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "hen",
+     480,
+     690,
+     0.65,
+     {
+      "c": "#F0C24B"
+     }
+    ],
+    [
+     "hen",
+     380,
+     690,
+     0.6
+    ],
+    [
+     "duck",
+     560,
+     690,
+     0.55
+    ],
+    [
+     "txt",
+     760,
+     330,
+     40,
+     "A shortcut!",
+     "#FFFFFF",
+     4
+    ],
+    [
+     "hero",
+     {
+      "x": 200,
+      "y": 690,
+      "s": 0.9,
+      "pose": "stand",
+      "mood": "oops"
+     }
+    ]
+   ],
+   [
+    [
+     "hillside"
+    ],
+    [
+     "cave",
+     760,
+     640,
+     220,
+     200
+    ],
+    [
+     "fox",
+     600,
+     690,
+     0.85,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "hen",
+     900,
+     690,
+     0.55,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "turkey",
+     470,
+     690,
+     0.5
+    ],
+    [
+     "txt",
+     600,
+     200,
+     54,
+     "WAIT!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "hero",
+     {
+      "x": 270,
+      "y": 690,
+      "s": 0.92,
+      "pose": "hips",
+      "mood": "oops"
+     }
+    ]
+   ],
+   [
+    [
+     "hillside"
+    ],
+    [
+     "cave",
+     820,
+     640,
+     200,
+     180
+    ],
+    [
+     "fox",
+     700,
+     690,
+     0.8,
+     {
+      "flip": true,
+      "mood": "wow"
+     }
+    ],
+    [
+     "hen",
+     900,
+     690,
+     0.55,
+     {
+      "c": "#F0C24B",
+      "flip": true
+     }
+    ],
+    [
+     "duck",
+     130,
+     690,
+     0.55
+    ],
+    [
+     "potato",
+     560,
+     560,
+     0.5
+    ],
+    [
+     "sparkles",
+     560,
+     540,
+     50,
+     5,
+     9
+    ],
+    [
+     "hero",
+     {
+      "x": 380,
+      "y": 690,
+      "s": 0.92,
+      "pose": "reach",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "hillside"
+    ],
+    [
+     "cave",
+     820,
+     640,
+     220,
+     200
+    ],
+    [
+     "fox",
+     840,
+     690,
+     0.7,
+     {
+      "flip": true,
+      "mood": "sad"
+     }
+    ],
+    [
+     "txt",
+     840,
+     300,
+     34,
+     "no dinner…",
+     "#FFFFFF"
+    ],
+    [
+     "hen",
+     300,
+     690,
+     0.65,
+     {
+      "c": "#F0C24B",
+      "flip": true
+     }
+    ],
+    [
+     "hen",
+     180,
+     690,
+     0.65,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "turkey",
+     600,
+     690,
+     0.5
+    ],
+    [
+     "hero",
+     {
+      "x": 460,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "palace"
+    ],
+    [
+     "per",
+     "king",
+     640,
+     690,
+     0.8,
+     {
+      "pose": "cheer",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "txt",
+     640,
+     200,
+     50,
+     "HO HO HO!",
+     "#FFC93C",
+     -4
+    ],
+    [
+     "hen",
+     860,
+     690,
+     0.6,
+     {
+      "c": "#F0C24B",
+      "flip": true
+     }
+    ],
+    [
+     "turkey",
+     960,
+     690,
+     0.45,
+     {
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 330,
+      "y": 690,
+      "s": 0.9,
+      "pose": "point",
+      "mood": "laugh"
+     }
+    ]
+   ],
+   [
+    [
+     "garden",
+     {
+      "house": false
+     }
+    ],
+    [
+     "oak",
+     700,
+     560,
+     1.0
+    ],
+    [
+     "potato",
+     520,
+     520,
+     0.4
+    ],
+    [
+     "txt",
+     520,
+     450,
+     40,
+     "BONK!",
+     "#FFC93C",
+     -6
+    ],
+    [
+     "hen",
+     520,
+     690,
+     0.8,
+     {
+      "c": "#F0C24B"
+     }
+    ],
+    [
+     "wateringCan",
+     620,
+     690,
+     0.6
+    ],
+    [
+     "per",
+     "king",
+     880,
+     690,
+     0.66,
+     {
+      "pose": "wave",
+      "mood": "laugh",
+      "flip": true
+     }
+    ],
+    [
+     "hero",
+     {
+      "x": 280,
+      "y": 690,
+      "s": 0.9,
+      "pose": "cheer",
+      "mood": "laugh"
+     }
+    ]
+   ]
+  ]
+ }
+}
