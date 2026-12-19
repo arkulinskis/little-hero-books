@@ -13,8 +13,9 @@ off (PC turned off, Quit) starts again and skips what's already made. Sleep just
 Pause and Stop reach the running job through OUT/control.json (it checks before every sentence). Quit leaves your
 choice as it was, so the next start resumes; Stop means "don't continue until I press Start".
 
-A job = one command: {"label", "py": "tts" | "main", "script", "args"}. "tts" runs in the IndexTTS venv (narrate.py),
-"main" in this Python (check.py, faster-whisper). New languages or story sets: add jobs to queue.json (or the menu).
+A job = one command: {"label", "py": "tts" | "cbx" | "main", "script", "args"}. "tts" runs in the IndexTTS venv
+(narrate.py, English), "cbx" in the Chatterbox venv (narrate.py --lang fr|es|it|ru, 2026-12-19), "main" in this
+Python (check.py, faster-whisper). New languages or story sets: add jobs to queue.json (or the menu).
 """
 import json
 import os
@@ -32,6 +33,8 @@ REPO = HERE.parents[1]
 OUT = Path(os.environ.get("LHB_NARRATION", str(REPO.parent / "little-hero-books-narration")))
 QUEUE, WANT, CONTROL, PROGRESS, LOG = (OUT / n for n in ("queue.json", "tray.json", "control.json", "progress.json", "tray.log"))
 TTS_PY = Path("C:/Users/arkvi/AI/indextts/.venv/Scripts/python.exe")
+CBX_PY = Path("C:/Users/arkvi/AI/chatterbox/.venv/Scripts/python.exe")
+LANG_NAMES = {"fr": "French", "es": "Spanish", "it": "Italian", "ru": "Russian"}
 MAIN_PY = Path(sys.executable).with_name("python.exe")
 STARTUP = Path(os.environ.get("APPDATA", "")) / "Microsoft/Windows/Start Menu/Programs/Startup/Narrator Recorder.lnk"
 NO_WINDOW = 0x08000000
@@ -43,6 +46,15 @@ DEFAULT_JOBS = [
     {"label": "Listening back (checking every page)", "py": "main", "script": "check.py", "args": ["--name", "Mila", "--pron", "she", "--reseed"]},
     {"label": "Re-recording pages that came out wrong", "py": "tts", "script": "narrate.py", "args": ["pages"]},
 ]
+for _l, _n in LANG_NAMES.items():   # the other languages, one after another (Chatterbox Multilingual)
+    DEFAULT_JOBS += [
+        {"label": "%s: recording story pages" % _n, "py": "cbx", "script": "narrate.py", "args": ["--lang", _l, "pages"]},
+        {"label": "%s: recording names" % _n, "py": "cbx", "script": "narrate.py", "args": ["--lang", _l, "names"]},
+        {"label": "%s: listening back" % _n, "py": "main", "script": "check.py", "args": ["--lang", _l, "--name", "Мила" if _l == "ru" else "Mila", "--pron", "she", "--reseed"]},
+        {"label": "%s: re-recording pages that came out wrong" % _n, "py": "cbx", "script": "narrate.py", "args": ["--lang", _l, "pages"]},
+        {"label": "%s: listening back again" % _n, "py": "main", "script": "check.py", "args": ["--lang", _l, "--name", "Мила" if _l == "ru" else "Mila", "--pron", "she", "--reseed"]},
+        {"label": "%s: second re-recording" % _n, "py": "cbx", "script": "narrate.py", "args": ["--lang", _l, "pages"]},
+    ]
 
 
 def read(path, default):
@@ -121,7 +133,7 @@ class Recorder:
             return
         write(CONTROL, {"state": "run"})
         self.set_state(job["id"], "running")
-        py = TTS_PY if job.get("py") == "tts" else MAIN_PY
+        py = {"tts": TTS_PY, "cbx": CBX_PY}.get(job.get("py"), MAIN_PY)
         cmd = [str(py), "-u", str(HERE / job["script"])] + list(job.get("args", []))
         log("start #%d %s: %s" % (job["id"], job["label"], " ".join(job.get("args", []))))
         with open(OUT / ("job-%d.log" % job["id"]), "a", encoding="utf-8") as out:

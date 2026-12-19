@@ -1,7 +1,7 @@
 """Listen back to the narration the way the browser builds it (pieces + a name clip, 8 ms crossfades), with
 faster-whisper, and list the pages whose words don't match. Main Python (faster-whisper is installed there).
 
-    python tools/narrate/check.py [--name Mila] [--pron she] [--only bears] [--wav DIR] [--reseed]
+    python tools/narrate/check.py [--lang fr] [--name Mila] [--pron she] [--only bears] [--wav DIR] [--reseed]
 
 --wav DIR   also writes every joined page as DIR/<story>-<page>.wav for listening.
 --reseed    sentences in pages scoring under the bar get a new seed in OUT/reseed.json and their unit cache is removed,
@@ -63,7 +63,13 @@ def build(pieces, clips):
     return join(parts)
 
 
+CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+               ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "i", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u",
+                "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya"]))
+
+
 def words(t):
+    t = "".join(CYR.get(c, c) for c in t.lower())
     t = unicodedata.normalize("NFKD", t.replace("’", "'"))
     t = "".join(c for c in t if not unicodedata.combining(c)).lower()
     return re.sub(r"[^a-z0-9' ]+", " ", t.replace("-", " ")).split()
@@ -76,13 +82,21 @@ def main():
     ap.add_argument("--only")
     ap.add_argument("--wav")
     ap.add_argument("--reseed", action="store_true")
+    ap.add_argument("--lang", default="en")
     args = ap.parse_args()
-    man = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
-    names = json.loads((OUT / "names.json").read_text(encoding="utf-8"))
+    sfx = "" if args.lang == "en" else "." + args.lang
+    stand = "Kit"
+    if args.lang != "en":
+        import sys
+        sys.path.insert(0, str(HERE))
+        import langs
+        stand = langs.LANGS[args.lang]["stand_in"]
+    man = json.loads((OUT / ("manifest%s.json" % sfx)).read_text(encoding="utf-8"))
+    names = json.loads((OUT / ("names%s.json" % sfx)).read_text(encoding="utf-8"))
     k = name_key(args.name)
     if k not in names:
         raise SystemExit("no clip for %r: run narrate.py names %s" % (args.name, args.name))
-    whole = decode(OUT / "names" / (k + ".mp3"))
+    whole = decode(OUT / ("names" if args.lang == "en" else "names-" + args.lang) / (k + ".mp3"))
     clips = {kind: whole[int(a * SR):int(b * SR)] for kind, (a, b) in names[k]["clips"].items()}
     from faster_whisper import WhisperModel
     model = WhisperModel("large-v3", device="cuda", compute_type="float16")
@@ -99,8 +113,8 @@ def main():
                 continue
             u = json.loads(f.read_text(encoding="utf-8"))
             audio = build(u["pieces"], clips)
-            want = u["text"].replace("Kit", args.name)
-            segs, _ = model.transcribe(audio, language="en", beam_size=5, initial_prompt=args.name)
+            want = u["text"].replace(stand, args.name)
+            segs, _ = model.transcribe(audio, language=args.lang, beam_size=5, initial_prompt=args.name)
             got = " ".join(s.text for s in segs)
             score = difflib.SequenceMatcher(None, words(want), words(got)).ratio()
             flag = "" if score >= BAR else "  <-- CHECK"
@@ -111,7 +125,7 @@ def main():
             if args.wav:
                 d = Path(args.wav)
                 d.mkdir(parents=True, exist_ok=True)
-                with wave.open(str(d / ("%s-%s.wav" % (key, label))), "wb") as w:
+                with wave.open(str(d / ("%s%s-%s.wav" % (key, sfx.replace(".", "-"), label))), "wb") as w:
                     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
                     w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
     print("\n%d page(s) under %.2f" % (len(bad), BAR))

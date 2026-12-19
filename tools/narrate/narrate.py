@@ -16,6 +16,10 @@ Output (outside the repo, it's big): OUT/pieces/<hash>.mp3, OUT/names/<hash>.mp3
 OUT/names.json), OUT/manifest.json (stories -> pages -> pronoun -> piece list). tools/narrate/publish.py uploads them to
 R2 (vo/lhb/..., vo/lhb-names/...) and writes theme/assets/lh-narration.js. Reruns skip anything already made (cache by
 text + mood + voice + seed). tools/narrate/check.py (main Python, faster-whisper) listens back and lists bad takes.
+
+Other languages (2026-12-19): add --lang fr|es|it|ru (before the command) and run it in the Chatterbox venv
+(C:/Users/arkvi/AI/chatterbox/.venv/Scripts/python.exe); the words come from server_code/StoryText_<lang>.py and the
+per-language settings from langs.py. Output: OUT/manifest.<lang>.json, OUT/names.<lang>.json, OUT/names-<lang>/.
 """
 import argparse
 import hashlib
@@ -29,6 +33,10 @@ import unicodedata
 from pathlib import Path
 
 import numpy as np
+
+import langs as LG
+
+LANG = "en"                                # set_lang() switches the globals below for another language
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -69,6 +77,18 @@ MOOD_WORDS = [  # first match wins, checked on the lower-cased sentence
 
 def mood(sentence):
     s = sentence.lower()
+    if LANG != "en":
+        if re.search(r"\b[A-ZА-ЯЁ]{3,}\b!", sentence):
+            return "surprised"
+        for name, rx in LG.LANGS[LANG]["moods"]:
+            if re.search(rx, s):
+                return name
+        quoted = re.findall(r"[«“„]([^»”“]*)[»”“]", sentence)
+        if quoted and any("!" in q for q in quoted):
+            return "excited"
+        if quoted and any("?" in q for q in quoted):
+            return "curious"
+        return "warm"
     if re.search(r"\b[A-Z]{3,}\b!", sentence) or re.search(r"\b(CRACK|POP|BANG|SPLASH|WHOOSH|BOOM)\b", sentence):
         return "surprised"
     for name, rx in MOOD_WORDS:
@@ -102,6 +122,12 @@ def stories():
 
 def speakable(t):
     """Same as LH.speakable in lh-book.js (the 1823 poem's spellings), without joining lines."""
+    if LANG != "en":   # "consolé·e", "заблудился(-ась)": the they form's written variants, said as the first form
+        t = re.sub(r"·\w+", "", t)
+        t = re.sub(r"\(-\w+\)", "", t)
+        t = re.sub(r"[\s\u00a0\u202f]+([!?;:»])", r"\1", t)      # French spacing: « Trop chaud ! » -> «Trop chaud!»
+        t = re.sub(r"«[\s\u00a0\u202f]+", "«", t)
+        return t.replace("…", "...").replace("—", ", ")
     t = re.sub(r"\bthro’", "through", t)
     t = re.sub(r"([A-Za-z])’d\b", r"\1ed", t)
     t = t.replace("rein-deer", "reindeer")
@@ -113,6 +139,13 @@ def speakable(t):
 
 def fill(text, pron):
     p = PRON[pron]
+    gi = {"he": 0, "she": 1}.get(pron, 2)   # same as LH.fill: {g:boy|girl|they}, ~ = the name
+
+    def g(m):
+        a = m.group(1).split("|")
+        pick = a[gi] if gi < len(a) and a[gi] != "" else a[0]
+        return pick.replace("~", STAND_IN)
+    text = re.sub(r"\{g:([^{}]*)\}", g, text)
     return re.sub(r"\{(\w+)\}", lambda m: STAND_IN if m.group(1) == "name" else p.get(m.group(1), m.group(0)), text)
 
 
@@ -124,10 +157,13 @@ def sentences(text, verse=False):
         for i in range(0, len(lines), 2):
             out.append((" ".join(lines[i:i + 2]).strip(), VERSE_GAP))
         return out
-    parts = re.split(r"(?:(?<=[.!?…])|(?<=[.!?…][”’]))\s+(?=[“A-Z])", text.strip())
+    if LANG == "en":
+        parts = re.split(r"(?:(?<=[.!?…])|(?<=[.!?…][”’]))\s+(?=[“A-Z])", text.strip())
+    else:
+        parts = re.split(r"(?:(?<=[.!?…])|(?<=[.!?…][»”\"]))\s+", text.strip())
     merged = []
     for p in parts:
-        if merged and len(p.split()) < 3:
+        if merged and (len(p.split()) < 3 or p[:1].islower() or p[:1] in "»”,"):
             merged[-1] += " " + p
         else:
             merged.append(p)
@@ -137,9 +173,14 @@ def sentences(text, verse=False):
 def units():
     """Everything to record: {id: {"text": filled text with STAND_IN, "verse": bool}} and the manifest skeleton."""
     out, man = {}, {"stories": {}, "lines": {}}
+    tr = translated()
     for st in stories():
         key = st["key"]
         verse = bool(st.get("verse"))
+        if tr is not None:
+            if key not in tr or len(tr[key].get("pages", [])) != len(st["pages"]):
+                continue
+            st = dict(st, title=tr[key]["title"], pages=tr[key]["pages"])
         entry = {"title": {}, "pages": []}
         for pron in PRON:
             t = fill(st["title"], pron)
@@ -155,7 +196,7 @@ def units():
                 per[pron] = uid
             entry["pages"].append(per)
         man["stories"][key] = entry
-    lines = {
+    lines = LG.LANGS[LANG]["lines"] if LANG != "en" else {
         "belongs": "This book belongs to {name}.",
         "dedication": "For {name}, the hero of this story, with all our love.",
         "dedication_generic": "For our little hero, with all our love.",
@@ -168,6 +209,31 @@ def units():
         out.setdefault(uid, {"text": t, "verse": False})
         man["lines"][k] = uid
     return out, man
+
+
+def translated():
+    """{key: {title, pages}} in LANG, None for English."""
+    if LANG == "en":
+        return None
+    stories()  # puts server_code on sys.path
+    import importlib
+    return importlib.import_module("StoryText_" + LANG).TEXT
+
+
+def set_lang(lang):
+    global LANG, STAND_IN, VOICE_ID, VOICE
+    if lang == "en":
+        return
+    if lang not in LG.LANGS:
+        raise SystemExit("no settings for %r in langs.py (have: en, %s)" % (lang, ", ".join(LG.LANGS)))
+    LANG = lang
+    STAND_IN = LG.LANGS[lang]["stand_in"]
+    VOICE = HERE / LG.LANGS[lang]["voice"]
+    VOICE_ID = "cbx-%s-v%d-%s" % (VOICE.stem, LG.LANGS[lang].get("take", 1), lang)
+
+
+def suffix():
+    return "" if LANG == "en" else "." + LANG
 
 
 def uid_of(text, verse):
@@ -230,6 +296,27 @@ def tts():
     return _tts
 
 
+_cbx = None
+
+
+def say_cbx(text, mood_name, seed, tmp):
+    """Chatterbox Multilingual (other languages)."""
+    global _cbx
+    import torch
+    import soundfile as sf
+    if _cbx is None:
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        _cbx = ChatterboxMultilingualTTS.from_pretrained(device="cuda" if torch.cuda.is_available() else "cpu")
+    ex, cfg, temp = LG.CBX_MOODS[mood_name]
+    cap = LG.LANGS[LANG].get("calm")
+    if cap:
+        ex, temp = min(ex, cap[0]), min(temp, cap[1])
+    torch.manual_seed(seed)
+    wav = _cbx.generate(text, language_id=LANG, audio_prompt_path=str(VOICE), exaggeration=ex, cfg_weight=cfg,
+                        temperature=temp)
+    sf.write(str(tmp), wav.squeeze(0).detach().cpu().numpy(), _cbx.sr, subtype="PCM_16", format="WAV")
+
+
 def say(text, mood_name, seed, path):
     """One sentence -> wav at path (cached)."""
     if path.exists():
@@ -237,6 +324,10 @@ def say(text, mood_name, seed, path):
     control()
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp.wav")
+    if LANG != "en":
+        say_cbx(text, mood_name, seed, tmp)
+        os.replace(tmp, path)
+        return
     W = tts()
     W.run({"text": text, "ref": str(VOICE), "out": str(tmp), "emo_vector": MOODS[mood_name], "emo_alpha": EMO_ALPHA,
            "seed": seed, "max_tokens": 60 * max(4, len(text.split())) // 2 + 200})
@@ -278,7 +369,7 @@ def aligner():
 
 
 def norm_words(text):
-    t = unicodedata.normalize("NFKD", text.replace("’", "'"))
+    t = unicodedata.normalize("NFKD", LG.roman(text.replace("’", "'")))
     t = "".join(c for c in t if not unicodedata.combining(c)).lower()
     t = re.sub(r"[^a-z' ]+", " ", t.replace("-", " "))
     return [w.strip("'") for w in t.split() if w.strip("'")]
@@ -328,7 +419,11 @@ def name_spans(audio, text, name_words):
         start, end = times[i][0], times[i + n - 1][1]
         prev_end = times[i - 1][1] if i > 0 else max(0.0, start - 0.25)
         next_start = times[i + n][0] if i + n < len(words) else min(len(audio) / SR, end + 0.25)
-        cb = quiet_point(audio, min(prev_end, start) - 0.01, start + 0.015)
+        # outside English the aligner tends to start the name late (a "t" of "Тим" was left behind): look further back
+        lo = min(prev_end, start) - 0.01
+        if LANG != "en" and i > 0:   # but never into the first half of the word before ("и Тим": keep the "и")
+            lo = max(min(lo, start - 0.08), (times[i - 1][0] + times[i - 1][1]) / 2)
+        cb = quiet_point(audio, lo, start + 0.015)
         ca = quiet_point(audio, end - 0.015, max(next_start, end) + 0.01)
         out.append((cb, ca, kind))
         i += n
@@ -440,7 +535,7 @@ def cmd_pages(args):
         have = (OUT / "units" / (uid + ".json")).exists()
         left = sum(1 for u in want[n - 1:] if not (OUT / "units" / (u + ".json")).exists())
         rate = (time.time() - t0) / made if made else None
-        progress(phase="pages", status="running", done=n - 1, total=len(want), story=where.get(uid, "lines"),
+        progress(phase="pages", lang=LANG, status="running", done=n - 1, total=len(want), story=where.get(uid, "lines"),
                  eta_min=round(left * rate / 60) if rate else None)
         try:
             record_unit(uid, us[uid], log)
@@ -449,8 +544,9 @@ def cmd_pages(args):
             log("  FAILED %s: %s: %s" % (uid, type(e).__name__, str(e)[:300]))
         if n % 20 == 0:
             log("[%d/%d]" % (n, len(want)))
-    (OUT / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
-    log("manifest written: %s" % (OUT / "manifest.json"))
+    mf = OUT / ("manifest%s.json" % suffix())
+    mf.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+    log("manifest written: %s" % mf)
     progress(phase="pages", status="done", done=len(want), total=len(want), eta_min=0)
 
 
@@ -472,9 +568,11 @@ def record_name(name, index, log):
     if not nw:
         log("  skip %r (no letters the aligner knows)" % name)
         return
-    text = CARRIER.format(n=name)
-    seed = int(seeds().get("name:" + k, 7))
-    wav = OUT / "namewav" / ("%s-%d.wav" % (k, seed))
+    carrier = CARRIER if LANG == "en" else LG.LANGS[LANG]["carrier"]
+    kinds = "mpf" if LANG == "en" else "mf"
+    text = carrier.format(n=name)
+    seed = int(seeds().get("name:" + LANG + ":" + k if LANG != "en" else "name:" + k, 7))
+    wav = OUT / ("namewav" if LANG == "en" else "namewav-" + LANG) / ("%s-%d.wav" % (k, seed))
     say(text, "warm", seed, wav)
     a = trim(load(wav))
     a = a * level(a)
@@ -483,17 +581,18 @@ def record_name(name, index, log):
     n = len(nw)
     # occurrences: after "then" (medial), before "puppy" (possessive), after "loved" (final)
     idx = [i for i in range(len(words) - n + 1) if words[i:i + n - 1] == nw[:-1] and words[i + n - 1] in (nw[-1], nw[-1] + "'s", nw[-1] + "s")]
-    if len(idx) < 3:
+    if len(idx) < len(kinds):
         log("  FAILED %r: found the name %d times" % (name, len(idx)))
         return
     clips = {}
-    for kind, i in zip("mpf", idx[:3]):
+    for kind, i in zip(kinds, idx[:len(kinds)]):
         start, end = times[i][0], times[i + n - 1][1]
         prev_end = times[i - 1][1]
         next_start = times[i + n][0] if i + n < len(words) else min(len(a) / SR, end + 0.3)
         cb = quiet_point(a, min(prev_end, start) - 0.01, start + 0.015)
         ca = quiet_point(a, end - 0.015, max(next_start, end) + 0.01) if kind != "f" else min(len(a), int((end + 0.06) * SR))
         clips[kind] = a[cb:ca]
+    clips.setdefault("p", clips["m"])   # no possessive clip outside English (the translations never use one)
     # one file: m, 0.3 s silence, p, 0.3 s, f; offsets in seconds
     sil = np.zeros(int(0.3 * SR), dtype=np.float32)
     body, offs, pos = [], {}, 0
@@ -502,7 +601,7 @@ def record_name(name, index, log):
         offs[kind] = [round(pos / SR, 4), round((pos + len(c)) / SR, 4)]
         body += [c, sil]
         pos += len(c) + len(sil)
-    mp3(np.concatenate(body), OUT / "names" / (k + ".mp3"))
+    mp3(np.concatenate(body), OUT / ("names" if LANG == "en" else "names-" + LANG) / (k + ".mp3"))
     index[k] = {"name": name, "clips": offs}
     log("  %-16s %s  m %.2fs  p %.2fs  f %.2fs" % (name, k, *(offs[x][1] - offs[x][0] for x in "mpf")))
 
@@ -512,8 +611,10 @@ def cmd_names(args):
     if args.file:
         names += [l.strip() for l in Path(args.file).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
     if not names:
-        names = [l.strip() for l in (HERE / "names.txt").read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
-    p = OUT / "names.json"
+        f = HERE / ("names_%s.txt" % LANG)
+        f = f if f.exists() else HERE / "names.txt"
+        names = [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    p = OUT / ("names%s.json" % suffix())
     index = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     log = lambda s: print(s, flush=True)
     todo = [n for n in dict.fromkeys(names) if name_key(n) not in index]
@@ -522,7 +623,7 @@ def cmd_names(args):
     t0 = time.time()
     for i, n in enumerate(todo, 1):
         rate = (time.time() - t0) / (i - 1) if i > 1 else None
-        progress(phase="names", status="running", done=i - 1, total=len(todo), story=n,
+        progress(phase="names", lang=LANG, status="running", done=i - 1, total=len(todo), story=n,
                  eta_min=round((len(todo) - i + 1) * rate / 60) if rate else None)
         try:
             record_name(n, index, log)
@@ -555,11 +656,13 @@ def cmd_plan(args):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", default="en")
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("pages"); a.add_argument("--only"); a.add_argument("--limit", type=int)
     b = sub.add_parser("names"); b.add_argument("names", nargs="*"); b.add_argument("--file")
     c = sub.add_parser("plan"); c.add_argument("--show", type=int, default=0)
     args = ap.parse_args()
+    set_lang(args.lang)
     OUT.mkdir(parents=True, exist_ok=True)
     {"pages": cmd_pages, "names": cmd_names, "plan": cmd_plan}[args.cmd](args)
 

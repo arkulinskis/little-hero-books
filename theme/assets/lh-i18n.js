@@ -37,6 +37,9 @@
   if (LH.lang !== 'en' && !LH.I18N.loaded) {
     var v = window.LH_I18N_V || {};
     document.write('<script src="_/theme/i18n-' + LH.lang + '.js?v=' + (v[LH.lang] || '0') + '"><\/script>');
+    // the storyteller's recordings in this language, if there are any (tools/narrate/publish.py, lh-narrator.js)
+    var nv = window.LH_NARR_V || {};
+    if (nv[LH.lang]) document.write('<script src="_/theme/narration-' + LH.lang + '.js?v=' + nv[LH.lang] + '"><\/script>');
   }
 
   /* ------------------------------------------------------------------ lookups */

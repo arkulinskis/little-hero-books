@@ -6,12 +6,18 @@
      [{url}, {speak: 'Anaïs'}, {url}]                      a name with no recording: the device voice says it
      [{url}, {speak: 'your own dedication'}]               words people wrote themselves
    LH.narrator.steps(book, page) -> Promise(steps) or null (no recording: stories people wrote, edited text).
-   Pages that are the same are built once per visit (cache). */
+   Pages that are the same are built once per visit (cache).
+   Languages (2026-12-19): English is LH.NARRATION (lh-narration.js, IndexTTS-2.5); French, Spanish, Italian and Russian
+   are LH.NARRATION_L (narration-<lang>.js, Chatterbox Multilingual), which lh-i18n.js loads only in that language.
+   A language with no recording (Latvian for now) keeps the device voice. */
 (function () {
   window.LH = window.LH || {};
   var ctx = null, decoded = {}, built = {}, builtOrder = [], FADE = 0.008;
 
-  function data() { return LH.NARRATION && LH.NARRATION.stories ? LH.NARRATION : null; }
+  function data() {
+    var lang = LH.lang || 'en', N = lang === 'en' ? LH.NARRATION : LH.NARRATION_L;
+    return N && N.stories && (N.lang || 'en') === lang ? N : null;
+  }
   function audioCtx() {
     if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); }
     return ctx;
@@ -61,7 +67,6 @@
   function plan(book, page) {
     var N = data(), st = book && book.story;
     if (!N || !st || st.custom || !page) return null;
-    if (LH.lang && LH.lang !== 'en') return null;  // recorded in English only: other languages keep the device voice
     var rec = N.stories[st.key], L = N.lines || {}, pr = pron(book);
     if (page.kind === 'cover') return rec ? rec.title[pr] : null;
     if (page.kind === 'story') {
@@ -130,7 +135,7 @@
   }
 
   LH.narrator = {
-    has: function (book) { var N = data(); return !!(N && (!LH.lang || LH.lang === 'en') && book && book.story && !book.story.custom && N.stories[book.story.key]); },
+    has: function (book) { var N = data(); return !!(N && book && book.story && !book.story.custom && N.stories[book.story.key]); },
     can: function (book, page) { return !!plan(book, page); },
     steps: function (book, page) {
       var items = plan(book, page);
