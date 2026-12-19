@@ -242,8 +242,17 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
   the default jobs again), logs (`OUT/tray.log`, `OUT/job-N.log`), "Start with Windows" (Startup shortcut, on by default).
   Pause/Stop reach the job via `OUT/control.json` (checked before every sentence; stop = exit code 3, job back to waiting).
   Your choice lives in `OUT/tray.json`; Quit keeps it, so a reboot resumes. Restart ends leftover narrate/check processes.
-  Add jobs by editing queue.json ({"label","py":"tts"|"main","script","args"}). Languages: IndexTTS-2.5 = English + Chinese
-  only, other languages need another engine wired into narrate.py first.
+  Add jobs by editing queue.json ({"label","py":"tts"|"cbx"|"main","script","args"}).
+- **Languages (2026-12-19, the user's ask: "choose a multilingual model"):** French, Spanish, Italian, Russian are read by
+  **Chatterbox Multilingual** (Resemble AI, MIT, emotion "exaggeration"; venv `C:/Users/arkvi/AI/chatterbox/.venv`):
+  `narrate.py --lang fr pages|names`, `check.py --lang fr`. Per-language settings in `tools/narrate/langs.py` (reference
+  voice: native Kokoro clips voice_fr/es/it.wav because the English one made French sound English; Russian uses voice.wav;
+  stand-in name, the reader's lines, name carrier sentence, mood words). Words come from `server_code/StoryText_<lang>.py`
+  ({g:..} forms filled per pronoun like LH.fill). Output `manifest.<lang>.json`, `names.<lang>.json`, `names-<lang>/`;
+  Russian names from `names_ru.txt` (Cyrillic). publish.py writes `theme/assets/narration-<lang>.js` (LH.NARRATION_L) and
+  `window.LH_NARR_V` in anvil.yaml; lh-i18n.js loads that file only in that language; R2 `vo/lhb-names-<lang>/`.
+  **Latvian: no recording** (no open model that speaks it may be used commercially; OmniVoice weights are CC-BY-NC) so
+  it keeps the device voice. Chatterbox audio carries Resemble's inaudible Perth watermark.
 - **Privacy:** legal kit 2026-12-18 (provider `arkvital_media_narrator`): the name clip is fetched by a code made from the
   first name. IndexTTS-2.5 = bilibili Model Use License (commercial OK under 100M MAU / RMB 1B revenue).
 
