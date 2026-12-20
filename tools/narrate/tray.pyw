@@ -194,7 +194,7 @@ class Recorder:
             seen = set()   # languages whose next job has been looked at (only that one may run)
             for j in q:
                 g, st = group(j), j.get("state")
-                if st in ("done", "failed") or g in seen:
+                if st in ("done", "failed", "later") or g in seen:   # "later": parked until "Run the checks now"
                     continue
                 seen.add(g)
                 if st != "waiting" or g in busy:
@@ -291,6 +291,8 @@ class Recorder:
         if failed and not waiting:
             return "fail", "A job failed: open the log", 0
         if not waiting:
+            if any(j.get("state") == "later" for j in read(QUEUE, [])):
+                return "idle", "Recordings done. Checks parked (Run the parked checks now)", 0
             return "idle", "All done. Nothing waiting.", 0
         return "run", "Starting...", len(waiting)
 
@@ -352,6 +354,17 @@ class Recorder:
         log("queued: look for new stories and names")
         self.refresh()
 
+    def run_checks(self, *_):
+        """Parked checks and re-recordings (state "later") go back in the queue."""
+        with self.lock:
+            q = read(QUEUE, [])
+            for j in q:
+                if j.get("state") == "later":
+                    j["state"] = "waiting"
+            write(QUEUE, q)
+        log("checks un-parked")
+        self.refresh()
+
     def retry_failed(self, *_):
         q = read(QUEUE, [])
         for j in q:
@@ -400,6 +413,8 @@ class Recorder:
             pystray.Menu.SEPARATOR,
             pystray.MenuItem("Power", power),
             pystray.MenuItem("Look for new stories and names", self.look_again),
+            pystray.MenuItem(lambda _: "Run the parked checks now (%d)" % sum(j.get("state") == "later" for j in read(QUEUE, [])),
+                             self.run_checks, visible=lambda _: any(j.get("state") == "later" for j in read(QUEUE, []))),
             pystray.MenuItem("Try failed jobs again", self.retry_failed,
                              visible=lambda _: any(j.get("state") == "failed" for j in read(QUEUE, []))),
             pystray.MenuItem("Open the log", lambda *_: os.startfile(str(self.current_log()))),
