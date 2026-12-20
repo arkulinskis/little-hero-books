@@ -146,20 +146,27 @@ class Recorder:
         if code == 0:
             self.set_state(job["id"], "done")
             log("done  #%d" % job["id"])
+        elif code == 4:                              # narrate.py asks for a fresh process (it slows down over time)
+            self.set_state(job["id"], "waiting")
+            log("fresh start #%d" % job["id"])
         elif code == 3 or self.wanted() != "run":   # stopped or quit: it will start again (and skip what's made)
             self.set_state(job["id"], "waiting")
             log("stopped #%d (will continue)" % job["id"])
+        elif code not in (1, 2) and job.get("crashes", 0) < 5:   # a native crash (GPU driver): try again, keeps its work
+            self.set_state(job["id"], "waiting", crashes=job.get("crashes", 0) + 1)
+            log("crashed #%d (exit %s), starting it again" % (job["id"], code))
         else:
             self.set_state(job["id"], "failed")
             log("FAILED #%d (exit %s): see job-%d.log" % (job["id"], code, job["id"]))
         self.refresh()
 
-    def set_state(self, jid, state):
+    def set_state(self, jid, state, **extra):
         with self.lock:
             q = read(QUEUE, [])
             for j in q:
                 if j.get("id") == jid:
                     j["state"] = state
+                    j.update(extra)
                     j["at"] = time.strftime("%Y-%m-%d %H:%M")
             write(QUEUE, q)
 

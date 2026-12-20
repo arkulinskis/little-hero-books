@@ -297,23 +297,31 @@ def tts():
 
 
 _cbx = None
+_said = 0
+FRESH_AFTER = 120   # sentences per process: Chatterbox slows down the longer one process runs (20 -> 3 tokens/s over
+                    # a night, 2026-12-19), so narrate.py leaves with exit code 4 and the tray starts it again at once
 
 
 def say_cbx(text, mood_name, seed, tmp):
     """Chatterbox Multilingual (other languages)."""
-    global _cbx
+    global _cbx, _said
     import torch
     import soundfile as sf
+    if _said >= FRESH_AFTER:
+        progress(status="restarting")
+        raise SystemExit(4)
+    _said += 1
     if _cbx is None:
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
         _cbx = ChatterboxMultilingualTTS.from_pretrained(device="cuda" if torch.cuda.is_available() else "cpu")
+        _cbx.prepare_conditionals(str(VOICE), exaggeration=0.5)   # the reference voice once, not per sentence
     ex, cfg, temp = LG.CBX_MOODS[mood_name]
     cap = LG.LANGS[LANG].get("calm")
     if cap:
         ex, temp = min(ex, cap[0]), min(temp, cap[1])
     torch.manual_seed(seed)
-    wav = _cbx.generate(text, language_id=LANG, audio_prompt_path=str(VOICE), exaggeration=ex, cfg_weight=cfg,
-                        temperature=temp)
+    with torch.inference_mode():
+        wav = _cbx.generate(text, language_id=LANG, exaggeration=ex, cfg_weight=cfg, temperature=temp)
     sf.write(str(tmp), wav.squeeze(0).detach().cpu().numpy(), _cbx.sr, subtype="PCM_16", format="WAV")
 
 
