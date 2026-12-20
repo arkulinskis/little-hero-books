@@ -410,9 +410,10 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
 ## Site frame (2026-12-20, the user's ask: "a christmas vibe without changing anything about the site")
 
 theme/assets/site-frame.js = a self-contained see-through overlay (`SiteFrame.show("christmas", {snow, strength})`,
-`hide()`, `define(name, build)` for more frames): pine garland + twinkling bulbs along the top (shallow, so header text
-stays clear), holly bows in the top corners, frosted edges, snow heaps in the bottom corners only (phone tab bar stays
-clear), <= 40 snowflakes on a canvas. pointer-events none, aria-hidden, not printed, pauses in hidden tabs, no snow or
+`hide()`, `define(name, build)` for more frames). User (2026-12-20, round 2): "more punchy, more in the corners, less in
+the middle; vertical window = smaller corners". So: CORNERS ONLY (fir branch fans, draped lights, swinging baubles, holly +
+bow on top; fir sprigs, a present and a bauble in a snow heap at the bottom), frost gathered in the corners, <= 28 flakes
+near the sides. Corner size (cornerSize): landscape 27% of height (120-240 px), portrait 28% of width (72-118 px). pointer-events none, aria-hidden, not printed, pauses in hidden tabs, no snow or
 twinkle under prefers-reduced-motion. No app CSS touched; any app can copy the file.
 Setting: app_settings key `site_frame` = {style, who: off|admins|season|everyone, snow}; server Admin.site_frame
 (public read) + admin_set_site_frame; client state.set_frame/_paint_frame (re-run in set_me, so admins-only shows on

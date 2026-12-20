@@ -4,13 +4,14 @@
  * scrolling pass straight through (pointer-events: none), screen readers skip it (aria-hidden), it never prints,
  * and it is not shown over full-screen content (the reader's Full screen covers it on its own).
  *
- *     SiteFrame.show("christmas")              garland + bulbs, holly bows, frosted corners, light snow
+ *     SiteFrame.show("christmas")              fir branches, lights, swinging baubles, holly + bows and presents in the
+ *                                              corners (smaller in tall windows), frosted corners, snow at the sides
  *     SiteFrame.show("christmas", {snow: false, strength: 0.7})   strength = opacity, 0.2 to 1 (default 0.9)
  *     SiteFrame.hide()
  *     SiteFrame.current()                       the frame on show, or null
  *     SiteFrame.styles                          the frames there are (add more with SiteFrame.define(name, build))
  *
- * Gentle on purpose: bulbs twinkle slowly, at most ~40 small flakes, snow pauses in a hidden tab, and visitors who
+ * Corners only, the middle stays clear. Gentle on purpose: bulbs twinkle and baubles swing slowly, at most ~28 small flakes, snow pauses in a hidden tab, and visitors who
  * ask for less motion (prefers-reduced-motion) get the frame still, without snow. Self-contained: copy this one
  * file into any app and call SiteFrame.show(...).
  */
@@ -24,27 +25,27 @@
   var live = null;     // {name, root, stop()}
 
   var CSS = [
-    ".sf-root{position:fixed;inset:0;pointer-events:none;z-index:" + Z + ";overflow:hidden;contain:strict}",
+    ".sf-root{position:fixed;inset:0;pointer-events:none;z-index:" + Z + ";overflow:hidden;contain:strict;--sf-c:200px}",
     ".sf-root *{pointer-events:none}",
     "@media print{.sf-root{display:none!important}}",
     ".sf-root{opacity:0;transition:opacity .6s ease}",
     ".sf-root.sf-in{opacity:var(--sf-strength,1)}",
-    /* frosted edge: a soft cool glow round the window, strongest in the corners */
-    ".sf-frost{position:absolute;inset:0;box-shadow:inset 0 0 28px 2px rgba(150,190,230,.30),inset 0 0 0 1.5px rgba(255,255,255,.35);",
-    "background:radial-gradient(120px 90px at 0 100%,rgba(235,245,255,.55),transparent 70%),",
-    "radial-gradient(120px 90px at 100% 100%,rgba(235,245,255,.55),transparent 70%),",
-    "radial-gradient(90px 70px at 0 0,rgba(235,245,255,.35),transparent 70%),",
-    "radial-gradient(90px 70px at 100% 0,rgba(235,245,255,.35),transparent 70%)}",
-    ".sf-garland{position:absolute;left:0;top:0;width:100%;height:28px;overflow:visible;filter:drop-shadow(0 2px 2px rgba(20,40,30,.25))}",
-    ".sf-bulb{transform-box:fill-box;transform-origin:center;animation:sf-twinkle 3.6s ease-in-out infinite}",
-    "@keyframes sf-twinkle{0%,100%{opacity:1}50%{opacity:.45}}",
-    ".sf-corner{position:absolute;top:-7px;width:62px;height:62px;filter:drop-shadow(0 2px 2px rgba(20,40,30,.25))}",
-    ".sf-corner.sf-l{left:-8px}.sf-corner.sf-r{right:-8px;transform:scaleX(-1)}",
-    ".sf-drift{position:absolute;bottom:-2px;width:190px;height:34px}",
-    ".sf-drift.sf-l{left:-6px}.sf-drift.sf-r{right:-6px;transform:scaleX(-1)}",
+    /* frost: a faint glow round the window that gathers in the corners; the middle stays clear */
+    ".sf-frost{position:absolute;inset:0;box-shadow:inset 0 0 16px rgba(150,190,230,.18);",
+    "background:radial-gradient(calc(var(--sf-c)*1.25) calc(var(--sf-c)*1.1) at 0 0,rgba(225,240,255,.45),transparent 70%),",
+    "radial-gradient(calc(var(--sf-c)*1.25) calc(var(--sf-c)*1.1) at 100% 0,rgba(225,240,255,.45),transparent 70%),",
+    "radial-gradient(calc(var(--sf-c)*1.1) calc(var(--sf-c)*.8) at 0 100%,rgba(235,245,255,.6),transparent 70%),",
+    "radial-gradient(calc(var(--sf-c)*1.1) calc(var(--sf-c)*.8) at 100% 100%,rgba(235,245,255,.6),transparent 70%)}",
+    ".sf-c{position:absolute;overflow:visible;filter:drop-shadow(0 3px 3px rgba(20,40,30,.28))}",
+    ".sf-top{top:0;width:var(--sf-c);height:var(--sf-c)}",
+    ".sf-bot{bottom:0;width:var(--sf-c);height:calc(var(--sf-c)*.6)}",
+    ".sf-l{left:0}.sf-r{right:0;transform:scaleX(-1)}",
+    ".sf-bulb{transform-box:fill-box;transform-origin:center;animation:sf-twinkle 3.2s ease-in-out infinite}",
+    "@keyframes sf-twinkle{0%,100%{opacity:1}50%{opacity:.4}}",
+    ".sf-swing{transform-box:view-box;animation:sf-swing 5.5s ease-in-out infinite}",
+    "@keyframes sf-swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}",
     ".sf-snow{position:absolute;inset:0;width:100%;height:100%}",
-    "@media (max-width:640px){.sf-garland{height:20px}.sf-corner{width:42px;height:42px}.sf-drift{width:120px;height:24px}}",
-    "@media (prefers-reduced-motion:reduce){.sf-bulb{animation:none}.sf-root{transition:none}}"
+    "@media (prefers-reduced-motion:reduce){.sf-bulb,.sf-swing{animation:none}.sf-root{transition:none}}"
   ].join("");
 
   function el(tag, attrs, parent) {
@@ -66,77 +67,112 @@
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
-  /* ---------- Christmas ---------- */
+  /* ---------- Christmas: everything happens in the four corners ---------- */
 
   var BULBS = ["#e2453c", "#f6c445", "#3fa35b", "#4a8fe0", "#f08a3c"];
 
-  /* The pine rope along the top: swags that dip between hooks, a bulb hanging from every swag. Redrawn on resize so
-     the swags always fit the width exactly. */
-  function drawGarland(svg) {
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var w = window.innerWidth, small = w <= 640;
-    var span = small ? 120 : 190, n = Math.max(2, Math.round(w / span)), step = w / n;
-    var top = small ? 1 : 2, dip = small ? 6 : 9;  // shallow: the bulbs stay above most header text
-    svg.setAttribute("viewBox", "0 0 " + w + " " + (small ? 20 : 28));
-    var d = "M0," + top;
-    for (var i = 0; i < n; i++) {
-      var x0 = i * step, x1 = x0 + step;
-      d += " Q" + (x0 + step / 2) + "," + (top + dip * 2) + " " + x1 + "," + top;
-    }
-    var g = el("g", {}, svg);
-    el("path", {d: d, fill: "none", stroke: "#1f5a3a", "stroke-width": small ? 6 : 7, "stroke-linecap": "round"}, g);
-    // needles: two broken strokes in lighter greens over the rope
-    el("path", {d: d, fill: "none", stroke: "#2f7d4f", "stroke-width": small ? 4 : 5, "stroke-dasharray": "3 4",
-      "stroke-linecap": "round"}, g);
-    el("path", {d: d, fill: "none", stroke: "#4c9a63", "stroke-width": small ? 2 : 2.5, "stroke-dasharray": "1.5 6",
-      "stroke-dashoffset": 2, "stroke-linecap": "round"}, g);
-    // bulbs: one at the bottom of each swag, one either side of it on the rope
-    var r = small ? 2.8 : 3.6, k = 0;
-    for (var j = 0; j < n; j++) {
-      var cx = j * step + step / 2;
-      [[-0.27, 0.62], [0, 1], [0.27, 0.62]].forEach(function (p) {
-        var x = cx + p[0] * step, y = top + dip * p[1] + 1;
-        var col = BULBS[k % BULBS.length];
-        el("rect", {x: x - r * 0.45, y: y - 1, width: r * 0.9, height: r * 0.7, rx: 1, fill: "#c9b37a"}, g);
-        el("ellipse", {cx: x, cy: y + r * 1.2, rx: r * 0.8, ry: r, fill: col, "class": "sf-bulb",
-          style: "animation-delay:" + (-((k * 0.73) % 3.6)).toFixed(2) + "s"}, g);
-        el("ellipse", {cx: x - r * 0.25, cy: y + r * 0.85, rx: r * 0.22, ry: r * 0.35, fill: "#fff", opacity: 0.6}, g);
-        k++;
-      });
-    }
+  /* Corner size from the window's shape: wide windows get big clusters, tall (portrait) ones small ones. */
+  function cornerSize() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var c = w >= h ? 0.27 * h : 0.28 * w;
+    return Math.round(Math.max(w >= h ? 120 : 72, Math.min(w >= h ? 240 : 118, c)));
   }
 
-  /* A holly sprig with a red bow for the top corners (the right one is the same, mirrored). */
-  function corner(side) {
-    var s = el("svg", {"class": "sf-corner sf-" + side, viewBox: "0 0 80 80"});
+  /* A fir branch: a stem with needles both sides, shorter towards the tip. deg: 0 = right, 90 = down. */
+  function branch(g, x, y, deg, len, needle, color, width) {
+    var a = deg * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), d = "M" + x + "," + y + " l" + (dx * len).toFixed(1) + "," + (dy * len).toFixed(1);
+    for (var t = 6; t < len; t += 4.5) {
+      var px = x + dx * t, py = y + dy * t, n = needle * (1 - 0.55 * t / len);
+      for (var side = -1; side <= 1; side += 2) {
+        var b = a + side * 0.95 + 0.25;  // needles lean towards the tip
+        d += " M" + px.toFixed(1) + "," + py.toFixed(1) + " l" + (Math.cos(b) * n).toFixed(1) + "," + (Math.sin(b) * n).toFixed(1);
+      }
+    }
+    el("path", {d: d, fill: "none", stroke: color, "stroke-width": width || 2.4, "stroke-linecap": "round"}, g);
+  }
+
+  function bauble(g, ax, ay, len, r, col, delay) {
+    var sw = el("g", {"class": "sf-swing", style: "transform-origin:" + ax + "px " + ay + "px;animation-delay:" + delay + "s"}, g);
+    el("line", {x1: ax, y1: ay, x2: ax, y2: ay + len, stroke: "#b8902f", "stroke-width": 1.3}, sw);
+    var cy = ay + len + r;
+    el("rect", {x: ax - r * 0.32, y: ay + len - 2, width: r * 0.64, height: r * 0.42, rx: 1.2, fill: "#d9b552", stroke: "#8a6a1e", "stroke-width": 0.8}, sw);
+    el("circle", {cx: ax, cy: cy, r: r, fill: col, stroke: "rgba(0,0,0,.25)", "stroke-width": 1}, sw);
+    el("path", {d: "M" + (ax - r) + "," + cy + " q" + r + "," + r * 0.45 + " " + 2 * r + ",0", fill: "none", stroke: "rgba(255,255,255,.55)", "stroke-width": r * 0.16}, sw);
+    el("ellipse", {cx: ax - r * 0.38, cy: cy - r * 0.4, rx: r * 0.26, ry: r * 0.18, fill: "#fff", opacity: 0.75, transform: "rotate(-35 " + (ax - r * 0.38) + " " + (cy - r * 0.4) + ")"}, sw);
+  }
+
+  function holly(g, x, y, k) {
     var leaf = "M0,0 q6,-5 12,-2 q2,-5 8,-4 q-1,5 3,8 q-5,2 -4,8 q-6,-2 -9,2 q-1,-6 -10,-12z";
-    el("path", {d: leaf, fill: "#2f7d4f", stroke: "#1f5a3a", "stroke-width": 1.2, transform: "translate(18,10) rotate(28)"}, s);
-    el("path", {d: leaf, fill: "#3b8f5c", stroke: "#1f5a3a", "stroke-width": 1.2, transform: "translate(12,26) rotate(70)"}, s);
-    el("path", {d: leaf, fill: "#2f7d4f", stroke: "#1f5a3a", "stroke-width": 1.2, transform: "translate(30,6) rotate(-8)"}, s);
-    // berries
-    [[26, 24], [31, 21], [30, 28]].forEach(function (p) {
-      el("circle", {cx: p[0], cy: p[1], r: 3.6, fill: "#d8322f", stroke: "#8e1d1b", "stroke-width": 0.8}, s);
-      el("circle", {cx: p[0] - 1.1, cy: p[1] - 1.2, r: 1, fill: "#fff", opacity: 0.7}, s);
+    [[0, 0, 20, "#2f7d4f"], [-6, 14, 70, "#3b8f5c"], [12, -4, -10, "#2f7d4f"]].forEach(function (l) {
+      el("path", {d: leaf, fill: l[3], stroke: "#1f5a3a", "stroke-width": 1.1,
+        transform: "translate(" + (x + l[0] * k) + "," + (y + l[1] * k) + ") scale(" + k + ") rotate(" + l[2] + ")"}, g);
     });
-    // bow
-    el("path", {d: "M8,8 q10,-8 14,4 q-10,6 -14,-4z", fill: "#e2453c", stroke: "#8e1d1b", "stroke-width": 1}, s);
-    el("path", {d: "M22,12 q12,-6 12,6 q-8,2 -12,-6z", fill: "#e2453c", stroke: "#8e1d1b", "stroke-width": 1}, s);
-    el("path", {d: "M20,13 l-6,16 l4,-2 l2,4z M22,13 l4,15 l2,-4 l4,1z", fill: "#c83a32", stroke: "#8e1d1b", "stroke-width": 0.8}, s);
-    el("circle", {cx: 21, cy: 12.5, r: 3, fill: "#c83a32", stroke: "#8e1d1b", "stroke-width": 1}, s);
+    [[8, 14], [13, 11], [12, 18]].forEach(function (b) {
+      el("circle", {cx: x + b[0] * k, cy: y + b[1] * k, r: 3.4 * k, fill: "#d8322f", stroke: "#8e1d1b", "stroke-width": 0.8}, g);
+      el("circle", {cx: x + (b[0] - 1) * k, cy: y + (b[1] - 1.1) * k, r: 0.9 * k, fill: "#fff", opacity: 0.7}, g);
+    });
+  }
+
+  function bow(g, x, y, k) {
+    var t = "translate(" + x + "," + y + ") scale(" + k + ")", b = el("g", {transform: t}, g);
+    el("path", {d: "M0,0 q-16,-14 -20,0 q4,12 20,0z", fill: "#e2453c", stroke: "#8e1d1b", "stroke-width": 1.2}, b);
+    el("path", {d: "M0,0 q16,-14 20,0 q-4,12 -20,0z", fill: "#e2453c", stroke: "#8e1d1b", "stroke-width": 1.2}, b);
+    el("path", {d: "M-2,1 l-9,22 l5,-2 l3,5z M2,1 l8,21 l2,-5 l5,2z", fill: "#c83a32", stroke: "#8e1d1b", "stroke-width": 1}, b);
+    el("circle", {cx: 0, cy: 0, r: 4.2, fill: "#c83a32", stroke: "#8e1d1b", "stroke-width": 1.2}, b);
+  }
+
+  /* Top corner, drawn as the top-left (the right one is mirrored): a fan of fir branches, a string of lights draped
+     across it, baubles swinging from the branches, holly and a red bow right in the corner. viewBox 200 x 200. */
+  function topCorner(side) {
+    var s = el("svg", {"class": "sf-c sf-top sf-" + side, viewBox: "0 0 200 200"});
+    var g = el("g", {}, s);
+    [[3, 196], [24, 150], [46, 128], [66, 150], [87, 196]].forEach(function (b) { branch(g, -6, -6, b[0], b[1], 15, "#1d4d33", 2.8); });
+    [[12, 170], [35, 135], [56, 135], [78, 170]].forEach(function (b) { branch(g, -6, -6, b[0], b[1], 12, "#2c6e46", 2.4); });
+    [[6, 120], [30, 95], [60, 95], [84, 120]].forEach(function (b) { branch(g, -2, -2, b[0], b[1], 8, "#56a06a", 1.8); });
+    // a string of lights draped over the branches
+    var x0 = 182, y0 = 2, cx = 58, cy = 58, x1 = 2, y1 = 182;  // draped over the branches, ends tucked into the edges
+    el("path", {d: "M" + x0 + "," + y0 + " Q" + cx + "," + cy + " " + x1 + "," + y1, fill: "none", stroke: "#20372a", "stroke-width": 1.4}, g);
+    for (var i = 1; i < 11; i++) {
+      var t = i / 11, u = 1 - t;
+      var bx = u * u * x0 + 2 * u * t * cx + t * t * x1, by = u * u * y0 + 2 * u * t * cy + t * t * y1;
+      el("ellipse", {cx: bx, cy: by + 4, rx: 3.6, ry: 4.8, fill: BULBS[i % BULBS.length], "class": "sf-bulb",
+        style: "animation-delay:" + (-(i * 0.71) % 3.2).toFixed(2) + "s"}, g);
+      el("circle", {cx: bx - 1, cy: by + 2.5, r: 1, fill: "#fff", opacity: 0.7}, g);
+    }
+    bauble(g, 128, 14, 30, 13, "#e2453c", -1.2);
+    bauble(g, 166, 6, 16, 9, "#f6c445", -3.1);
+    bauble(g, 62, 58, 30, 11, "#4a8fe0", -0.4);
+    bauble(g, 18, 118, 22, 9, "#f6c445", -2.2);
+    holly(g, 26, 22, 1.6);
+    bow(g, 24, 20, 1.25);
     return s;
   }
 
-  /* A soft heap of snow in a bottom corner (bottom middle stays clear: phone tab bars live there). */
-  function drift(side) {
-    var s = el("svg", {"class": "sf-drift sf-" + side, viewBox: "0 0 190 34", preserveAspectRatio: "none"});
-    el("path", {d: "M0,34 L0,8 Q30,-2 62,10 Q92,20 122,22 Q160,25 190,34 Z", fill: "rgba(255,255,255,.88)",
-      stroke: "rgba(140,170,205,.55)", "stroke-width": 1.2}, s);
-    el("path", {d: "M10,13 Q34,5 58,13", fill: "none", stroke: "rgba(255,255,255,.95)", "stroke-width": 2,
-      "stroke-linecap": "round"}, s);
+  /* Bottom corner (bottom-left; mirrored on the right): fir sprigs, a little present and a bauble in a heap of snow.
+     viewBox 200 x 120. */
+  function bottomCorner(side) {
+    var s = el("svg", {"class": "sf-c sf-bot sf-" + side, viewBox: "0 0 200 120"});
+    var g = el("g", {}, s);
+    [[-100, 100], [-82, 112], [-62, 100], [-42, 88], [-22, 70]].forEach(function (b) { branch(g, 12, 124, b[0], b[1], 13, "#1d4d33", 2.6); });
+    [[-72, 80], [-50, 70], [-30, 60]].forEach(function (b) { branch(g, 14, 122, b[0], b[1], 9, "#3b8f5c", 2); });
+    // a present
+    el("rect", {x: 58, y: 66, width: 40, height: 34, rx: 3, fill: "#e2453c", stroke: "#8e1d1b", "stroke-width": 1.4}, g);
+    el("rect", {x: 74, y: 66, width: 8, height: 34, fill: "#f6c445"}, g);
+    el("rect", {x: 55, y: 60, width: 46, height: 10, rx: 2.5, fill: "#ef5a4c", stroke: "#8e1d1b", "stroke-width": 1.4}, g);
+    el("rect", {x: 74, y: 60, width: 8, height: 10, fill: "#f6c445"}, g);
+    bow(g, 78, 59, 0.7);
+    // the snow heap in front
+    el("path", {d: "M0,120 L0,74 Q22,62 46,78 Q70,94 104,92 Q150,90 200,120 Z", fill: "rgba(255,255,255,.95)",
+      stroke: "rgba(140,170,205,.6)", "stroke-width": 1.3}, g);
+    el("path", {d: "M8,76 Q26,66 44,78", fill: "none", stroke: "#fff", "stroke-width": 2.5, "stroke-linecap": "round"}, g);
+    el("circle", {cx: 128, cy: 96, r: 9, fill: "#3fa35b", stroke: "rgba(0,0,0,.25)", "stroke-width": 1}, g);
+    el("ellipse", {cx: 125, cy: 93, rx: 2.4, ry: 1.6, fill: "#fff", opacity: 0.75}, g);
+    el("path", {d: "M112,103 Q128,97 146,104 L146,110 L112,110Z", fill: "#fff"}, g);
     return s;
   }
 
-  /* Light snow on a canvas: few, small, slow flakes with a faint blue edge so they show on white pages too. */
+  /* Snow near the sides only (the middle stays clear): few, small, slow flakes with a faint blue edge so they show
+     on white pages too. */
   function snow(root) {
     var c = document.createElement("canvas");
     c.className = "sf-snow";
@@ -147,12 +183,13 @@
       W = window.innerWidth; H = window.innerHeight;
       c.width = W * dpr; c.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var want = Math.round(Math.min(40, Math.max(14, W * H / 32000)));
+      var want = Math.round(Math.min(28, Math.max(10, W * H / 45000)));
       while (flakes.length < want) flakes.push(flake(true));
       flakes.length = want;
     }
     function flake(anywhere) {
-      return {x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: 1 + Math.random() * 2.2,
+      var d = Math.min(W, 1400) * 0.28 * Math.pow(Math.random(), 1.6);
+      return {x: Math.random() < 0.5 ? d : W - d, y: anywhere ? Math.random() * H : -6, r: 1 + Math.random() * 2.2,
         v: 12 + Math.random() * 22, sway: Math.random() * 6.28, a: 0.55 + Math.random() * 0.4};
     }
     function frame(t) {
@@ -195,18 +232,15 @@
     var frost = document.createElement("div");
     frost.className = "sf-frost";
     root.appendChild(frost);
-    root.appendChild(drift("l"));
-    root.appendChild(drift("r"));
     if (opts.snow !== false && !lessMotion()) stops.push(snow(root));
-    var g = el("svg", {"class": "sf-garland", preserveAspectRatio: "none"});
-    root.appendChild(g);
-    drawGarland(g);
-    var t = 0;
-    function resized() { clearTimeout(t); t = setTimeout(function () { drawGarland(g); }, 120); }
-    window.addEventListener("resize", resized);
-    stops.push(function () { window.removeEventListener("resize", resized); });
-    root.appendChild(corner("l"));
-    root.appendChild(corner("r"));
+    root.appendChild(bottomCorner("l"));
+    root.appendChild(bottomCorner("r"));
+    root.appendChild(topCorner("l"));
+    root.appendChild(topCorner("r"));
+    function sized() { root.style.setProperty("--sf-c", cornerSize() + "px"); }
+    sized();
+    window.addEventListener("resize", sized);
+    stops.push(function () { window.removeEventListener("resize", sized); });
     return function () { stops.forEach(function (f) { f(); }); };
   });
 
