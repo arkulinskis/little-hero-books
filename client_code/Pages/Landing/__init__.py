@@ -50,8 +50,9 @@ YT_VIDEO = "GGIkFuY4_pc"
 
 class Landing(LandingTemplate):
     """The front page, dressed by the season's theme (themes.py: words, look, featured stories to read at once with no
-    account): the promise, an open book starring an example kid (they take turns), the Christmas gift strip (15 Nov
-    to 26 Dec), every cover redrawn with whoever you tap, features (the studio's counts come from LH.OPTIONS), safety, FAQ."""
+    account): the promise, an open book starring an example kid (they take turns: only the hero book changes, with a
+    fade, 2026-12-20), the Christmas gift strip (15 Nov to 26 Dec), every cover redrawn with whoever you tap (only
+    then: covers never change by themselves, the user found that distracting), features (the studio's counts come from LH.OPTIONS), safety, FAQ."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -61,7 +62,8 @@ class Landing(LandingTemplate):
         self.member_cta.visible = bool(me)
         if me:
             state.set_attr(self.band_link, "href", "#studio/new")
-        self._at = 0
+        self._at = 0        # who stars in the hero book (takes turns)
+        self._turn = 0      # bumps on every swap, so a late fade step from an older swap does nothing
         self._paused = False
         self.pals_panel.add_event_handler("x-pick", self._pick)
         if window.UI.reducedMotion():
@@ -88,7 +90,8 @@ class Landing(LandingTemplate):
         self.dom_nodes["count_feat"].textContent = str(n)
         self.dom_nodes["studio_feat"].textContent = studio_counts()
         self.gift_strip.visible = books.in_span(books.GIFT_SEASON)
-        self._show(0)
+        self._hero_book(0)
+        self._covers(0)
 
     def _play(self, event):
         """Swap the video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""
@@ -97,26 +100,59 @@ class Landing(LandingTemplate):
             'title="Little Hero App video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
             'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
 
-    def _show(self, i):
-        self._at = i % len(PALS)
-        pal = PALS[self._at]
+    def _draw_hero(self, pal):
         self.art_scene.hero = pal
         self.art_face.look = pal["look"]
         self.art_name.text = pal["name"]
         self.dom_nodes["art_text"].innerHTML = window.LH.fillHtml(window.LH.t(self._theme.art_text), pal)
-        self.art_book.classes["lpx-fade"] = False
-        window.requestAnimationFrame(lambda t: self.art_book.classes.add("lpx-fade"))
+
+    def _hero_book(self, i, fade=False):
+        """The open book at the top: the kid i stars. With fade: out (CSS .lpx-out), swap, then back in once a 3D
+        picture has rendered (its paper placeholder .l3-wait is gone), at most ~1.5 s later."""
+        self._at = i % len(PALS)
+        pal = PALS[self._at]
+        art = self.dom_nodes["art"]
+        if not fade or window.UI.reducedMotion():
+            self._draw_hero(pal)
+            art.classList.remove("lpx-out")
+            return
+        self._turn += 1
+        turn = self._turn
+        art.classList.add("lpx-out")
+
+        def back_in(tries):
+            if turn != self._turn:
+                return
+            if tries > 0 and art.querySelector(".l3-wait"):
+                window.setTimeout(lambda: back_in(tries - 1), 100)
+                return
+            art.classList.remove("lpx-out")
+
+        def swap():
+            if turn != self._turn:
+                return
+            self._draw_hero(pal)
+            window.setTimeout(lambda: back_in(15), 60)
+
+        window.setTimeout(swap, 460)  # the fade-out time in app.css (.lpx-swap)
+
+    def _covers(self, i):
+        """Every cover below (shelf, featured stories, gift) redrawn with kid i: only when the page opens and when
+        someone taps a face, never on the timer."""
+        pal = PALS[i % len(PALS)]
         self.shelf_panel.items = [{"story": s, "hero": pal} for s in self._shelf[:SHELF_MAX]]
         self.featured_panel.items = [{"story": s, "hero": pal} for s in self._featured]
         if self.gift_strip.visible:
             self.dom_nodes["gift_art"].innerHTML = window.LH.giftSvg(pal, {"wrap": "christmas"})
-        self.pals_panel.items = [{"pal": p, "on": n == self._at, "index": n} for n, p in enumerate(PALS)]
+        self.pals_panel.items = [{"pal": p, "on": n == i % len(PALS), "index": n} for n, p in enumerate(PALS)]
 
     def _pick(self, index, **event_args):
         self._paused = True
-        self._show(index)
+        self._covers(index)
+        if index % len(PALS) != self._at:
+            self._hero_book(index, fade=True)
 
     @handle("pal_timer", "tick")
     def pal_timer_tick(self, **event_args):
         if not self._paused and not window.document.hidden:
-            self._show(self._at + 1)
+            self._hero_book(self._at + 1, fade=True)

@@ -23,14 +23,14 @@
               <span><i class="ic ic-check"></i>Print-ready PDF</span>
             </div>
           </div>
-          <div aria-hidden="true" class="lp-art">
+          <div aria-hidden="true" class="lp-art" anvil:dom-node="art">
             <div class="lpx-book" anvil:name="art_book">
-              <div class="l"><div class="pic">
+              <div class="l"><div class="pic lpx-swap">
                   <anvil-component type="Little_Hero_App.Components.Scene" name="art_scene" prop:story_key="bears" prop:page="3" prop:align="right"></anvil-component>
                 </div></div>
-              <div class="r"><p anvil:dom-node="art_text"></p><div class="num" anvil:dom-node="art_num">4</div></div>
+              <div class="r"><p class="lpx-swap" anvil:dom-node="art_text"></p><div class="num" anvil:dom-node="art_num">4</div></div>
             </div>
-            <div class="lpx-sticker s1">
+            <div class="lpx-sticker s1 lpx-swap">
               <span class="face"><anvil-component type="Little_Hero_App.Components.Avatar" name="art_face" prop:crop="head"></anvil-component></span>
               <span><anvil-component type="Label" name="art_name" prop:role='["sticker-name"]'></anvil-component><small>the hero of every page</small></span>
             </div>

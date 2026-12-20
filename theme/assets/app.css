@@ -532,6 +532,10 @@ body { background-image: radial-gradient(var(--c-dot) 1.3px, transparent 1.6px) 
 .lp-proof span { display: inline-flex; gap: 6px; align-items: center; }
 .lp-proof :is(.ui-ic, .ic) { color: var(--c-good); }
 .lp-art { position: relative; aspect-ratio: 1 / .78; }
+/* the example kids take turns in the hero book: the picture, words and name sticker fade out, swap, fade back in */
+.lpx-swap { transition: opacity .45s ease; }
+.lp-art.lpx-out .lpx-swap { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .lpx-swap { transition: none; } }
 .lpx-book { position: absolute; inset: 6% 2% 12% 3%; display: grid; grid-template-columns: 1.15fr 1fr; transform: rotate(-3deg); filter: drop-shadow(8px 8px 0 var(--c-edge)); }
 .lpx-book > div { background: #fff8ec; border: 3px solid #2b2350; display: grid; align-content: center; padding: 12px; color: #2b2350; }
 .lpx-book .l { border-radius: 18px 4px 4px 18px; border-right-width: 1.5px; }

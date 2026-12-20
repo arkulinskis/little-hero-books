@@ -40,6 +40,11 @@
     // ---- landing
     await page('#landing', () => $$('.lh-cover').length >= 18, 'landing covers');
     ok($$('.lp-pal').length === 5, 'landing: 18 covers and 5 example kids');
+    // the example kids take turns in the hero book only (timer 4.2 s): the covers below stay as they are, the book fades
+    const firstCover = $('.lh-cover'), firstName = $('.lpx-sticker.s1').textContent;
+    await until(() => document.querySelector('.lp-art.lpx-out'), 'hero book fades out', 9000);
+    await until(() => !document.querySelector('.lp-art.lpx-out') && $('.lpx-sticker.s1').textContent !== firstName, 'hero book fades back in with the next kid', 5000);
+    ok($('.lh-cover') === firstCover, 'landing: the hero book takes turns with a fade, the covers below are not redrawn');
     $$('.lp-pal')[2].click();
     await until(() => $('.lpx-sticker.s1') && /Amara/.test($('.lpx-sticker.s1').textContent), 'landing switches hero');
     ok(true, 'landing: tapping a kid redraws the shelf');

@@ -717,7 +717,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="qgsqghg" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=fbad1459bf">
-    <link rel="stylesheet" href="_/theme/app.css?v=8893b78ea4">
+    <link rel="stylesheet" href="_/theme/app.css?v=0419d3788e">
     <script src="_/theme/lh-kit.js?v=cc635acbd9"></script>
     <script>window.LH_I18N_V = {"fr":"e70c8f56c2","es":"08feaf1637","it":"c938352d91","ru":"93fc2f3ced","lv":"63cf13ee43"};</script>
     <script src="_/theme/lh-i18n.js?v=46eec91e8f"></script>
@@ -744,7 +744,7 @@ native_deps:
     };</script>
     <script src="_/theme/lh-3d-boot.js?v=0d002f01a9"></script>
     <!-- Site frame: see-through seasonal frame over every page (Admin -> Site frame) -->
-    <script src="_/theme/site-frame.js?v=b3040dbffa"></script>
+    <script src="_/theme/site-frame.js?v=563413657d"></script>
 package_name: Little_Hero_App
 runtime_options:
   client_version: '3'
