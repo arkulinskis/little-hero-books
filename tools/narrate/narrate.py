@@ -241,8 +241,8 @@ def uid_of(text, verse):
 
 
 # ------------------------------------------------------------------ pause / stop / progress (the tray app, tray.pyw)
-CONTROL = OUT / "control.json"     # {"state": "run" | "pause" | "stop"}: written by the tray, read between sentences
-PROGRESS = OUT / "progress.json"   # what the tray shows
+CONTROL = Path(os.environ.get("LHB_CONTROL", str(OUT / "control.json")))     # {"state": "run" | "pause" | "stop"}: from the tray
+PROGRESS = Path(os.environ.get("LHB_PROGRESS", str(OUT / "progress.json")))  # what the tray shows (one file per tray slot)
 
 
 def control():

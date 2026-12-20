@@ -243,6 +243,10 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
   Pause/Stop reach the job via `OUT/control.json` (checked before every sentence; stop = exit code 3, job back to waiting).
   Your choice lives in `OUT/tray.json`; Quit keeps it, so a reboot resumes. Restart ends leftover narrate/check processes.
   Add jobs by editing queue.json ({"label","py":"tts"|"cbx"|"main","script","args"}).
+  **Power menu (2026-12-19):** `OUT/power.json` gentle | night (default: full power 23:00-07:00 or 15 min idle) | full.
+  Full power = normal priority (applied to the venv launcher's child too) + keep the PC awake while a job runs. Two
+  jobs at once is built in but off (`MAX_SLOTS = 1`): two Chatterbox processes overflow the 8 GB card. narrate.py
+  restarts itself every 120 sentences (exit 4) because Chatterbox slows ~7x over a long run; native crashes retry 5x.
 - **Languages (2026-12-19, the user's ask: "choose a multilingual model"):** French, Spanish, Italian, Russian are read by
   **Chatterbox Multilingual** (Resemble AI, MIT, emotion "exaggeration"; venv `C:/Users/arkvi/AI/chatterbox/.venv`):
   `narrate.py --lang fr pages|names`, `check.py --lang fr`. Per-language settings in `tools/narrate/langs.py` (reference

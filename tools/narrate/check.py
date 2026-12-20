@@ -134,7 +134,9 @@ def main():
             for s in u["sentences"]:
                 reseed[s["h"]] = int(s["seed"]) + 101
             (OUT / "units" / (uid + ".json")).unlink(missing_ok=True)
-        (OUT / "reseed.json").write_text(json.dumps(reseed, indent=0))
+        now = json.loads((OUT / "reseed.json").read_text()) if (OUT / "reseed.json").exists() else {}
+        now.update(reseed)   # another language's check may have written meanwhile (tray full power)
+        (OUT / "reseed.json").write_text(json.dumps(now, indent=0))
         print("reseeded: rerun narrate.py pages to record them again")
 
 
