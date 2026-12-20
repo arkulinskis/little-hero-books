@@ -8,6 +8,7 @@
     state.store_get/store_set  this browser's storage (same keys as the JavaScript version, so drafts carry over)
     state.set_theme(t)         "auto", "light" or "dark"
     state.confetti()           the celebration from the drawing engine
+    state.set_frame(f)         the site frame setting {style, who, snow} (Admin -> Site frame); shows or hides it
     state.set_attr(c, name, v) an HTML attribute on a component's root (href on a named <a>, aria-label ...)
 """
 import anvil.js
@@ -15,7 +16,7 @@ import anvil.server
 from anvil import Notification
 from anvil.js import window
 
-_state = {"me": None}
+_state = {"me": None, "frame": None}
 
 
 def me():
@@ -25,6 +26,34 @@ def me():
 def set_me(value):
     _state["me"] = value or None
     window.LH.lab3d.allow(True)  # 3D pictures (theme/assets/lh-3d-boot.js): everyone, on by default (2026-12-18)
+    _paint_frame()  # "admins only" frames appear / go away on sign in and out
+
+
+def set_frame(value):
+    _state["frame"] = value or None
+    _paint_frame()
+
+
+def frame():
+    return _state["frame"]
+
+
+def _paint_frame():
+    """The see-through seasonal frame over every page (theme/assets/site-frame.js). who: off, admins (a preview only
+    admins see), season (everyone, 15 Nov to 31 Dec), everyone."""
+    f = _state["frame"] or {}
+    who = f.get("who") or "off"
+    show = who == "everyone" or (who == "admins" and is_admin())
+    if who == "season":
+        from . import books
+        show = books.in_span(books.SEASONS["christmas"])
+    sf = window.get("SiteFrame")
+    if not sf:
+        return
+    if show:
+        sf.show(f.get("style") or "christmas", {"snow": f.get("snow", True) is not False})
+    else:
+        sf.hide()
 
 
 def is_admin():

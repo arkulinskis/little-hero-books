@@ -126,6 +126,19 @@ ok(call("set_enabled", bob.get_id(), True))
 ok(call("set_admin", bob.get_id(), False))
 assert bob["is_admin"] is False
 
+# site frame (Admin -> Site frame): anyone reads it, only admins change it
+as_user(None)
+assert call("site_frame") == {"style": "christmas", "who": "off", "snow": True}
+as_user(ana)
+assert denied("admin_set_site_frame", "everyone")
+as_user(admin)
+assert ok(call("admin_set_site_frame", "admins"))["frame"]["who"] == "admins"
+assert ok(call("admin_set_site_frame", None, False))["frame"] == {"style": "christmas", "who": "admins", "snow": False}
+bad(call("admin_set_site_frame", "nobody-knows"))
+bad(call("admin_set_site_frame", None, None, "halloween"))
+as_user(None)
+assert call("site_frame")["who"] == "admins"
+
 # ---------------------------------------------------------------------------------- the stories
 import re  # noqa: E402
 St = M["Stories"]
@@ -837,7 +850,7 @@ if "legal_server" in M:
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_story", "get_hero", "get_library", "get_book",
-          "get_shared_book", "gift_opened", "get_cartoons", "get_cartoon"}
+          "get_shared_book", "gift_opened", "get_cartoons", "get_cartoon", "site_frame"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

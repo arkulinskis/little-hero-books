@@ -9,6 +9,7 @@
         <a href="#admin/users" anvil:name="tab_users"><i class="ic ic-users"></i>Users</a>
         <a href="#admin/painting" anvil:name="tab_painting"><i class="ic ic-palette"></i>Painting</a>
         <a href="#admin/lab" anvil:name="tab_lab"><i class="ic ic-sparkle"></i>3D lab</a>
+        <a href="#admin/frame" anvil:name="tab_frame"><i class="ic ic-gift"></i>Site frame</a>
         <a href="#admin/demo" anvil:name="tab_demo"><i class="ic ic-database"></i>Demo data</a>
       </nav>
     
@@ -92,6 +93,24 @@
           <h3 class="ad-lab-h">Every picture, side by side</h3>
           <p class="muted">Tap a picture to swap between the 3D render and the drawing it was made from. The name under it is handy for notes.</p>
           <div anvil:name="lab_gallery" class="l3-gallery"></div>
+        </div>
+      </div>
+    
+      <div anvil:name="frame_part">
+        <div class="ui-card ui-narrow ad-frame">
+          <h3>Site frame</h3>
+          <p class="muted">A see-through Christmas frame laid over every page: a pine garland with twinkling bulbs along the top, holly in the corners, frosted edges, a little snow. Nothing on the site changes under it, and it never gets in the way: taps and scrolling go straight through, it isn't printed, it hides in full screen, and visitors who ask their device for less motion get it without snow or twinkling.</p>
+          <p class="fine-print">Who sees it</p>
+          <div class="ui-row">
+            <anvil-component type="Button" name="frame_off" prop:text="Off" prop:role='["btn","btn-sm"]'></anvil-component>
+            <anvil-component type="Button" name="frame_admins" prop:text="Only admins (preview)" prop:role='["btn","btn-sm"]'></anvil-component>
+            <anvil-component type="Button" name="frame_season" prop:text="Everyone, 15 Nov to 31 Dec" prop:role='["btn","btn-sm"]'></anvil-component>
+            <anvil-component type="Button" name="frame_everyone" prop:text="Everyone, now" prop:role='["btn","btn-sm"]'></anvil-component>
+          </div>
+          <div class="ui-row">
+            <anvil-component type="Button" name="frame_snow" prop:text="Snow" prop:role='["btn","btn-sm"]'></anvil-component>
+          </div>
+          <anvil-component type="Label" name="frame_note" prop:role='["fine-print"]'></anvil-component>
         </div>
       </div>
     

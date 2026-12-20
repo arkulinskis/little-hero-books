@@ -15,3 +15,4 @@ state.set_me(anvil.server.call("get_me", window.LH.lang or "en"))  # the languag
 if state.me():
     legal.refresh_soon()
 router.start()
+state.set_frame(state.call_quiet("site_frame"))  # the seasonal frame (Admin -> Site frame), after the page is up

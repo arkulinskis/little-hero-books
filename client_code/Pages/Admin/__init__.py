@@ -5,22 +5,23 @@ from anvil.js import window
 from ._anvil_designer import AdminTemplate
 from ... import lh, state
 
-TABS = ["overview", "library", "feedback", "users", "painting", "lab", "demo"]
+TABS = ["overview", "library", "feedback", "users", "painting", "lab", "frame", "demo"]
 
 
 class Admin(AdminTemplate):
     """#admin/<tab>: overview numbers, the story library's stats, the old feedback inbox, users (admin / active
-    switches), the painting studio (Image Enhancer address, secrets, connection check), the 3D lab (theme/assets/lh-3d-boot.js) and the demo data. Each tab is its own address, so the browser's back button works."""
+    switches), the painting studio (Image Enhancer address, secrets, connection check), the 3D lab (theme/assets/lh-3d-boot.js), the site frame (theme/assets/site-frame.js) and the demo data. Each tab is its own address, so the browser's back button works."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
         self.tab = args[0] if args and args[0] in TABS else "overview"
         self._filter = "new"
         parts = {"overview": self.overview_part, "library": self.library_part, "feedback": self.feedback_part,
-                 "users": self.users_part, "painting": self.painting_part, "lab": self.lab_part, "demo": self.demo_part}
+                 "users": self.users_part, "painting": self.painting_part, "lab": self.lab_part, "frame": self.frame_part,
+                 "demo": self.demo_part}
         tabs = {"overview": self.tab_overview, "library": self.tab_library, "feedback": self.tab_feedback,
                 "users": self.tab_users, "painting": self.tab_painting, "lab": self.tab_lab,
-                "demo": self.tab_demo}
+                "frame": self.tab_frame, "demo": self.tab_demo}
         for name in TABS:
             parts[name].visible = name == self.tab
             tabs[name].classes["on"] = name == self.tab
@@ -157,6 +158,49 @@ class Admin(AdminTemplate):
     def lab_still_button_click(self, **event_args):
         state.store_set("lh3d-still", not state.store_get("lh3d-still", False))
         self._lab()
+
+    # ---- site frame
+    FRAME_NOTES = {"off": "Off: nobody sees the frame.",
+                   "admins": "Only admins see it (you can see it now). Families see the site as usual.",
+                   "season": "Everyone sees it from 15 November to 31 December, then it goes away by itself.",
+                   "everyone": "Everyone sees it now, until you switch it off."}
+
+    def _frame(self):
+        f = state.frame() or state.call("site_frame") or {}
+        state.set_frame(f)
+        who, snow = f.get("who") or "off", f.get("snow", True) is not False
+        for key, btn in (("off", self.frame_off), ("admins", self.frame_admins), ("season", self.frame_season),
+                         ("everyone", self.frame_everyone)):
+            btn.role = ["btn", "btn-sm", "btn-on" if who == key else "btn-off"]
+        self.frame_snow.role = ["btn", "btn-sm", "btn-on" if snow else "btn-off", "ic-check" if snow else "ic-plus"]
+        self.frame_note.text = self.FRAME_NOTES[who]
+
+    def _set_frame(self, **change):
+        r = state.call("admin_set_site_frame", change.get("who"), change.get("snow"))
+        if r:
+            state.set_frame(r["frame"])
+            self._frame()
+
+    @handle("frame_off", "click")
+    def frame_off_click(self, **event_args):
+        self._set_frame(who="off")
+
+    @handle("frame_admins", "click")
+    def frame_admins_click(self, **event_args):
+        self._set_frame(who="admins")
+
+    @handle("frame_season", "click")
+    def frame_season_click(self, **event_args):
+        self._set_frame(who="season")
+
+    @handle("frame_everyone", "click")
+    def frame_everyone_click(self, **event_args):
+        self._set_frame(who="everyone")
+
+    @handle("frame_snow", "click")
+    def frame_snow_click(self, **event_args):
+        f = state.frame() or {}
+        self._set_frame(snow=not (f.get("snow", True) is not False))
 
     # ---- demo data
     def _demo(self):

@@ -743,6 +743,8 @@ native_deps:
       'lh3d-things.glb': '_/theme/lh3d-things.glb?v=359e0626f6'
     };</script>
     <script src="_/theme/lh-3d-boot.js?v=0d002f01a9"></script>
+    <!-- Site frame: see-through seasonal frame over every page (Admin -> Site frame) -->
+    <script src="_/theme/site-frame.js?v=d26d4c882e"></script>
 package_name: Little_Hero_App
 runtime_options:
   client_version: '3'

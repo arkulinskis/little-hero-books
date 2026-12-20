@@ -89,3 +89,40 @@ def demo_remove():
     C.require_admin()
     DemoData.remove()
     return C.ok(demo={"state": DemoData.state(), "counts": DemoData.counts()})
+
+
+# ---- Site frame (2026-12-20): the see-through seasonal frame (theme/assets/site-frame.js) laid over every page.
+FRAME_STYLES = ("christmas",)
+FRAME_WHO = ("off", "admins", "season", "everyone")  # season = everyone, 15 Nov to 31 Dec only (the browser's date)
+
+
+def _frame():
+    v = C.get_setting("site_frame") or {}
+    return {"style": v.get("style") if v.get("style") in FRAME_STYLES else "christmas",
+            "who": v.get("who") if v.get("who") in FRAME_WHO else "off",
+            "snow": v.get("snow", True) is not False}
+
+
+@anvil.server.callable
+def site_frame():
+    """The frame setting, read once when the app starts (startup.py). Everyone may read it: the browser decides
+    whether to show it (admins-only preview, in season)."""
+    return _frame()
+
+
+@anvil.server.callable(require_user=True)
+def admin_set_site_frame(who=None, snow=None, style=None):
+    C.require_admin()
+    f = _frame()
+    if who is not None:
+        if who not in FRAME_WHO:
+            return C.fail("Unknown choice.")
+        f["who"] = who
+    if style is not None:
+        if style not in FRAME_STYLES:
+            return C.fail("Unknown frame.")
+        f["style"] = style
+    if snow is not None:
+        f["snow"] = bool(snow)
+    C.set_setting("site_frame", f)
+    return C.ok(frame=f)

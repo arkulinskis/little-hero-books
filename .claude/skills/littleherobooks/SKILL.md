@@ -407,6 +407,17 @@ tools/ui_test.py                 the real app in the Anvil App Server (Docker) +
   `GL=1 python -I tools/ui_test.py --only lab.js`. Admin -> 3D lab shows every picture next to its drawing.
 - `L.still = true` while a still is built: no random blink phase, so the same picture always comes out the same.
 
+## Site frame (2026-12-20, the user's ask: "a christmas vibe without changing anything about the site")
+
+theme/assets/site-frame.js = a self-contained see-through overlay (`SiteFrame.show("christmas", {snow, strength})`,
+`hide()`, `define(name, build)` for more frames): pine garland + twinkling bulbs along the top (shallow, so header text
+stays clear), holly bows in the top corners, frosted edges, snow heaps in the bottom corners only (phone tab bar stays
+clear), <= 40 snowflakes on a canvas. pointer-events none, aria-hidden, not printed, pauses in hidden tabs, no snow or
+twinkle under prefers-reduced-motion. No app CSS touched; any app can copy the file.
+Setting: app_settings key `site_frame` = {style, who: off|admins|season|everyone, snow}; server Admin.site_frame
+(public read) + admin_set_site_frame; client state.set_frame/_paint_frame (re-run in set_me, so admins-only shows on
+sign in); startup reads it after the first page is up. Admin -> Site frame tab. Tests: test_server.py + ui/admin.js.
+
 ## Gotchas found building it (Nov 2026)
 
 - **A remounted reader must drop its click listener.** The Reader component remounts into the same DOM node (e.g. after

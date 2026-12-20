@@ -56,6 +56,16 @@
     $('.anvil-role-ic-refresh button').click();
     await until(() => { const l = $('.anvil-role-ad-check-line'); return l && l.offsetParent && l.textContent.trim(); }, 'connection check');
     ok(true, 'painting: connection check answers ("' + $('.anvil-role-ad-check-line').textContent.trim().slice(0, 60) + '")');
+    await page('#admin/frame', () => $('.ad-frame'));
+    const fbtn = (re) => $$('.ad-frame button').find((b) => re.test(b.textContent));
+    fbtn(/Only admins/).click();
+    await until(() => document.querySelector('.sf-root.sf-christmas'), 'site frame shows for admins');
+    ok(getComputedStyle($('.sf-root')).pointerEvents === 'none' && $('.sf-root').getAttribute('aria-hidden') === 'true', 'site frame: on (admins), takes no clicks, hidden from screen readers');
+    const under = document.elementFromPoint(innerWidth / 2, 12);
+    ok(under && !under.closest('.sf-root'), 'site frame: the page under the garland still gets the click');
+    fbtn(/^\s*Off/).click();
+    await until(() => !document.querySelector('.sf-root.sf-in'), 'site frame goes away');
+    ok(true, 'site frame: off again');
     await page('#admin/demo', () => $('.ad-demo'));
     ok(/Status:/.test($('.ad-demo').textContent), 'demo: status line');
     log.push('PASSED');
