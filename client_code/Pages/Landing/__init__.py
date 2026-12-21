@@ -45,7 +45,9 @@ def featured(theme):
     return [{"key": k, "title": by[k]["title"], "color": by[k]["color"], "season": by[k].get("season") or ""}
             for k in theme.featured if k in by and lh.has_pictures(k)]
 # The app's video on the Addanapp YouTube channel (APP_MAKER/youtube/manifest.json), shown in the Watch section.
-YT_VIDEO = "GGIkFuY4_pc"
+YT_VIDEO = "A_0FTmKkMZM"
+# The step-by-step how-to video (APP_MAKER/youtube/watch_both.py), the second frame in the Watch section.
+YT_HOWTO = "z9cihyu4b9Y"
 
 
 class Landing(LandingTemplate):
@@ -69,6 +71,7 @@ class Landing(LandingTemplate):
         if window.UI.reducedMotion():
             self.pal_timer.interval = 0
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
+        self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
         self._shelf = shelf_stories()
         n = len(self._shelf)
         # the season's theme (2026-12-18): its look, words and featured stories; #landing/<theme> previews one
@@ -100,6 +103,12 @@ class Landing(LandingTemplate):
             'title="Little Hero App video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
             'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
 
+    def _play_howto(self, event):
+        """Swap the how-to video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""
+        self.dom_nodes["yt_frame_howto"].innerHTML = (
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + YT_HOWTO + '?autoplay=1&rel=0&playsinline=1" '
+            'title="Little Hero App how-to video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
     def _draw_hero(self, pal):
         self.art_scene.hero = pal
         self.art_face.look = pal["look"]

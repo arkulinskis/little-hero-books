@@ -1159,5 +1159,16 @@
  "{0} month": "{0} mes",
  "{0} months": "{0} meses",
  "{0} year": "{0} año",
- "{0} years": "{0} años"
+ "{0} years": "{0} años",
+ "Promo & How-to": "Promo y tutorial",
+ "Understand the app in about a minute.": "Entiende la app en un minuto, más o menos.",
+ "Promo": "Promo",
+ "Quick tour": "Recorrido rápido",
+ "How-to": "Tutorial",
+ "Step by step": "Paso a paso",
+ "The videos load from YouTube when you press play.": "Los videos se cargan desde YouTube cuando pulsas reproducir.",
+ "Play the Little Hero App video (1:22)": "Ver el video de Little Hero App (1:22)",
+ "Play the Little Hero App how-to video (4:55)": "Ver el tutorial de Little Hero App (4:55)",
+ "Watch the promo on YouTube": "Ver la promo en YouTube",
+ "Watch the how-to on YouTube": "Ver el tutorial en YouTube"
 }

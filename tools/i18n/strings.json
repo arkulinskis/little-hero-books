@@ -7076,5 +7076,71 @@
   "where": [
    "client_code\\Pages\\Book\\__init__.py"
   ]
+ },
+ {
+  "en": "Promo & How-to",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Understand the app in about a minute.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Promo",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Quick tour",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "How-to",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Step by step",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "The videos load from YouTube when you press play.",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Play the Little Hero App video (1:22)",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Play the Little Hero App how-to video (4:55)",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Watch the promo on YouTube",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
+ },
+ {
+  "en": "Watch the how-to on YouTube",
+  "where": [
+   "client_code\\Pages\\Landing\\form_template.html"
+  ]
  }
 ]

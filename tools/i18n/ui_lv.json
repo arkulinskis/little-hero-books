@@ -1159,5 +1159,16 @@
  "{0} month": "{0} mēn.",
  "{0} months": "{0} mēn.",
  "{0} year": "{0} g.",
- "{0} years": "{0} g."
+ "{0} years": "{0} g.",
+ "Promo & How-to": "Promo un pamācība",
+ "Understand the app in about a minute.": "Iepazīstiet lietotni apmēram minūtē.",
+ "Promo": "Promo",
+ "Quick tour": "Īss ieskats",
+ "How-to": "Pamācība",
+ "Step by step": "Soli pa solim",
+ "The videos load from YouTube when you press play.": "Video ielādējas no YouTube, kad nospiežat “Atskaņot”.",
+ "Play the Little Hero App video (1:22)": "Atskaņot Little Hero App video (1:22)",
+ "Play the Little Hero App how-to video (4:55)": "Atskaņot Little Hero App pamācību (4:55)",
+ "Watch the promo on YouTube": "Skatīties promo YouTube",
+ "Watch the how-to on YouTube": "Skatīties pamācību YouTube"
 }

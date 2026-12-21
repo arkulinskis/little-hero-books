@@ -1159,5 +1159,16 @@
  "{0} month": "{0} мес.",
  "{0} months": "{0} мес.",
  "{0} year": "{0} г.",
- "{0} years": "{0} г."
+ "{0} years": "{0} г.",
+ "Promo & How-to": "Ролик и инструкция",
+ "Understand the app in about a minute.": "Поймите, как всё устроено, примерно за минуту.",
+ "Promo": "Ролик",
+ "Quick tour": "Краткий обзор",
+ "How-to": "Инструкция",
+ "Step by step": "Шаг за шагом",
+ "The videos load from YouTube when you press play.": "Видео загружаются с YouTube, когда вы нажмёте «Пуск».",
+ "Play the Little Hero App video (1:22)": "Смотреть видео о Little Hero App (1:22)",
+ "Play the Little Hero App how-to video (4:55)": "Смотреть инструкцию к Little Hero App (4:55)",
+ "Watch the promo on YouTube": "Смотреть ролик на YouTube",
+ "Watch the how-to on YouTube": "Смотреть инструкцию на YouTube"
 }
