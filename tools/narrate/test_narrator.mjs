@@ -1,14 +1,14 @@
 // Browser test of the storyteller (lh-narrator.js + the reader's Read to me), against the LOCAL narration folder
-// (no R2 needed): node tools/narrate/test_narrator.mjs [story] [name]
+// (no R2 needed): node tools/narrate/test_narrator.mjs [story] [name] [lang]
 // Uses the Playwright copy in ../redline-jira (PW env var to override). Prints one line per check, exits 1 on a failure.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const out = process.env.LHB_NARRATION || path.resolve(root, '../little-hero-books-narration');
-const story = process.argv[2] || 'bears', name = process.argv[3] || 'Mila';
+const story = process.argv[2] || 'bears', name = process.argv[3] || 'Mila', lang = process.argv[4] || 'en';
 const require = createRequire(process.env.PW || path.resolve(root, '../redline-jira/package.json'));
 const { chromium } = require('playwright');
-const stories = execFileSync('python', ['-c', `import sys,json; sys.path.insert(0, r'${path.join(root, 'tools/narrate')}'); import narrate; print(json.dumps({s['key']: s['pages'] for s in narrate.stories()}))`]).toString();
+const stories = execFileSync('python', ['-c', `import sys,json; sys.path.insert(0, r'${path.join(root, 'tools/narrate')}'); import narrate; narrate.stories(); T = {} if '${lang}' == 'en' else __import__('StoryText_${lang}').TEXT; print(json.dumps({s['key']: T.get(s['key'], s)['pages'] for s in narrate.stories()}))`]).toString();
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.mp3': 'audio/mpeg', '.json': 'application/json', '.css': 'text/css' };
 const srv = http.createServer((q, s) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
@@ -21,7 +21,8 @@ const PAGE = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="
 <script>window.UI_PREVIEW = 1;</script>
 <script src="/theme/assets/lh-kit.js"></script><script src="/theme/assets/lh-avatar.js"></script><script src="/theme/assets/lh-scenes.js"></script>
 <script src="/theme/assets/lh-book.js"></script><script src="/theme/assets/lh-narration.js"></script>
-<script>LH.NARRATION.base = '/narr/pieces/'; LH.NARRATION.names_base = '/narr/names/';</script>
+${lang === 'en' ? '' : `<script src="/theme/assets/narration-${lang}.js"></script>`}
+<script>LH.lang = '${lang}'; (function (N) { N.base = '/narr/pieces/'; N.names_base = '/narr/names${lang === 'en' ? '' : '-' + lang}/'; })(LH.lang === 'en' ? LH.NARRATION : LH.NARRATION_L);</script>
 <script src="/theme/assets/lh-narrator.js"></script>`;
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -34,6 +35,11 @@ const res = await page.evaluate(async ({ story, name }) => {
   const book = { story: { key: story, text: all[story], title: '{name}' }, hero: { name, pronoun: 'she' }, dedication: '' };
   const dur = async url => { const b = await (await fetch(url)).arrayBuffer(); const c = new AudioContext(); return (await c.decodeAudioData(b)).duration; };
   const out = {};
+  // every library story: each page has a recording that fits today's text
+  out.gaps = [];
+  for (const k of Object.keys(all)) for (let i = 0; i < all[k].length; i++) for (const pronoun of ['she', 'he', 'they'])
+    if (!LH.narrator.can({ story: { key: k, text: all[k] }, hero: { name, pronoun } }, { kind: 'story', i })) out.gaps.push(k + ' ' + i + ' ' + pronoun);
+  out.stories = Object.keys(all).length;
   for (const [label, pg] of [['cover', { kind: 'cover' }], ['dedication', { kind: 'dedication' }], ['page1', { kind: 'story', i: 1 }], ['page3', { kind: 'story', i: 3 }], ['end', { kind: 'end' }]]) {
     const st = await LH.narrator.steps(book, pg);
     if (!st) { out[label] = { n: 0, urls: 0, speak: [], secs: 0 }; continue; }
@@ -58,6 +64,7 @@ const res = await page.evaluate(async ({ story, name }) => {
   return out;
 }, { story, name });
 console.log(JSON.stringify(res));
+check(!res.gaps.length, `all ${res.stories} stories have every page ${res.gaps.slice(0, 5)}`);
 check(res.cover.n === 1 && res.cover.urls === 1 && res.cover.secs > 1, `cover is one clip (${res.cover.secs.toFixed(1)} s)`);
 check(res.dedication.n === 1 && res.dedication.secs > 3, `dedication is one clip (${res.dedication.secs.toFixed(1)} s)`);
 check(res.page1.n === 1 && res.page1.secs > 8, `page 2 is one clip with ${name} in it (${res.page1.secs.toFixed(1)} s)`);
