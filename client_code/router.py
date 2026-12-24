@@ -12,7 +12,7 @@ from anvil.js import window
 from . import state
 
 PAGES = {
-    "landing": (None, "Welcome"),
+    "landing": (None, "Picture books starring your child"),
     "auth": ("guest", "Sign in"),
     "home": ("user", "Your bookshelf"),
     "studio": (None, "Hero studio"),
